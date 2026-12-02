@@ -17,6 +17,7 @@ Queries are regular path queries over those relations.
    :hidden:
 
    data/pokec
+   data/wikidata
    data/yago2s
 
 .. graph-table:begin
@@ -38,5 +39,10 @@ Queries are regular path queries over those relations.
      - 77869864
      - 405.98
      - `yago2s.tar.gz <https://cfpq-data.storage.yandexcloud.net/6.0.0/graph/yago2s.tar.gz>`_ 📥
+   * - :ref:`wikidata`
+     - 92510251
+     - 609358925
+     - 5485.33
+     - `wikidata.tar.gz <https://cfpq-data.storage.yandexcloud.net/6.0.0/graph/wikidata.tar.gz>`_ 📥
 
 .. graph-table:end

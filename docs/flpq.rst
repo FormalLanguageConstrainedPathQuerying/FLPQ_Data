@@ -346,7 +346,7 @@ pages.
 .. code-block:: text
 
    Dataset
-   ├── Graphs           shared catalog (9 categories, 115 pages)
+   ├── Graphs           shared catalog (9 categories, 116 pages)
    ├── CFPQ             grammar templates (4 + indexed grammars) | applicable graphs
    ├── RPQ              per-graph queries (regular expressions)  | applicable graphs
    ├── MCFPQ            grammar templates (MCFG)                 | applicable graphs
