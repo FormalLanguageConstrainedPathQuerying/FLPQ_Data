@@ -1,312 +1,214 @@
-# Detailed Plan: Task 194 — Eliminate the manual sync of the docs Size (MB) column
+# Detailed Plan: Task 197 — Integrate #196 wikidata data (social_networks category)
 
 ## Design (confirmed with the user)
 
-Render the **whole** per-category graph table (`docs/graphs/<category>.rst`)
-from machine sources instead of maintaining any cell by hand:
+Integrate the `wikidata` graph from the #196 contribution: a full archive
+into the existing `social_networks` category, RPQ-only (112 queries).
+Follows the #187 precedent (pokec/yago2s) end to end:
 
-- `Num Nodes`, `Num Edges`, `Size (MB)` ← `flpq_data/dataset/registry.json`
-  (the registry gains an exact `size_bytes` field — the 3-decimal `size_mb`
-  is provably insufficient: 4 of 115 archives sit on a `.xx5` tie and
-  double-rounding shifts their rendered cell by 0.01 MB);
-- the `Reachable pairs` count columns ← `flpq_data/dataset/reachable_pairs.csv`
-  (the existing `GRAMMAR_COLUMNS` spec, CFPQ rows only);
-- rows ← the registry's per-category graph set, sorted by
-  `(num_nodes, name)` (canonical order; 7 of 9 tables already use it — the
-  first `--update` reorders exactly 2 rows: rdf `eclass`, biological_uniprot
-  `unigraph_6`/`unigraph_7`);
-- `:ref:` targets ← the site (existing `page_to_graph` mapping);
-- `Download` links ← graph name + `DATASET_URL`.
+- **Data**: download → SHA256 → `flpq-check-archive` → S3 upload under
+  `6.0.0/graph/` → `add_reachable_pairs.py` (112 rows) →
+  `generate_registry.py` (full regen) → registry upload.
+- **Docs**: per-graph page + category page row + `index.rst` count +
+  rendered table regions. The `social_networks` category table keeps
+  omitting the `Reachable pairs` column (per-graph RPQ queries; per-query
+  counts live in the reachable-pairs page's per-graph tables).
+- **License**: the contribution has mixed upstream provenance (source
+  graph CC BY 4.0; MillenniumDB queries CC BY 4.0; Ring-RPQ collection
+  GPL 3.0). Decision: the Ring-RPQ queries are used as **data** (short
+  property-path expressions, not software); the GPL-3.0 of the upstream
+  repository governs its code. The license docs are improved to state that
+  the dataset is *distributed* under CC-BY 4.0 while per-graph upstream
+  provenance and license are documented per-graph (`Source`/`License` rows
+  of the Info table + the archive's README). The wikidata page is the first
+  per-graph page to carry a `License` row.
+- **Dataset description**: the #196 construction details ("Several
+  modifications with raw dump we made": canonical Q endpoints, direct
+  predicates only, Q-only endpoints, `#`/inverse/non-direct rejection,
+  exact deduplication counts) and the caveats are migrated into the
+  per-graph page as `Construction` and `Caveats` sections. The description
+  explains the difference between the original Wikidata (RDF, more
+  expressive) and this graph (directed Q-item/direct-property projection)
+  at a high level, without technical details (user guidance, see Design
+  Notes).
+- **Empty-label matrices**: the 7,211 stored labels with zero edges are
+  removed from the archive before publication (user guidance: they are a
+  cleanup-bug artifact; a valid RDF property with no retained edge cannot
+  occur on any graph RPQ). The archive is repackaged with an updated
+  README; the new tarball gets a new SHA256 and full re-validation.
+- **Edges Statistics**: all 1,393 stored labels (machine-generated from
+  the archive's MTX headers, sorted by count descending — the yago2s
+  convention).
 
-Mechanism: the project's marked-region pattern — each table is wrapped in
-`.. graph-table:begin` / `.. graph-table:end` and replaced wholesale by the
-existing generic `replace_marked_region` helper. Check mode renders and
-compares (no RST parsing needed); `--update` rewrites.
+Verified before planning:
 
-Consequences:
+- Archive size 5,485,523,808 bytes (~5.1 GiB), measured via the Drive
+  download endpoint; SHA256 `f4ae0e5c…a84e41` per #196.
+- `wikidata` is absent from `registry.json` and `reachable_pairs.csv`
+  (the name is new).
+- 34 GB free on `/home`: covers the 5.1 GB archive + ~15–20 GB unpacked
+  (checker/tools unpack to a temp dir — `TMPDIR` pointed at `/home`); the
+  local archive is deleted before the registry regen (which re-downloads
+  all ~27 GB of archives) to keep peak disk usage safe.
 
-- `utils/archive_sizes.py` is **retired** (its parser, in-place updater, and
-  S3 HEAD code all become dead; the S3 link stays guarded by download-time
-  sha256 + registry regeneration on every archive change).
-- `reachable_pairs_tables.update_category_columns` is **retired** (absorbed
-  into the renderer — one owner per table).
-- The gate is an **offline** in-sync test in the standard suite (no network,
-  no tolerance) covering every column.
+## Reuse analysis
 
-Verified before planning (all 9 tables, 115 rows): tables are structurally
-uniform (single-row header, no directive options); Size cells match the exact
-S3 bytes; count columns match the CSV; row sets are identical across site,
-registry, and CSV.
+No new package code and no new maintenance utilities:
 
-**Corrected during S2:** the pre-planning "Num Edges match" check was
-vacuous (its download-cell regex silently failed on every row, so the
-registry comparison never ran). The real state: **39 `Num Edges` cells are
-stale** — they list the *logical* edge count (forward + reverse) while the
-registry lists the *stored* count (forward only; reverse edges are
-auto-generated at load and must not be stored). The registry is correct (the
-contribution template defines `Num Edges` as "the number of stored edges";
-the archive READMEs state the stored count; the `java_points_to` category —
-stripped in #136 — has docs matching the registry). The stale cells:
-biological_uniprot (10), data_provenance (18), field_sensitive_alias (10),
-rdf `geospecies` (1, off by 14 — a separate smaller drift). The per-graph
-data pages of these categories are stale too (they still list `_r` reverse
-labels). Confirmed with the user: render from the registry (correcting the
-39 cells), also fix the stale data pages, and document the reverse-edge
-policy canonically (new S3).
-
-## Reuse analysis (per the `reusing` skill)
-
-- `flpq_data/dataset/registry.py` — `GraphInfo`/`_to_graph_info`/
-  `graph_info`/`graph_names`/`categories` (extended with `size_bytes`).
-- `flpq_data/dataset/data.py` — `DATASET_URL` (download links).
-- `utils/reachable_pairs_tables.py` — `load_rows`, `category_order`,
-  `page_to_graph`, `graph_to_category`, `GRAMMAR_COLUMNS`, `NOT_AVAILABLE`,
-  `replace_marked_region`, `_validation_problems`, `REACHABLE_PAIRS_CSV`,
-  `DOCS_DIR` (all reused by the new renderer).
-- `utils/applicable_graphs.py::graph_pages` — **moved** to
-  `reachable_pairs_tables.py` (next to `page_to_graph`, its inverse);
-  `applicable_graphs` imports it from there.
-- `utils/sizes.py::format_size_mb` — the exact formatter of the Size cells.
-- `utils/archive_sizes.py::fetch_sizes` — reused **once** for the S1
-  backfill (headers-only HEADs), then retired with the module.
-- Test pattern: `test_check_mode_on_the_real_repo_is_in_sync`
-  (real-repo in-sync test, offline).
+- S1 reuses `flpq-check-archive`, `utils/upload_to_s3.py`,
+  `utils/add_reachable_pairs.py`, `utils/generate_registry.py` as-is.
+- S3 reuses the yago2s per-graph page structure, the
+  `graph_tables.py` / `reachable_pairs_tables.py` marked-region renderers,
+  and the `docs/graphs/index.rst` Contents table.
+- S2 reuses the existing `docs/license.rst` / `LICENSE-DATA.txt` structure
+  (the latter is literalincluded into the former — one edit, one source).
 
 ## Subtasks
 
-### S1: Add exact `size_bytes` to the registry (generator, API, bundled data) [done] faf95f9
+### S1: Integrate the wikidata graph data
 
-**Code:**
-- `utils/generate_registry.py` — `build_record`: store
-  `record["size_bytes"] = size` (the exact byte count is already computed as
-  `size = archive.stat().st_size`); update the Returns docstring.
-- `flpq_data/dataset/registry.py` — `GraphInfo`: new field
-  `size_bytes: int` (after `size_mb`); `_to_graph_info` maps it (strict,
-  like the other fields); docstring Attributes.
-- `flpq_data/dataset/registry.json` — backfill `size_bytes` for all 115
-  records via a one-time throwaway script that reuses
-  `archive_sizes.fetch_sizes` (headers-only HEADs of the 115 `DATASET_URL`
-  archives) and rewrites the JSON in the existing deterministic format.
-
-**Tests:**
-- `tests/dataset/test_registry.py` — `test_registry_file_shape`: add
-  `"size_bytes"` to the expected key set; `test_graph_info_skos`: assert the
-  exact `size_bytes`; new test: for every graph,
-  `round(info.size_bytes / 10**6, 3) == info.size_mb`.
-- `tests/dataset/test_data.py` — `_fake_info`: add `size_bytes=1000`.
-- `tests/utils/test_generate_registry.py` — the two `fake_build_record`
-  dicts gain `"size_bytes": 1000`; `test_build_registry_success` asserts the
-  field passes through.
-
-**Docs:**
-- `docs/flpq.rst` "Graph registry" — schema example gains `"size_bytes"`;
-  field-sources line: `size_bytes` is the exact stored size in bytes,
-  `size_mb` is derived from it (three decimals).
-- `docs/utils.rst` "Graph registry" — the recorded-fields list gains the
-  exact byte size.
+**Code:** No new package code. Maintenance ops only. Files changed:
+`flpq_data/dataset/reachable_pairs.csv` (+112 rows),
+`flpq_data/dataset/registry.json` (regenerated), and the data-count pins
+(the #187 precedent): the graph count 115 -> 116
+(`flpq_data/dataset/registry.py` `graph_names` doctest and
+`tests/dataset/test_registry.py::test_graph_names_count_and_sorted`) and the
+reachable-pairs CSV totals in
+`tests/dataset/test_reachable_pairs.py` (total 195 -> 307, rpq 40 -> 152
+with `wikidata` added to the rpq graph set, `social_networks` 40 -> 152,
+available 191 -> 303).
+**Tests:** No new tests (no code change). The existing offline in-sync
+tests (graph-tables in-sync, registry/CSV consistency) must pass with the
+new data.
+**Docs:** None (S3 owns the docs).
 
 **Spec:**
-- JSON record key order is additive: `category, num_nodes, num_edges,
-  size_mb, size_bytes, sha256, queries` (no reordering of existing keys).
-- `size_bytes` = exact stored `.tar.gz` size in bytes (int); `size_mb`
-  stays `round(size_bytes / 10**6, 3)`.
-- `_to_graph_info` stays strict (KeyError on a missing field); the bundled
-  data is backfilled in the same commit, so the package never sees a record
-  without the field.
-- Backfill verification (before committing): for every record,
-  `round(size_bytes / 10**6, 3) == size_mb`, and
-  `format_size_mb(size_bytes)` equals the current docs cell (115/115).
+- Download `wikidata.tar.gz` from the Drive link in #196
+  (`drive.usercontent.google.com/download?id=1vL7QuvsEfNLv9_VO-YQ3Zcj2h0KoPVPr&export=download&confirm=t`)
+  to a scratch dir (5,485,523,808 bytes).
+- Verify SHA256 == `f4ae0e5cf9c1afd1400a6d6b31386170655ec29ce1f7ec7536e01e8006a84e41`;
+  a mismatch stops the task (ask the contributor).
+- `flpq-check-archive` must pass (`TMPDIR` on `/mnt/storage/flpq_scratch/tmp`).
+- Consistency check (streaming MTX headers): all 8,604 label matrices
+  declare 92,510,251 × 92,510,251; sum of nnz == 609,358,925; exactly
+  1,393 non-empty / 7,211 empty labels; 112 query dirs under
+  `queries/rpq/`, each with `.re` + `.rsm` + `results.mtx`.
+- Repackage (user guidance, see Design Notes): delete the 7,211 empty
+  `graph/P*.mtx` files; update the archive README to match (1,393 stored
+  labels; zero-edge list removed; caveats revised; high-level
+  RDF→graph-projection explanation); re-tar as `wikidata.tar.gz`
+  (top-level `wikidata/` dir preserved); compute the new SHA256; re-run
+  `flpq-check-archive` on the repackaged archive.
+- Upload the repackaged archive to S3 key `6.0.0/graph/wikidata.tar.gz`
+  via `utils/upload_to_s3.py` (IAM keys provided by the user at this step).
+- `python utils/add_reachable_pairs.py wikidata.tar.gz --graph wikidata
+  --category social_networks` → 112 rows `wikidata,N.re,social_networks,rpq,<count>`.
+- Delete the local archive (frees ~5.1 GB before the registry regen).
+- `python utils/generate_registry.py` (re-downloads all archives from S3;
+  long background run). Inspect the diff: only the new `wikidata` record
+  may appear.
+- Upload the regenerated registry to S3 key `6.0.0/registry.json`.
 
-### S2: `utils/graph_tables.py` — render the category tables from registry + CSV [done] e47cffd
+### S2: Improve the license docs for per-graph upstream licenses
 
-**Code:**
-- New `utils/graph_tables.py`:
-  - `BEGIN_MARKER = ".. graph-table:begin"`, `END_MARKER =
-    ".. graph-table:end"` (plain reST comments, like the existing markers).
-  - `render_category_table(category, graphs, rows, pages) -> str` — pure
-    rendering: header `Graph | Num Nodes | Num Edges | [count columns from
-    GRAMMAR_COLUMNS.get(category, [])] | Size (MB) | Download`; rows sorted
-    by `(num_nodes, name)`; cells: `:ref:`<page>``; `str(num_nodes)`;
-    `str(num_edges)`; per count column `str(count)` / `NOT_AVAILABLE` /
-    empty (grammar not applicable); `format_size_mb(size_bytes)`;
-    `` `<name>.tar.gz <DATASET_URL><name>.tar.gz>`_ 📥 ``. Layout:
-    `.. list-table::` + blank line + `   * - ` row starts / `     - `
-    continuations; an empty cell is a bare `     -` line.
-  - `_registry_problems(rows, site_map) -> list[str]` — cross-checks the
-    registry against the CSV and the site: every registry graph is listed in
-    the docs with a matching category and has at least one CSV row; every
-    CSV graph is in the registry; every docs category has at least one
-    registry graph.
-  - `main(argv)` — check/--update, modeled on `applicable_graphs.main`:
-    load CSV rows, site maps (`graph_to_category`, `graph_pages`), validate
-    (`_validation_problems` + `_registry_problems`, all-or-nothing), render
-    each category page's region, `replace_marked_region`; check mode exits 1
-    on any drift or validation problem.
-- `utils/reachable_pairs_tables.py` — add `graph_pages` (moved from
-  `applicable_graphs.py`, next to `page_to_graph`); `applicable_graphs.py`
-  imports it from there (its local definition is removed). Also add
-  `display_path` (moved from `applicable_graphs._rel`, made public): a short
-  display path when the path is under the repo root, the full path otherwise
-  (needed so the check-mode reporting works for both the real repo and the
-  tmp_path test fixtures). `applicable_graphs` and `graph_tables` both use it.
-- One-time marker insertion into the 9 category pages (throwaway script
-  using the existing `iter_graph_tables` to locate each table):
-  `.. graph-table:begin` before the `.. list-table::` line,
-  `.. graph-table:end` after the last cell line, blank-line separated per
-  the existing marker convention.
-- Run `python utils/graph_tables.py --update` once: the diff is the 39 stale
-  `Num Edges` corrections (logical → stored count; see the corrected
-  verification note above) plus 2 reordered rows (rdf: `eclass` before
-  `geospecies`/`go`; biological_uniprot: `unigraph_7` before `unigraph_6`);
-  every other cell unchanged.
-
-**Tests:**
-- New `tests/utils/test_graph_tables.py`:
-  - golden rendering test (synthetic `GraphInfo`s, CSV rows, pages,
-    monkeypatched `GRAMMAR_COLUMNS`): exact text incl. header, order,
-    `not available`, empty cell (bare `-`), size formatting, download URL;
-  - no-count-columns category (absent from `GRAMMAR_COLUMNS`);
-  - ordering: `(num_nodes, name)` with a node-count tie;
-  - `_registry_problems`: registry graph missing from the site, category
-    mismatch, registry graph without a CSV row, CSV graph missing from the
-    registry, docs category without registry graphs (registry functions
-    monkeypatched);
-  - `test_check_mode_on_the_real_repo_is_in_sync`:
-    `assert graph_tables.main([]) == 0`.
-
-**Docs:**
-- `docs/utils.rst` — new "Graph tables" section (anchor
-  `.. _graph_tables:`): the tool, its sources (registry + CSV), check/
-  `--update` behavior, the canonical row order, and the workflow (run
-  `--update` after any registry or CSV change, before committing).
+**Code:** None (docs only).
+**Tests:** Skip (docs-only subtask).
+**Docs:** `docs/license.rst` (intro paragraph), `LICENSE-DATA.txt`
+(Attribution section — the single source literalincluded into the page).
 
 **Spec:**
-- The renderer is the **sole writer** of the category tables; it never
-  parses RST (check = render + compare).
-- Row set per category = the registry's `categories()[category]`; the CSV
-  supplies only the count values; the site supplies only the `:ref:`
-  targets. Validation (all-or-nothing, blocks any update) guarantees the
-  three agree.
-- Count-column semantics are ported unchanged from
-  `update_category_columns`: CFPQ rows only; `(graph, grammar)` key with
-  `grammar = grammar_file or f"{graph}.cnf"`; missing pair → empty cell,
-  present-but-None → `not available`.
-- The rendered region text starts at `.. list-table::` and ends at the last
-  cell line (no surrounding blank lines — `replace_marked_region` adds them).
+- State that the dataset is *distributed* under CC-BY 4.0, while individual
+  graphs/queries derive from upstream sources that may carry their own
+  licenses or terms of use; where an upstream source's terms differ from
+  CC-BY 4.0, they are disclosed on the graph's documentation page (the
+  `Source` and `License` rows of the Info table) and in the archive's
+  README.
+- Do not alter the CC-BY 4.0 license text itself.
+- Keep both files consistent (the page literalincludes the file).
 
-### S3: Fix the stale data pages + document the reverse-edge policy canonically [done] 128461e
+### S3: Wire the wikidata docs
 
-**Context:** 39 data pages (biological_uniprot 10, data_provenance 18,
-field_sensitive_alias 10, rdf `geospecies` 1) list the *logical* edge count
-(forward + reverse) and `_r` reverse-label rows, but the archives store only
-forward edges (reverse edges are auto-generated at load and must not be
-stored). The registry and the (now-rendered) category tables use the stored
-count; the data pages must match.
-
-**Code:** n/a (docs only).
-
+**Code:** None (docs only).
+**Tests:** Skip (docs-only subtask); the docs build gate and the
+graph-tables in-sync test must pass.
 **Docs:**
-- The 39 stale data pages (`docs/graphs/data/*.rst`):
-  - "Graph Statistics" `Num Edges` → the registry's `num_edges` (stored).
-  - "Edges Statistics": drop the reverse-label rows (the `_r` / `r_i`
-    variants); the remaining forward-label rows sum to the stored count.
-- Canonical reverse-edge policy statement in the right shared place
-  (`docs/graphs/index.rst`, the graph-data conventions): reverse edges are
-  not stored in the archives, are auto-generated at load time
-  (`add_reverse_edges`), and are **not** counted in `Num Edges` — the
-  registry, the category tables, and the data pages all count stored edges
-  only.
-
-**Verification:**
-- For each fixed data page: the "Edges Statistics" rows sum to the registry
-  `num_edges`, and no reverse-style label remains.
-- The canonical statement is the single source of truth; the issue template
-  ("stored edges", "no `_r` rows") and the data pages align with it.
+- New `docs/graphs/data/wikidata.rst`: intro (what the graph is), Info
+  (Full Name, Direct download, Source, License), Construction, Caveats,
+  Graph Statistics, Edges Statistics (all 1,393 non-empty labels + note on
+  the 7,211 empty ones), Queries (112 rows: Query | Language).
+- `docs/graphs/social_networks.rst`: toctree entry `data/wikidata`; the
+  table row is rendered by `graph_tables.py --update`.
+- `docs/graphs/index.rst`: social_networks count 2 → 3.
+- `docs/reachable_pairs.rst`: region regenerated by
+  `reachable_pairs_tables.py --update` (adds the wikidata per-graph table,
+  112 rows).
+- `docs/flpq.rst`: the shared-catalog page count 115 → 116 (one new
+  per-graph data page).
+- `docs/queries/rpq/index.rst`: the Applicable graphs region regenerated
+  by `applicable_graphs.py --update` (gains `wikidata`; the CFPQ and MCFPQ
+  regions are unchanged — wikidata is RPQ-only).
 
 **Spec:**
-- After this subtask, every data page's `Num Edges` and `Edges Statistics`
-  match the registry (stored edges only), and the reverse-edge policy is
-  stated once in a canonical place.
+- Info `Source`: the Figshare dump, the MillenniumDB Path Query Challenge
+  paper + repository, and the Ring-RPQ paper + repository (links from
+  #196).
+- Info `License`: source graph CC BY 4.0 as displayed on Figshare;
+  MillenniumDB queries (rpq/1–23) CC BY 4.0; Ring-RPQ queries
+  (rpq/24–112) from a collection distributed under GPL-3.0, used as data.
+- Construction: the four #196 modification bullets with their exact counts
+  (endpoint filtering removed 646,775,892 triples; deduplication removed
+  1,035,142 duplicates; 609,358,925 edges remain; self-loops and
+  differently labelled parallel edges preserved; isolated Q vertices
+  retained), plus the label outcome: of 8,604 encountered direct
+  properties, 1,393 occur on at least one retained edge and are stored;
+  the 7,211 without a retained edge are not stored.
+- Caveats: the high-level RDF→graph-projection difference (Wikidata is
+  RDF, more expressive than a directed graph; this graph keeps only what a
+  graph can carry); direct properties without a retained edge are not
+  stored (they cannot occur on any walk); language deduplication;
+  independent endpoint variables; empty-answer removal. The three #196
+  shorthand items are not documented: "missing mappings" is covered by the
+  projection explanation; "1 GB result cap" and "one manual long-query
+  exclusion" are undocumented and unverifiable.
+- Edges Statistics: generated from the archive's MTX headers (label,
+  count), sorted by count descending; all 1,393 stored labels.
+- Queries: 112 rows generated from the archive's `.re` files (the archive
+  is the source of truth; #196 lists the same languages).
 
-### S4: Retire `archive_sizes.py` and `update_category_columns` [done] 7ff70af
+### S4: Changelog
 
-**Code:**
-- Delete `utils/archive_sizes.py` and `tests/utils/test_archive_sizes.py`.
-- `utils/reachable_pairs_tables.py` — remove `update_category_columns`
-  (and the `header_columns`/`iter_graph_tables` import from
-  `archive_sizes`), remove the category-column loop and `pages_map` from
-  `main()`, update the module docstring (the tool now covers only the
-  reachable_pairs.rst region) and `__all__`; fix the comment that cites
-  `archive_sizes.py`.
-
-**Tests:**
-- `tests/utils/test_reachable_pairs_tables.py` — remove the
-  `update_category_columns` tests; the region tests and the real-repo
-  in-sync test stay and pass unchanged.
-
-**Docs:**
-- `docs/utils.rst` — remove the "Archive sizes" section (anchor
-  `.. _archive_sizes:`; it also carries a stale claim that the tool covers
-  `old_graphs`); update the "Reachable pair counts" section: the tool
-  covers only the per-graph tables — the category tables (incl. the count
-  columns) are rendered by :ref:`graph_tables`.
-- `docs/flpq.rst` — "Reachable pair counts" section: drop the
-  "(following the pattern of ``utils/archive_sizes.py``)" reference and
-  state that the category tables are rendered whole from the CSV and the
-  registry; "Graph registry" section: drop the "(pattern of
-  ``utils/archive_sizes.py``)" parenthetical.
-- `docs/graphs/index.rst` — the table-conventions paragraph: note that the
-  per-category tables are machine-rendered (see :ref:`graph_tables`).
-
-**Spec:**
-- After this subtask: the category tables have exactly one writer
-  (`graph_tables.py`), the reachable_pairs.rst region exactly one writer
-  (`reachable_pairs_tables.py`), and no module in the repo references
-  `archive_sizes` (grep gate: `grep -rn archive_sizes --exclude-dir=.git
-  --exclude-dir=.venv --exclude-dir=node_modules` matches nothing outside
-  `CHANGELOG.md` history and `tasks/global_plan.md`, which are historical
-  records and stay untouched).
-
-### S5: Point the workflows at the rendered tables + changelog [done]
-
-**Code:**
-- `utils/upload_to_s3.py` — docstring: the verified size is recorded in the
-  registry (by `generate_registry.py`) and the table row is rendered by
-  `graph_tables.py` (replaces "so a new graph's table row can be filled
-  directly from the upload output").
-
-**Tests:** n/a (docstring/docs only; the suite and math-snippet guard stay
-green).
-
-**Docs:**
-- `.opencode/skills/add-graph/SKILL.md` — "Once per issue" step:
-  `archive_sizes.py --update` → `graph_tables.py --update`; "Documentation"
-  step 4: the row (incl. the `Size (MB)` cell) is rendered — run
-  `python utils/graph_tables.py --update` before committing (see the "Graph
-  tables" section of `docs/utils.rst`); the manual "fill the cell from the
-  upload output" step is gone.
-- `docs/utils.rst` "Upload to Yandex S3" — same rewording as the
-  `upload_to_s3.py` docstring.
-- `CHANGELOG.md` — `[Unreleased]` entry: the per-category graph tables are
-  rendered from the registry and the reachable-pairs CSV (new
-  `utils/graph_tables.py`); the registry gains an exact `size_bytes` field
-  (exposed as `GraphInfo.size_bytes`); `utils/archive_sizes.py` and the
-  in-place count-column sync are retired; the in-sync check is now an
-  offline test covering every table column.
+**Code:** None (docs only).
+**Tests:** Skip (docs-only subtask).
+**Docs:** `CHANGELOG.md` — `[Unreleased]` / `Added` entry for the wikidata
+graph (stats, 112 RPQ queries, provenance) and the license-docs
+improvement; references #196, #197.
 
 **Spec:**
-- After this subtask, no workflow (add-graph, release, docs) contains a
-  manual size-refresh step; the only step is the mechanical
-  `graph_tables.py --update` after a registry/CSV change.
+- Follow the #187 changelog entry style (the social_networks entry under
+  `[6.2.0]`).
+- The last subtask's commit carries `Closes #197` as a standalone line.
 
-## Execution notes
+## Design Notes
 
-- S1 → S2 → S3 → S4 → S5 strictly in order (S2 needs `size_bytes`; S3 fixes
-  the stale data pages and documents the reverse-edge policy; S4 retires the
-  old writers only after the new one is in place and green; S5 documents the
-  final state).
-- One commit per subtask: `feat(194-S1)`, `feat(194-S2)`, `docs(194-S3)`,
-  `refactor(194-S4)`, `docs(194-S5)`; the last carries `Closes #194`.
-- The S2 `--update` run produced the expected diff: the 39 stale `Num Edges`
-  corrections (logical → stored count) plus the 2 row reorders (rdf `eclass`,
-  biological_uniprot `unigraph_6`/`unigraph_7`); every other cell unchanged.
+### Empty-label matrices (user guidance, 2026-12-02)
+
+[USER GUIDANCE]: "New details: all labels with empty matrices must be removed. Original wikidata is RDF. RDF momre expressible then just graph. We filter out labels that valid RDF labels, but can not be used in any graph RPQ. Empty matrices is an cleanup bug atefact. Graph description should be respectively improved to explai differences between original Wikidata and our graph. But without technical details."
+
+Consequences:
+
+- The contributed archive is repackaged before publication: the 7,211
+  empty `graph/P*.mtx` files are deleted and the archive README is updated
+  to match. The published tarball is the repackaged one
+  (5,485,330,850 bytes, SHA256
+  `c3b8367a2692aaf17800a1d9ff7a8ded4c1bdd88e4999a643d324ad1106539e2`);
+  the original Drive artifact is validated but not uploaded.
+- The description (archive README + per-graph docs page) explains the
+  difference between the original Wikidata (an RDF knowledge base, more
+  expressive than a directed graph) and this graph (a directed
+  Q-item/direct-property projection) at a high level, without technical
+  details. A direct property with no retained edge is not stored because
+  it cannot occur on any walk of this graph.
+- The #196 shorthand caveats "missing mappings", "1 GB result cap", and
+  "one manual long-query exclusion" are not carried into the docs: the
+  first is covered by the projection explanation; the other two have no
+  elaboration in the archive or upstream sources.

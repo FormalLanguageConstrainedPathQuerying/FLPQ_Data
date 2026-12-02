@@ -2199,6 +2199,912 @@
         }
       ]
     },
+    "wikidata": {
+      "category": "social_networks",
+      "num_nodes": 92510251,
+      "num_edges": 609358925,
+      "size_mb": 5485.331,
+      "size_bytes": 5485330850,
+      "sha256": "c3b8367a2692aaf17800a1d9ff7a8ded4c1bdd88e4999a643d324ad1106539e2",
+      "queries": [
+        {
+          "class": "rpq",
+          "name": "1",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "10",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "100",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "101",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "102",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "103",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "104",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "105",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "106",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "107",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "108",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "109",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "11",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "110",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "111",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "112",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "12",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "13",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "14",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "15",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "16",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "17",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "18",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "19",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "2",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "20",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "21",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "22",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "23",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "24",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "25",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "26",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "27",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "28",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "29",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "3",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "30",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "31",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "32",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "33",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "34",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "35",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "36",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "37",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "38",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "39",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "4",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "40",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "41",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "42",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "43",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "44",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "45",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "46",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "47",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "48",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "49",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "5",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "50",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "51",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "52",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "53",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "54",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "55",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "56",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "57",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "58",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "59",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "6",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "60",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "61",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "62",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "63",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "64",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "65",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "66",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "67",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "68",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "69",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "7",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "70",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "71",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "72",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "73",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "74",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "75",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "76",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "77",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "78",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "79",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "8",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "80",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "81",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "82",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "83",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "84",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "85",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "86",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "87",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "88",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "89",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "9",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "90",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "91",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "92",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "93",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "94",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "95",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "96",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "97",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "98",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        },
+        {
+          "class": "rpq",
+          "name": "99",
+          "representations": [
+            "re",
+            "rsm"
+          ]
+        }
+      ]
+    },
     "wikipedia-provenance": {
       "category": "data_provenance",
       "num_nodes": 316,
