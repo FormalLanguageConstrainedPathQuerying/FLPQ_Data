@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The `wikidata` graph in the `social_networks` category (#196, #197): a
+  directed projection of a Wikidata truthy dump (92,510,251 nodes,
+  609,358,925 edges, 1,393 stored edge labels) with 112 RPQ queries taken
+  from the MillenniumDB Path Query Challenge (category III) and the
+  Ring-RPQ Wikidata workload. As with the other `social_networks` graphs,
+  the queries ship as per-graph regular expressions under `queries/rpq/`
+  inside the graph archive.
+- The license documentation now states that the dataset is *distributed*
+  under CC-BY 4.0, while individual graphs and queries derive from upstream
+  sources that may carry their own licenses or terms of use; where an
+  upstream source's terms differ from CC-BY 4.0, they are disclosed on the
+  graph's documentation page (the `Source` and `License` rows of the Info
+  table) and in the archive's README (#197).
 - The per-category graph tables of `docs/graphs/*.rst` are now rendered
   from the machine sources instead of maintained by hand (#194): a new
   `utils/graph_tables.py` renders the whole table between
