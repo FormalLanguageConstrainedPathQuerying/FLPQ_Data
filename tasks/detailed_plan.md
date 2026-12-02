@@ -126,7 +126,7 @@ new data.
 - Do not alter the CC-BY 4.0 license text itself.
 - Keep both files consistent (the page literalincludes the file).
 
-### S3: Wire the wikidata docs [done]
+### S3: Wire the wikidata docs [done] 6967828
 
 **Code:** None (docs only).
 **Tests:** Skip (docs-only subtask); the docs build gate and the
@@ -175,7 +175,7 @@ graph-tables in-sync test must pass.
 - Queries: 112 rows generated from the archive's `.re` files (the archive
   is the source of truth; #196 lists the same languages).
 
-### S4: Changelog
+### S4: Changelog [done]
 
 **Code:** None (docs only).
 **Tests:** Skip (docs-only subtask).
