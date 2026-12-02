@@ -29,6 +29,7 @@ Social Networks
 ^^^^^^^^^^^^^^^
 
 * :ref:`pokec`
+* :ref:`wikidata`
 * :ref:`yago2s`
 
 .. applicable-graphs:end

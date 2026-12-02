@@ -109,7 +109,7 @@ new data.
   may appear.
 - Upload the regenerated registry to S3 key `6.0.0/registry.json`.
 
-### S2: Improve the license docs for per-graph upstream licenses [done]
+### S2: Improve the license docs for per-graph upstream licenses [done] c030a57
 
 **Code:** None (docs only).
 **Tests:** Skip (docs-only subtask).
@@ -126,7 +126,7 @@ new data.
 - Do not alter the CC-BY 4.0 license text itself.
 - Keep both files consistent (the page literalincludes the file).
 
-### S3: Wire the wikidata docs
+### S3: Wire the wikidata docs [done]
 
 **Code:** None (docs only).
 **Tests:** Skip (docs-only subtask); the docs build gate and the

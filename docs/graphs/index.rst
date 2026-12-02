@@ -160,7 +160,7 @@ it.
    * - :ref:`graphs_biological_uniprot`
      - 10
    * - :ref:`graphs_social_networks`
-     - 2
+     - 3
 
 .. toctree::
    :maxdepth: 1
