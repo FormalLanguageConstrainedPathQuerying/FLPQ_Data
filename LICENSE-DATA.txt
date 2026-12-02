@@ -4,8 +4,10 @@ Dataset License
 The FLPQ_Data dataset -- the graphs and grammars distributed from the
 ``cfpq-data`` object-storage bucket and fetched via
 ``flpq_data.dataset.graph_dir()`` into the machine-global cache (see
-``flpq_data.dataset.cache_root()``) -- is licensed under the Creative Commons
-Attribution 4.0 International License (CC-BY 4.0).
+``flpq_data.dataset.cache_root()``) -- is distributed under the Creative
+Commons Attribution 4.0 International License (CC-BY 4.0). Individual graphs
+and queries derive from upstream sources that may carry their own licenses or
+terms of use; see the Attribution section below.
 
 The package source code, documentation, and tooling in this repository are
 separately licensed under the Apache License 2.0; see ``LICENSE.txt``.
@@ -20,6 +22,10 @@ provenance and source attribution are documented in the project documentation
 (the ``Source`` row of each graph's Info table). When you reuse or redistribute
 the dataset, retain that attribution as required by Section 3 of the license
 below.
+
+Where an upstream source's license or terms of use differ from CC-BY 4.0, they
+are disclosed on the graph's documentation page (the ``Source`` and ``License``
+rows of the Info table) and in the archive's README.
 
 Canonical URL: https://creativecommons.org/licenses/by/4.0/
 

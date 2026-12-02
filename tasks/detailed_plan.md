@@ -65,7 +65,7 @@ No new package code and no new maintenance utilities:
 
 ## Subtasks
 
-### S1: Integrate the wikidata graph data
+### S1: Integrate the wikidata graph data [done] 5327d7d
 
 **Code:** No new package code. Maintenance ops only. Files changed:
 `flpq_data/dataset/reachable_pairs.csv` (+112 rows),
@@ -109,7 +109,7 @@ new data.
   may appear.
 - Upload the regenerated registry to S3 key `6.0.0/registry.json`.
 
-### S2: Improve the license docs for per-graph upstream licenses
+### S2: Improve the license docs for per-graph upstream licenses [done]
 
 **Code:** None (docs only).
 **Tests:** Skip (docs-only subtask).
