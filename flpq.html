@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>FLPQ: Formal-Language-Constrained Path Querying &#8212; FLPQ_Data 6.2.0 documentation</title>
+    <title>FLPQ: Formal-Language-Constrained Path Querying &#8212; FLPQ_Data 6.3.0 documentation</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
 
-    <script src="_static/documentation_options.js?v=ee8dae47"></script>
+    <script src="_static/documentation_options.js?v=fc4b925d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'flpq';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="search" type="application/opensearchdescription+xml"
-          title="Search within FLPQ_Data 6.2.0 documentation"
+          title="Search within FLPQ_Data 6.3.0 documentation"
           href="_static/opensearch.xml"/>
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
@@ -162,8 +162,8 @@
       
     
     
-    <img src="_static/FLPQDataLogo.svg" class="logo__image only-light" alt="FLPQ_Data 6.2.0 documentation - Home"/>
-    <img src="_static/FLPQDataLogo.svg" class="logo__image only-dark pst-js-only" alt="FLPQ_Data 6.2.0 documentation - Home"/>
+    <img src="_static/FLPQDataLogo.svg" class="logo__image only-light" alt="FLPQ_Data 6.3.0 documentation - Home"/>
+    <img src="_static/FLPQDataLogo.svg" class="logo__image only-dark pst-js-only" alt="FLPQ_Data 6.3.0 documentation - Home"/>
   
   
 </a></div>
@@ -443,10 +443,10 @@
 <span id="flpq"></span><h1>FLPQ: Formal-Language-Constrained Path Querying<a class="headerlink" href="#flpq-formal-language-constrained-path-querying" title="Link to this heading">#</a></h1>
 <dl class="field-list simple">
 <dt class="field-odd">Release<span class="colon">:</span></dt>
-<dd class="field-odd"><p>6.2.0</p>
+<dd class="field-odd"><p>6.3.0</p>
 </dd>
 <dt class="field-even">Date<span class="colon">:</span></dt>
-<dd class="field-even"><p>Nov 25, 2026</p>
+<dd class="field-even"><p>Dec 05, 2026</p>
 </dd>
 </dl>
 <p>Formal-language-constrained path querying (FLPQ) studies reachability in
@@ -778,7 +778,7 @@ has them — while the graph catalog stays shared. RPQ has no named templates:
 its queries are per-graph regular expressions documented on the per-graph
 pages.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Dataset
-├── Graphs           shared catalog (9 categories, 115 pages)
+├── Graphs           shared catalog (9 categories, 116 pages)
 ├── CFPQ             grammar templates (4 + indexed grammars) | applicable graphs
 ├── RPQ              per-graph queries (regular expressions)  | applicable graphs
 ├── MCFPQ            grammar templates (MCFG)                 | applicable graphs
@@ -801,9 +801,9 @@ Reachable pairs; one row per query, grouped by category), so every table
 stays small. The flat table survives as a downloadable CSV — the single
 source of truth for automatic processing — which gains a <code class="docutils literal notranslate"><span class="pre">category</span></code> and a
 <code class="docutils literal notranslate"><span class="pre">query_class</span></code> column so it is self-describing. A generator script in
-<code class="docutils literal notranslate"><span class="pre">utils/</span></code> (following the pattern of <code class="docutils literal notranslate"><span class="pre">utils/archive_sizes.py</span></code>) renders
-both the per-graph tables and the count columns of the category pages from
-that CSV, so no count is hand-maintained in two places.</p>
+<code class="docutils literal notranslate"><span class="pre">utils/</span></code> renders the per-graph tables from that CSV, and the per-category
+graph tables are rendered whole from the CSV and the registry
+(<a class="reference internal" href="utils.html#graph-tables"><span class="std std-ref">Graph tables</span></a>), so no count is hand-maintained in two places.</p>
 </section>
 </section>
 <section id="package-structure">
@@ -898,6 +898,7 @@ published to object storage as <code class="docutils literal notranslate"><span 
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"6.0.0"</span><span class="p">,</span>
   <span class="s2">"graphs"</span><span class="p">:</span> <span class="p">{</span> <span class="s2">"skos"</span><span class="p">:</span> <span class="p">{</span> <span class="s2">"category"</span><span class="p">:</span> <span class="s2">"rdf"</span><span class="p">,</span> <span class="s2">"num_nodes"</span><span class="p">:</span> <span class="mi">144</span><span class="p">,</span>
                         <span class="s2">"num_edges"</span><span class="p">:</span> <span class="mi">252</span><span class="p">,</span> <span class="s2">"size_mb"</span><span class="p">:</span> <span class="mf">0.003</span><span class="p">,</span>
+                        <span class="s2">"size_bytes"</span><span class="p">:</span> <span class="mi">3374</span><span class="p">,</span>
                         <span class="s2">"sha256"</span><span class="p">:</span> <span class="s2">"..."</span><span class="p">,</span>
                         <span class="s2">"queries"</span><span class="p">:</span> <span class="p">[</span> <span class="p">{</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"cfpq"</span><span class="p">,</span>
                                       <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"nested_parentheses_subClassOf"</span><span class="p">,</span>
@@ -906,11 +907,11 @@ published to object storage as <code class="docutils literal notranslate"><span 
 </div>
 <p>Field sources: the graph list and <code class="docutils literal notranslate"><span class="pre">category</span></code> from
 <code class="docutils literal notranslate"><span class="pre">reachable_pairs.csv</span></code>; <code class="docutils literal notranslate"><span class="pre">num_nodes</span></code>/<code class="docutils literal notranslate"><span class="pre">num_edges</span></code> from the MTX headers of
-the archive’s <code class="docutils literal notranslate"><span class="pre">graph/</span></code> dir; <code class="docutils literal notranslate"><span class="pre">size_mb</span></code> from the stored object size;
-<code class="docutils literal notranslate"><span class="pre">sha256</span></code> of the <code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code>; <code class="docutils literal notranslate"><span class="pre">queries</span></code> from the archive’s <code class="docutils literal notranslate"><span class="pre">queries/</span></code>
-tree. The repo-only <code class="docutils literal notranslate"><span class="pre">utils/generate_registry.py</span></code> (pattern of
-<code class="docutils literal notranslate"><span class="pre">utils/archive_sizes.py</span></code>) regenerates the file; it runs locally, never in
-CI (no-network policy).</p>
+the archive’s <code class="docutils literal notranslate"><span class="pre">graph/</span></code> dir; <code class="docutils literal notranslate"><span class="pre">size_bytes</span></code> the exact stored object size in
+bytes and <code class="docutils literal notranslate"><span class="pre">size_mb</span></code> (three decimals) derived from it; <code class="docutils literal notranslate"><span class="pre">sha256</span></code> of the
+<code class="docutils literal notranslate"><span class="pre">.tar.gz</span></code>; <code class="docutils literal notranslate"><span class="pre">queries</span></code> from the archive’s <code class="docutils literal notranslate"><span class="pre">queries/</span></code> tree. The repo-only
+<code class="docutils literal notranslate"><span class="pre">utils/generate_registry.py</span></code> regenerates the file; it runs locally, never
+in CI (no-network policy).</p>
 <p>The metadata API never touches the network: <code class="docutils literal notranslate"><span class="pre">graph_names()</span> <span class="pre">-&gt;</span>
 <span class="pre">list[str]</span></code> (named to avoid clashing with the <code class="docutils literal notranslate"><span class="pre">flpq_data.graphs</span></code>
 subpackage),

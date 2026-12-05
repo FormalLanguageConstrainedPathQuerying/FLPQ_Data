@@ -1,0 +1,5216 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>wikidata &#8212; FLPQ_Data 6.3.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=cb8930eaaf36d9849b67" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d9aafeaa" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/copybutton.css?v=b2a5787b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/about.css?v=48cf5573" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=fdb814aa" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=cb8930eaaf36d9849b67"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
+
+    <script src="../../_static/documentation_options.js?v=fc4b925d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'graphs/data/wikidata';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="search" type="application/opensearchdescription+xml"
+          title="Search within FLPQ_Data 6.3.0 documentation"
+          href="../../_static/opensearch.xml"/>
+    <link rel="author" title="About these documents" href="../../about.html" />
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="yago2s" href="yago2s.html" />
+    <link rel="prev" title="pokec" href="pokec.html" />
+<!-- Dataset metadata -->
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org/",
+        "@type": "Dataset",
+        "name": "FLPQ_Data",
+        "description": "Dataset contains graphs and grammars for Formal Language constrained Path-Querying algorithms evaluation.",
+        "keywords": [
+            "GRAPHS",
+            "GRAMMARS",
+            "FORMAL-LANGUAGE",
+            "PATH-QUERY"
+        ],
+        "creator": [
+            {
+                "@type": "Organization",
+                "url": "https://spbu.ru/",
+                "name": "Saint Petersburg State University"
+            }
+        ],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "hasPart": [
+            {
+                "@type": "Dataset",
+                "name": "Geospecies knowledge database",
+                "description": "Graph related to taxonomic hierarchy and geographical information of animal species",
+                "license": "http://creativecommons.org/licenses/by-sa/3.0/us/"
+            },
+            {
+                "@type": "Dataset",
+                "name": "UniProt databases",
+                "description": "Core and supporting datasets from UniProt protein sequences databases",
+                "license": "http://creativecommons.org/licenses/by/4.0/"
+            }
+        ]
+    }
+</script>
+<!-- End of the dataset metadata -->
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/FLPQDataLogo.svg" class="logo__image only-light" alt="FLPQ_Data 6.3.0 documentation - Home"/>
+    <img src="../../_static/FLPQDataLogo.svg" class="logo__image only-dark pst-js-only" alt="FLPQ_Data 6.3.0 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../flpq.html">
+    FLPQ: Formal-Language-Constrained Path Querying
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../dataset.html">
+    Dataset
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/FormalLanguageConstrainedPathQuerying/FLPQ_Data" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flpq-data/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../flpq.html">
+    FLPQ: Formal-Language-Constrained Path Querying
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../dataset.html">
+    Dataset
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/FormalLanguageConstrainedPathQuerying/FLPQ_Data" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/flpq-data/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Graphs</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../c_alias_analysis.html">C alias analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../rdf.html">RDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../java_points_to.html">Java points-to graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../field_sensitive_alias.html">Field-Sensitive Alias</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../context_sensitive_data_flow.html">Context-Sensitive Data-Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data_provenance.html">Data Provenance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../name_resolution.html">Name Resolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../biological_uniprot.html">Biological graphs from UniProt</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../social_networks.html">Social Networks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="pokec.html">pokec</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">wikidata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="yago2s.html">yago2s</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../queries/cfpq/index.html">CFPQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../queries/rpq/index.html">RPQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../queries/mcfpq/index.html">MCFPQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reachable_pairs.html">Reachable Pair Counts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing_data.html">Contributing data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../file_structure.html">File structure</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../dataset.html" class="nav-link">Dataset</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Graphs</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../social_networks.html" class="nav-link">Social Networks</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">wikidata</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="wikidata">
+<span id="id1"></span><h1><a class="toc-backref" href="#id3" role="doc-backlink">wikidata</a><a class="headerlink" href="#wikidata" title="Link to this heading">#</a></h1>
+<nav class="contents" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#wikidata" id="id3">wikidata</a></p>
+<ul>
+<li><p><a class="reference internal" href="#info" id="id4">Info</a></p></li>
+<li><p><a class="reference internal" href="#construction" id="id5">Construction</a></p></li>
+<li><p><a class="reference internal" href="#caveats" id="id6">Caveats</a></p></li>
+<li><p><a class="reference internal" href="#graph-statistics" id="id7">Graph Statistics</a></p></li>
+<li><p><a class="reference internal" href="#edges-statistics" id="id8">Edges Statistics</a></p></li>
+<li><p><a class="reference internal" href="#queries" id="id9">Queries</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<p>A directed projection of a Wikidata truthy dump supporting regular path
+queries over Wikidata relations. Wikidata is an RDF knowledge base, which is
+more expressive than a directed graph: its statements may involve literals,
+blank nodes, property entities and other endpoint kinds. This graph keeps
+only the part of the dump that a directed graph can carry: edges between Q
+items labelled by direct properties.</p>
+<section id="info">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Info</a><a class="headerlink" href="#info" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Full Name</p></td>
+<td><p>wikidata</p></td>
+</tr>
+<tr class="row-odd"><td><p>Direct download</p></td>
+<td><p><a class="reference external" href="https://cfpq-data.storage.yandexcloud.net/6.0.0/graph/wikidata.tar.gz">.tar.gz</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Source</p></td>
+<td><p><a class="reference external" href="https://figshare.com/s/50b7544ad6b1f51de060">Wikidata truthy direct-properties distribution</a>;
+<a class="reference external" href="https://ceur-ws.org/Vol-3409/paper13.pdf">MillenniumDB Path Query Challenge</a>
+(<a class="reference external" href="https://github.com/MillenniumDB/path-query-challenge">repository</a>);
+<a class="reference external" href="https://aidanhogan.com/docs/ring-graph-rpq.pdf">Time- and Space-Efficient Regular Path Queries</a>
+(<a class="reference external" href="https://github.com/adriangbrandon/Ring-RPQ">repository</a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>License</p></td>
+<td><p>Source graph: CC BY 4.0 as displayed on Figshare; MillenniumDB queries
+(<code class="docutils literal notranslate"><span class="pre">rpq/1</span></code>-<code class="docutils literal notranslate"><span class="pre">rpq/23</span></code>): CC BY 4.0; Ring-RPQ queries (<code class="docutils literal notranslate"><span class="pre">rpq/24</span></code>-<code class="docutils literal notranslate"><span class="pre">rpq/112</span></code>):
+from a collection distributed under GPL-3.0, used as data</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="construction">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Construction</a><a class="headerlink" href="#construction" title="Link to this heading">#</a></h2>
+<p>The input was the <code class="docutils literal notranslate"><span class="pre">truthy_direct_properties.nt.bz2</span></code> Wikidata truthy dump
+(1,257,169,959 triples). The preparation:</p>
+<ul class="simple">
+<li><p>registered every canonical <code class="docutils literal notranslate"><span class="pre">Q&lt;number&gt;</span></code> item appearing as a subject or
+object before filtering edges, preserving vertices that subsequently
+became isolated;</p></li>
+<li><p>retained only direct <code class="docutils literal notranslate"><span class="pre">P&lt;number&gt;</span></code> predicates and edges whose both
+endpoints were Q items; literal values, blank nodes, property entities and
+external IRIs were excluded as edge endpoints;</p></li>
+<li><p>rejected predicates containing <code class="docutils literal notranslate"><span class="pre">#</span></code>, explicitly marked inverse predicates
+and non-direct property namespaces; these filters removed no triples from
+this already direct-property dump;</p></li>
+<li><p>endpoint filtering removed 646,775,892 triples; exact deduplication of the
+remaining (subject, predicate, object) triples removed 1,035,142
+duplicates, leaving 609,358,925 edges; self-loops and differently labelled
+edges between the same vertices were preserved.</p></li>
+</ul>
+<p>All 92,510,251 registered vertices remain, including 908,517 isolated
+vertices. Of the 8,604 encountered direct properties, 1,393 occur on at
+least one retained edge and are stored; the remaining 7,211 occur on no
+retained edge and are not stored, because they cannot occur on any walk of
+this graph.</p>
+</section>
+<section id="caveats">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Caveats</a><a class="headerlink" href="#caveats" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>This graph is a projection of an RDF knowledge base onto a directed graph;
+statements involving literals, blank nodes, property entities and other
+endpoint kinds are not represented.</p></li>
+<li><p>Direct properties that occur on no retained edge are not stored; they
+cannot occur on any walk of this graph.</p></li>
+<li><p>The 112 queries are a curated subset of the two source workloads (queries
+<code class="docutils literal notranslate"><span class="pre">rpq/1</span></code>-<code class="docutils literal notranslate"><span class="pre">rpq/23</span></code>: MillenniumDB category III; <code class="docutils literal notranslate"><span class="pre">rpq/24</span></code>-<code class="docutils literal notranslate"><span class="pre">rpq/112</span></code>:
+Ring-RPQ’s Wikidata <code class="docutils literal notranslate"><span class="pre">paths.tsv</span></code>); languages appearing in both
+collections are stored once.</p></li>
+<li><p>Endpoint variables are independent: repeated endpoint variable names in
+the source queries were treated as independent variables.</p></li>
+<li><p>Queries whose reference answers were empty were removed; every included
+query has a nonempty answer.</p></li>
+</ul>
+</section>
+<section id="graph-statistics">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Graph Statistics</a><a class="headerlink" href="#graph-statistics" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Num Nodes</p></th>
+<th class="head"><p>Num Edges</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>92510251</p></td>
+<td><p>609358925</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="edges-statistics">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Edges Statistics</a><a class="headerlink" href="#edges-statistics" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Edge Label</p></th>
+<th class="head"><p>Num Edge Label</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>P2860</p></td>
+<td><p>252405417</p></td>
+</tr>
+<tr class="row-odd"><td><p>P31</p></td>
+<td><p>95736888</p></td>
+</tr>
+<tr class="row-even"><td><p>P1433</p></td>
+<td><p>37343471</p></td>
+</tr>
+<tr class="row-odd"><td><p>P50</p></td>
+<td><p>21081509</p></td>
+</tr>
+<tr class="row-even"><td><p>P921</p></td>
+<td><p>14674150</p></td>
+</tr>
+<tr class="row-odd"><td><p>P17</p></td>
+<td><p>13993590</p></td>
+</tr>
+<tr class="row-even"><td><p>P407</p></td>
+<td><p>13892508</p></td>
+</tr>
+<tr class="row-odd"><td><p>P131</p></td>
+<td><p>10596933</p></td>
+</tr>
+<tr class="row-even"><td><p>P106</p></td>
+<td><p>8530909</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6259</p></td>
+<td><p>8083716</p></td>
+</tr>
+<tr class="row-even"><td><p>P59</p></td>
+<td><p>7377454</p></td>
+</tr>
+<tr class="row-odd"><td><p>P21</p></td>
+<td><p>7305119</p></td>
+</tr>
+<tr class="row-even"><td><p>P735</p></td>
+<td><p>6052638</p></td>
+</tr>
+<tr class="row-odd"><td><p>P684</p></td>
+<td><p>4317640</p></td>
+</tr>
+<tr class="row-even"><td><p>P27</p></td>
+<td><p>4096620</p></td>
+</tr>
+<tr class="row-odd"><td><p>P361</p></td>
+<td><p>3901598</p></td>
+</tr>
+<tr class="row-even"><td><p>P734</p></td>
+<td><p>3277535</p></td>
+</tr>
+<tr class="row-odd"><td><p>P279</p></td>
+<td><p>3127933</p></td>
+</tr>
+<tr class="row-even"><td><p>P171</p></td>
+<td><p>3092750</p></td>
+</tr>
+<tr class="row-odd"><td><p>P105</p></td>
+<td><p>3082495</p></td>
+</tr>
+<tr class="row-even"><td><p>P703</p></td>
+<td><p>2936808</p></td>
+</tr>
+<tr class="row-odd"><td><p>P19</p></td>
+<td><p>2798839</p></td>
+</tr>
+<tr class="row-even"><td><p>P971</p></td>
+<td><p>2163949</p></td>
+</tr>
+<tr class="row-odd"><td><p>P276</p></td>
+<td><p>2123160</p></td>
+</tr>
+<tr class="row-even"><td><p>P69</p></td>
+<td><p>2098794</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1412</p></td>
+<td><p>2043564</p></td>
+</tr>
+<tr class="row-even"><td><p>P1435</p></td>
+<td><p>2013281</p></td>
+</tr>
+<tr class="row-odd"><td><p>P421</p></td>
+<td><p>1978252</p></td>
+</tr>
+<tr class="row-even"><td><p>P641</p></td>
+<td><p>1805521</p></td>
+</tr>
+<tr class="row-odd"><td><p>P527</p></td>
+<td><p>1735556</p></td>
+</tr>
+<tr class="row-even"><td><p>P195</p></td>
+<td><p>1617544</p></td>
+</tr>
+<tr class="row-odd"><td><p>P108</p></td>
+<td><p>1449937</p></td>
+</tr>
+<tr class="row-even"><td><p>P136</p></td>
+<td><p>1433374</p></td>
+</tr>
+<tr class="row-odd"><td><p>P40</p></td>
+<td><p>1419259</p></td>
+</tr>
+<tr class="row-even"><td><p>P54</p></td>
+<td><p>1397234</p></td>
+</tr>
+<tr class="row-odd"><td><p>P161</p></td>
+<td><p>1337512</p></td>
+</tr>
+<tr class="row-even"><td><p>P6216</p></td>
+<td><p>1307233</p></td>
+</tr>
+<tr class="row-odd"><td><p>P495</p></td>
+<td><p>1272819</p></td>
+</tr>
+<tr class="row-even"><td><p>P166</p></td>
+<td><p>1163065</p></td>
+</tr>
+<tr class="row-odd"><td><p>P186</p></td>
+<td><p>1152085</p></td>
+</tr>
+<tr class="row-even"><td><p>P680</p></td>
+<td><p>1149394</p></td>
+</tr>
+<tr class="row-odd"><td><p>P682</p></td>
+<td><p>1134662</p></td>
+</tr>
+<tr class="row-even"><td><p>P20</p></td>
+<td><p>1127350</p></td>
+</tr>
+<tr class="row-odd"><td><p>P39</p></td>
+<td><p>1118336</p></td>
+</tr>
+<tr class="row-even"><td><p>P155</p></td>
+<td><p>1035318</p></td>
+</tr>
+<tr class="row-odd"><td><p>P150</p></td>
+<td><p>1028898</p></td>
+</tr>
+<tr class="row-even"><td><p>P156</p></td>
+<td><p>1027974</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2548</p></td>
+<td><p>1012931</p></td>
+</tr>
+<tr class="row-even"><td><p>P702</p></td>
+<td><p>976712</p></td>
+</tr>
+<tr class="row-odd"><td><p>P688</p></td>
+<td><p>973694</p></td>
+</tr>
+<tr class="row-even"><td><p>P1001</p></td>
+<td><p>886263</p></td>
+</tr>
+<tr class="row-odd"><td><p>P22</p></td>
+<td><p>871838</p></td>
+</tr>
+<tr class="row-even"><td><p>P1343</p></td>
+<td><p>854389</p></td>
+</tr>
+<tr class="row-odd"><td><p>P681</p></td>
+<td><p>840175</p></td>
+</tr>
+<tr class="row-even"><td><p>P7959</p></td>
+<td><p>774871</p></td>
+</tr>
+<tr class="row-odd"><td><p>P170</p></td>
+<td><p>759552</p></td>
+</tr>
+<tr class="row-even"><td><p>P4224</p></td>
+<td><p>747369</p></td>
+</tr>
+<tr class="row-odd"><td><p>P26</p></td>
+<td><p>688432</p></td>
+</tr>
+<tr class="row-even"><td><p>P301</p></td>
+<td><p>660988</p></td>
+</tr>
+<tr class="row-odd"><td><p>P910</p></td>
+<td><p>659734</p></td>
+</tr>
+<tr class="row-even"><td><p>P179</p></td>
+<td><p>649760</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1344</p></td>
+<td><p>636025</p></td>
+</tr>
+<tr class="row-even"><td><p>P1889</p></td>
+<td><p>625646</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1057</p></td>
+<td><p>597915</p></td>
+</tr>
+<tr class="row-even"><td><p>P47</p></td>
+<td><p>593939</p></td>
+</tr>
+<tr class="row-odd"><td><p>P180</p></td>
+<td><p>577283</p></td>
+</tr>
+<tr class="row-even"><td><p>P25</p></td>
+<td><p>546446</p></td>
+</tr>
+<tr class="row-odd"><td><p>P282</p></td>
+<td><p>534763</p></td>
+</tr>
+<tr class="row-even"><td><p>P5008</p></td>
+<td><p>523486</p></td>
+</tr>
+<tr class="row-odd"><td><p>P137</p></td>
+<td><p>492890</p></td>
+</tr>
+<tr class="row-even"><td><p>P175</p></td>
+<td><p>464992</p></td>
+</tr>
+<tr class="row-odd"><td><p>P102</p></td>
+<td><p>443405</p></td>
+</tr>
+<tr class="row-even"><td><p>P793</p></td>
+<td><p>438182</p></td>
+</tr>
+<tr class="row-odd"><td><p>P127</p></td>
+<td><p>437025</p></td>
+</tr>
+<tr class="row-even"><td><p>P6224</p></td>
+<td><p>413729</p></td>
+</tr>
+<tr class="row-odd"><td><p>P413</p></td>
+<td><p>397667</p></td>
+</tr>
+<tr class="row-even"><td><p>P159</p></td>
+<td><p>395243</p></td>
+</tr>
+<tr class="row-odd"><td><p>P710</p></td>
+<td><p>388354</p></td>
+</tr>
+<tr class="row-even"><td><p>P140</p></td>
+<td><p>381099</p></td>
+</tr>
+<tr class="row-odd"><td><p>P463</p></td>
+<td><p>376523</p></td>
+</tr>
+<tr class="row-even"><td><p>P3373</p></td>
+<td><p>372314</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8363</p></td>
+<td><p>347643</p></td>
+</tr>
+<tr class="row-even"><td><p>P2094</p></td>
+<td><p>339415</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7763</p></td>
+<td><p>334732</p></td>
+</tr>
+<tr class="row-even"><td><p>P2868</p></td>
+<td><p>332806</p></td>
+</tr>
+<tr class="row-odd"><td><p>P881</p></td>
+<td><p>330026</p></td>
+</tr>
+<tr class="row-even"><td><p>P364</p></td>
+<td><p>328945</p></td>
+</tr>
+<tr class="row-odd"><td><p>P128</p></td>
+<td><p>326081</p></td>
+</tr>
+<tr class="row-even"><td><p>P264</p></td>
+<td><p>323682</p></td>
+</tr>
+<tr class="row-odd"><td><p>P138</p></td>
+<td><p>322256</p></td>
+</tr>
+<tr class="row-even"><td><p>P57</p></td>
+<td><p>312966</p></td>
+</tr>
+<tr class="row-odd"><td><p>P126</p></td>
+<td><p>309505</p></td>
+</tr>
+<tr class="row-even"><td><p>P937</p></td>
+<td><p>301969</p></td>
+</tr>
+<tr class="row-odd"><td><p>P184</p></td>
+<td><p>296238</p></td>
+</tr>
+<tr class="row-even"><td><p>P185</p></td>
+<td><p>291148</p></td>
+</tr>
+<tr class="row-odd"><td><p>P123</p></td>
+<td><p>284556</p></td>
+</tr>
+<tr class="row-even"><td><p>P6153</p></td>
+<td><p>266359</p></td>
+</tr>
+<tr class="row-odd"><td><p>P460</p></td>
+<td><p>264235</p></td>
+</tr>
+<tr class="row-even"><td><p>P2817</p></td>
+<td><p>259811</p></td>
+</tr>
+<tr class="row-odd"><td><p>P291</p></td>
+<td><p>245440</p></td>
+</tr>
+<tr class="row-even"><td><p>P6379</p></td>
+<td><p>243733</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1050</p></td>
+<td><p>239599</p></td>
+</tr>
+<tr class="row-even"><td><p>P551</p></td>
+<td><p>236688</p></td>
+</tr>
+<tr class="row-odd"><td><p>P360</p></td>
+<td><p>223411</p></td>
+</tr>
+<tr class="row-even"><td><p>P1346</p></td>
+<td><p>218113</p></td>
+</tr>
+<tr class="row-odd"><td><p>P101</p></td>
+<td><p>216783</p></td>
+</tr>
+<tr class="row-even"><td><p>P1303</p></td>
+<td><p>202433</p></td>
+</tr>
+<tr class="row-odd"><td><p>P607</p></td>
+<td><p>201977</p></td>
+</tr>
+<tr class="row-even"><td><p>P7261</p></td>
+<td><p>201024</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2894</p></td>
+<td><p>192247</p></td>
+</tr>
+<tr class="row-even"><td><p>P119</p></td>
+<td><p>191068</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7228</p></td>
+<td><p>188940</p></td>
+</tr>
+<tr class="row-even"><td><p>P103</p></td>
+<td><p>180807</p></td>
+</tr>
+<tr class="row-odd"><td><p>P462</p></td>
+<td><p>177848</p></td>
+</tr>
+<tr class="row-even"><td><p>P118</p></td>
+<td><p>177000</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6099</p></td>
+<td><p>176860</p></td>
+</tr>
+<tr class="row-even"><td><p>P58</p></td>
+<td><p>174065</p></td>
+</tr>
+<tr class="row-odd"><td><p>P86</p></td>
+<td><p>172922</p></td>
+</tr>
+<tr class="row-even"><td><p>P1532</p></td>
+<td><p>172182</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1454</p></td>
+<td><p>171113</p></td>
+</tr>
+<tr class="row-even"><td><p>P197</p></td>
+<td><p>170034</p></td>
+</tr>
+<tr class="row-odd"><td><p>P162</p></td>
+<td><p>168089</p></td>
+</tr>
+<tr class="row-even"><td><p>P859</p></td>
+<td><p>164314</p></td>
+</tr>
+<tr class="row-odd"><td><p>P750</p></td>
+<td><p>161691</p></td>
+</tr>
+<tr class="row-even"><td><p>P2348</p></td>
+<td><p>159650</p></td>
+</tr>
+<tr class="row-odd"><td><p>P566</p></td>
+<td><p>157802</p></td>
+</tr>
+<tr class="row-even"><td><p>P5572</p></td>
+<td><p>154259</p></td>
+</tr>
+<tr class="row-odd"><td><p>P172</p></td>
+<td><p>150918</p></td>
+</tr>
+<tr class="row-even"><td><p>P4844</p></td>
+<td><p>147277</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2789</p></td>
+<td><p>146466</p></td>
+</tr>
+<tr class="row-even"><td><p>P2632</p></td>
+<td><p>146242</p></td>
+</tr>
+<tr class="row-odd"><td><p>P275</p></td>
+<td><p>141396</p></td>
+</tr>
+<tr class="row-even"><td><p>P669</p></td>
+<td><p>139185</p></td>
+</tr>
+<tr class="row-odd"><td><p>P410</p></td>
+<td><p>137577</p></td>
+</tr>
+<tr class="row-even"><td><p>P437</p></td>
+<td><p>136064</p></td>
+</tr>
+<tr class="row-odd"><td><p>P141</p></td>
+<td><p>135749</p></td>
+</tr>
+<tr class="row-even"><td><p>P708</p></td>
+<td><p>135539</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9072</p></td>
+<td><p>129796</p></td>
+</tr>
+<tr class="row-even"><td><p>P1923</p></td>
+<td><p>124998</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7727</p></td>
+<td><p>123665</p></td>
+</tr>
+<tr class="row-even"><td><p>P1478</p></td>
+<td><p>123140</p></td>
+</tr>
+<tr class="row-odd"><td><p>P176</p></td>
+<td><p>120456</p></td>
+</tr>
+<tr class="row-even"><td><p>P2079</p></td>
+<td><p>118388</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5323</p></td>
+<td><p>117993</p></td>
+</tr>
+<tr class="row-even"><td><p>P512</p></td>
+<td><p>117848</p></td>
+</tr>
+<tr class="row-odd"><td><p>P149</p></td>
+<td><p>116346</p></td>
+</tr>
+<tr class="row-even"><td><p>P3602</p></td>
+<td><p>115190</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1441</p></td>
+<td><p>113739</p></td>
+</tr>
+<tr class="row-even"><td><p>P749</p></td>
+<td><p>111177</p></td>
+</tr>
+<tr class="row-odd"><td><p>P36</p></td>
+<td><p>110272</p></td>
+</tr>
+<tr class="row-even"><td><p>P272</p></td>
+<td><p>110023</p></td>
+</tr>
+<tr class="row-odd"><td><p>P509</p></td>
+<td><p>109092</p></td>
+</tr>
+<tr class="row-even"><td><p>P1269</p></td>
+<td><p>106385</p></td>
+</tr>
+<tr class="row-odd"><td><p>P403</p></td>
+<td><p>101719</p></td>
+</tr>
+<tr class="row-even"><td><p>P196</p></td>
+<td><p>97308</p></td>
+</tr>
+<tr class="row-odd"><td><p>P241</p></td>
+<td><p>96700</p></td>
+</tr>
+<tr class="row-even"><td><p>P81</p></td>
+<td><p>94234</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1196</p></td>
+<td><p>92356</p></td>
+</tr>
+<tr class="row-even"><td><p>P6886</p></td>
+<td><p>91781</p></td>
+</tr>
+<tr class="row-odd"><td><p>P344</p></td>
+<td><p>87011</p></td>
+</tr>
+<tr class="row-even"><td><p>P355</p></td>
+<td><p>84590</p></td>
+</tr>
+<tr class="row-odd"><td><p>P366</p></td>
+<td><p>83470</p></td>
+</tr>
+<tr class="row-even"><td><p>P61</p></td>
+<td><p>83417</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1598</p></td>
+<td><p>83323</p></td>
+</tr>
+<tr class="row-even"><td><p>P800</p></td>
+<td><p>82217</p></td>
+</tr>
+<tr class="row-odd"><td><p>P674</p></td>
+<td><p>81974</p></td>
+</tr>
+<tr class="row-even"><td><p>P840</p></td>
+<td><p>81371</p></td>
+</tr>
+<tr class="row-odd"><td><p>P53</p></td>
+<td><p>80386</p></td>
+</tr>
+<tr class="row-even"><td><p>P400</p></td>
+<td><p>80247</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4510</p></td>
+<td><p>80193</p></td>
+</tr>
+<tr class="row-even"><td><p>P1376</p></td>
+<td><p>80113</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6275</p></td>
+<td><p>79376</p></td>
+</tr>
+<tr class="row-even"><td><p>P664</p></td>
+<td><p>78731</p></td>
+</tr>
+<tr class="row-odd"><td><p>P449</p></td>
+<td><p>78485</p></td>
+</tr>
+<tr class="row-even"><td><p>P747</p></td>
+<td><p>77665</p></td>
+</tr>
+<tr class="row-odd"><td><p>P629</p></td>
+<td><p>77638</p></td>
+</tr>
+<tr class="row-even"><td><p>P4614</p></td>
+<td><p>77386</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1365</p></td>
+<td><p>77243</p></td>
+</tr>
+<tr class="row-even"><td><p>P1366</p></td>
+<td><p>76582</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3450</p></td>
+<td><p>76573</p></td>
+</tr>
+<tr class="row-even"><td><p>P452</p></td>
+<td><p>76528</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1416</p></td>
+<td><p>74731</p></td>
+</tr>
+<tr class="row-even"><td><p>P1071</p></td>
+<td><p>74346</p></td>
+</tr>
+<tr class="row-odd"><td><p>P974</p></td>
+<td><p>74231</p></td>
+</tr>
+<tr class="row-even"><td><p>P1066</p></td>
+<td><p>74072</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2321</p></td>
+<td><p>72623</p></td>
+</tr>
+<tr class="row-even"><td><p>P30</p></td>
+<td><p>69304</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5138</p></td>
+<td><p>69071</p></td>
+</tr>
+<tr class="row-even"><td><p>P726</p></td>
+<td><p>68310</p></td>
+</tr>
+<tr class="row-odd"><td><p>P84</p></td>
+<td><p>68037</p></td>
+</tr>
+<tr class="row-even"><td><p>P972</p></td>
+<td><p>67597</p></td>
+</tr>
+<tr class="row-odd"><td><p>P706</p></td>
+<td><p>67433</p></td>
+</tr>
+<tr class="row-even"><td><p>P485</p></td>
+<td><p>67389</p></td>
+</tr>
+<tr class="row-odd"><td><p>P206</p></td>
+<td><p>66110</p></td>
+</tr>
+<tr class="row-even"><td><p>P112</p></td>
+<td><p>63737</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7938</p></td>
+<td><p>62378</p></td>
+</tr>
+<tr class="row-even"><td><p>P8047</p></td>
+<td><p>62099</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1313</p></td>
+<td><p>61937</p></td>
+</tr>
+<tr class="row-even"><td><p>P945</p></td>
+<td><p>59536</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5607</p></td>
+<td><p>58876</p></td>
+</tr>
+<tr class="row-even"><td><p>P802</p></td>
+<td><p>57612</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5166</p></td>
+<td><p>57378</p></td>
+</tr>
+<tr class="row-even"><td><p>P135</p></td>
+<td><p>55942</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4552</p></td>
+<td><p>55428</p></td>
+</tr>
+<tr class="row-even"><td><p>P4908</p></td>
+<td><p>55426</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8875</p></td>
+<td><p>54374</p></td>
+</tr>
+<tr class="row-even"><td><p>P4101</p></td>
+<td><p>54202</p></td>
+</tr>
+<tr class="row-odd"><td><p>P559</p></td>
+<td><p>53881</p></td>
+</tr>
+<tr class="row-even"><td><p>P65</p></td>
+<td><p>53719</p></td>
+</tr>
+<tr class="row-odd"><td><p>P511</p></td>
+<td><p>50571</p></td>
+</tr>
+<tr class="row-even"><td><p>P16</p></td>
+<td><p>50526</p></td>
+</tr>
+<tr class="row-odd"><td><p>P457</p></td>
+<td><p>50045</p></td>
+</tr>
+<tr class="row-even"><td><p>P1040</p></td>
+<td><p>49323</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1552</p></td>
+<td><p>49280</p></td>
+</tr>
+<tr class="row-even"><td><p>P97</p></td>
+<td><p>48658</p></td>
+</tr>
+<tr class="row-odd"><td><p>P190</p></td>
+<td><p>47848</p></td>
+</tr>
+<tr class="row-even"><td><p>P1753</p></td>
+<td><p>47676</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8005</p></td>
+<td><p>47466</p></td>
+</tr>
+<tr class="row-even"><td><p>P1754</p></td>
+<td><p>47443</p></td>
+</tr>
+<tr class="row-odd"><td><p>P725</p></td>
+<td><p>47402</p></td>
+</tr>
+<tr class="row-even"><td><p>P1817</p></td>
+<td><p>46952</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1411</p></td>
+<td><p>45875</p></td>
+</tr>
+<tr class="row-even"><td><p>P144</p></td>
+<td><p>45583</p></td>
+</tr>
+<tr class="row-odd"><td><p>P467</p></td>
+<td><p>43683</p></td>
+</tr>
+<tr class="row-even"><td><p>P2417</p></td>
+<td><p>42617</p></td>
+</tr>
+<tr class="row-odd"><td><p>P740</p></td>
+<td><p>42070</p></td>
+</tr>
+<tr class="row-even"><td><p>P9493</p></td>
+<td><p>42005</p></td>
+</tr>
+<tr class="row-odd"><td><p>P814</p></td>
+<td><p>41601</p></td>
+</tr>
+<tr class="row-even"><td><p>P3432</p></td>
+<td><p>40911</p></td>
+</tr>
+<tr class="row-odd"><td><p>P825</p></td>
+<td><p>40608</p></td>
+</tr>
+<tr class="row-even"><td><p>P1830</p></td>
+<td><p>40311</p></td>
+</tr>
+<tr class="row-odd"><td><p>P178</p></td>
+<td><p>40299</p></td>
+</tr>
+<tr class="row-even"><td><p>P767</p></td>
+<td><p>39152</p></td>
+</tr>
+<tr class="row-odd"><td><p>P541</p></td>
+<td><p>38765</p></td>
+</tr>
+<tr class="row-even"><td><p>P2936</p></td>
+<td><p>38742</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1038</p></td>
+<td><p>38287</p></td>
+</tr>
+<tr class="row-even"><td><p>P2567</p></td>
+<td><p>37899</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1464</p></td>
+<td><p>37456</p></td>
+</tr>
+<tr class="row-even"><td><p>P1056</p></td>
+<td><p>36965</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2416</p></td>
+<td><p>35763</p></td>
+</tr>
+<tr class="row-even"><td><p>P404</p></td>
+<td><p>35687</p></td>
+</tr>
+<tr class="row-odd"><td><p>P676</p></td>
+<td><p>35198</p></td>
+</tr>
+<tr class="row-even"><td><p>P1950</p></td>
+<td><p>35192</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2061</p></td>
+<td><p>33212</p></td>
+</tr>
+<tr class="row-even"><td><p>P412</p></td>
+<td><p>33115</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2670</p></td>
+<td><p>33086</p></td>
+</tr>
+<tr class="row-even"><td><p>P2568</p></td>
+<td><p>32360</p></td>
+</tr>
+<tr class="row-odd"><td><p>P306</p></td>
+<td><p>32245</p></td>
+</tr>
+<tr class="row-even"><td><p>P1383</p></td>
+<td><p>32116</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5522</p></td>
+<td><p>31984</p></td>
+</tr>
+<tr class="row-even"><td><p>P609</p></td>
+<td><p>31502</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1853</p></td>
+<td><p>31460</p></td>
+</tr>
+<tr class="row-even"><td><p>P115</p></td>
+<td><p>31438</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2507</p></td>
+<td><p>31408</p></td>
+</tr>
+<tr class="row-even"><td><p>P7937</p></td>
+<td><p>30218</p></td>
+</tr>
+<tr class="row-odd"><td><p>P466</p></td>
+<td><p>29396</p></td>
+</tr>
+<tr class="row-even"><td><p>P915</p></td>
+<td><p>29141</p></td>
+</tr>
+<tr class="row-odd"><td><p>P790</p></td>
+<td><p>29108</p></td>
+</tr>
+<tr class="row-even"><td><p>P611</p></td>
+<td><p>28757</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1427</p></td>
+<td><p>28721</p></td>
+</tr>
+<tr class="row-even"><td><p>P1792</p></td>
+<td><p>28388</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7782</p></td>
+<td><p>28093</p></td>
+</tr>
+<tr class="row-even"><td><p>P3148</p></td>
+<td><p>27842</p></td>
+</tr>
+<tr class="row-odd"><td><p>P427</p></td>
+<td><p>27503</p></td>
+</tr>
+<tr class="row-even"><td><p>P2962</p></td>
+<td><p>27333</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1080</p></td>
+<td><p>27202</p></td>
+</tr>
+<tr class="row-even"><td><p>P98</p></td>
+<td><p>27102</p></td>
+</tr>
+<tr class="row-odd"><td><p>P183</p></td>
+<td><p>27097</p></td>
+</tr>
+<tr class="row-even"><td><p>P658</p></td>
+<td><p>26917</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3578</p></td>
+<td><p>26869</p></td>
+</tr>
+<tr class="row-even"><td><p>P3018</p></td>
+<td><p>26558</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2354</p></td>
+<td><p>25758</p></td>
+</tr>
+<tr class="row-even"><td><p>P189</p></td>
+<td><p>25418</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5236</p></td>
+<td><p>24914</p></td>
+</tr>
+<tr class="row-even"><td><p>P6</p></td>
+<td><p>24878</p></td>
+</tr>
+<tr class="row-odd"><td><p>P371</p></td>
+<td><p>24467</p></td>
+</tr>
+<tr class="row-even"><td><p>P1064</p></td>
+<td><p>23461</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1444</p></td>
+<td><p>22690</p></td>
+</tr>
+<tr class="row-even"><td><p>P88</p></td>
+<td><p>22120</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1192</p></td>
+<td><p>21966</p></td>
+</tr>
+<tr class="row-even"><td><p>P991</p></td>
+<td><p>21559</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1142</p></td>
+<td><p>21552</p></td>
+</tr>
+<tr class="row-even"><td><p>P8345</p></td>
+<td><p>21535</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4884</p></td>
+<td><p>20956</p></td>
+</tr>
+<tr class="row-even"><td><p>P547</p></td>
+<td><p>20855</p></td>
+</tr>
+<tr class="row-odd"><td><p>P488</p></td>
+<td><p>20679</p></td>
+</tr>
+<tr class="row-even"><td><p>P3842</p></td>
+<td><p>20601</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1652</p></td>
+<td><p>19779</p></td>
+</tr>
+<tr class="row-even"><td><p>P2758</p></td>
+<td><p>19751</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2283</p></td>
+<td><p>19350</p></td>
+</tr>
+<tr class="row-even"><td><p>P461</p></td>
+<td><p>19171</p></td>
+</tr>
+<tr class="row-odd"><td><p>P768</p></td>
+<td><p>18921</p></td>
+</tr>
+<tr class="row-even"><td><p>P1456</p></td>
+<td><p>18900</p></td>
+</tr>
+<tr class="row-odd"><td><p>P177</p></td>
+<td><p>18888</p></td>
+</tr>
+<tr class="row-even"><td><p>P1423</p></td>
+<td><p>18675</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1424</p></td>
+<td><p>18491</p></td>
+</tr>
+<tr class="row-even"><td><p>P532</p></td>
+<td><p>18254</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5021</p></td>
+<td><p>18211</p></td>
+</tr>
+<tr class="row-even"><td><p>P6339</p></td>
+<td><p>18160</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1533</p></td>
+<td><p>18109</p></td>
+</tr>
+<tr class="row-even"><td><p>P7561</p></td>
+<td><p>17922</p></td>
+</tr>
+<tr class="row-odd"><td><p>P205</p></td>
+<td><p>17558</p></td>
+</tr>
+<tr class="row-even"><td><p>P608</p></td>
+<td><p>17387</p></td>
+</tr>
+<tr class="row-odd"><td><p>P37</p></td>
+<td><p>17292</p></td>
+</tr>
+<tr class="row-even"><td><p>P2643</p></td>
+<td><p>17085</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2341</p></td>
+<td><p>16891</p></td>
+</tr>
+<tr class="row-even"><td><p>P1420</p></td>
+<td><p>16808</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1981</p></td>
+<td><p>16691</p></td>
+</tr>
+<tr class="row-even"><td><p>P1536</p></td>
+<td><p>16628</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1408</p></td>
+<td><p>16281</p></td>
+</tr>
+<tr class="row-even"><td><p>P737</p></td>
+<td><p>16211</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1465</p></td>
+<td><p>16157</p></td>
+</tr>
+<tr class="row-even"><td><p>P4969</p></td>
+<td><p>16117</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8872</p></td>
+<td><p>15935</p></td>
+</tr>
+<tr class="row-even"><td><p>P1891</p></td>
+<td><p>15846</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4647</p></td>
+<td><p>15819</p></td>
+</tr>
+<tr class="row-even"><td><p>P1382</p></td>
+<td><p>15810</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7867</p></td>
+<td><p>15805</p></td>
+</tr>
+<tr class="row-even"><td><p>P417</p></td>
+<td><p>15527</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3876</p></td>
+<td><p>15227</p></td>
+</tr>
+<tr class="row-even"><td><p>P2541</p></td>
+<td><p>15119</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1716</p></td>
+<td><p>14951</p></td>
+</tr>
+<tr class="row-even"><td><p>P2522</p></td>
+<td><p>14949</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2597</p></td>
+<td><p>14926</p></td>
+</tr>
+<tr class="row-even"><td><p>P6885</p></td>
+<td><p>14923</p></td>
+</tr>
+<tr class="row-odd"><td><p>P912</p></td>
+<td><p>14719</p></td>
+</tr>
+<tr class="row-even"><td><p>P6104</p></td>
+<td><p>14698</p></td>
+</tr>
+<tr class="row-odd"><td><p>P655</p></td>
+<td><p>13672</p></td>
+</tr>
+<tr class="row-even"><td><p>P286</p></td>
+<td><p>13358</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3494</p></td>
+<td><p>13349</p></td>
+</tr>
+<tr class="row-even"><td><p>P423</p></td>
+<td><p>13232</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3643</p></td>
+<td><p>13030</p></td>
+</tr>
+<tr class="row-even"><td><p>P1027</p></td>
+<td><p>12933</p></td>
+</tr>
+<tr class="row-odd"><td><p>P287</p></td>
+<td><p>12881</p></td>
+</tr>
+<tr class="row-even"><td><p>P289</p></td>
+<td><p>12806</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3501</p></td>
+<td><p>12769</p></td>
+</tr>
+<tr class="row-even"><td><p>P2959</p></td>
+<td><p>12422</p></td>
+</tr>
+<tr class="row-odd"><td><p>P397</p></td>
+<td><p>12383</p></td>
+</tr>
+<tr class="row-even"><td><p>P2293</p></td>
+<td><p>12359</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2515</p></td>
+<td><p>12194</p></td>
+</tr>
+<tr class="row-even"><td><p>P1403</p></td>
+<td><p>12132</p></td>
+</tr>
+<tr class="row-odd"><td><p>P414</p></td>
+<td><p>12088</p></td>
+</tr>
+<tr class="row-even"><td><p>P931</p></td>
+<td><p>11990</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2554</p></td>
+<td><p>11820</p></td>
+</tr>
+<tr class="row-even"><td><p>P647</p></td>
+<td><p>11689</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1877</p></td>
+<td><p>11684</p></td>
+</tr>
+<tr class="row-even"><td><p>P1037</p></td>
+<td><p>11570</p></td>
+</tr>
+<tr class="row-odd"><td><p>P451</p></td>
+<td><p>11566</p></td>
+</tr>
+<tr class="row-even"><td><p>P411</p></td>
+<td><p>11353</p></td>
+</tr>
+<tr class="row-odd"><td><p>P121</p></td>
+<td><p>11349</p></td>
+</tr>
+<tr class="row-even"><td><p>P277</p></td>
+<td><p>11323</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3096</p></td>
+<td><p>11158</p></td>
+</tr>
+<tr class="row-even"><td><p>P885</p></td>
+<td><p>11082</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7084</p></td>
+<td><p>11020</p></td>
+</tr>
+<tr class="row-even"><td><p>P2550</p></td>
+<td><p>10954</p></td>
+</tr>
+<tr class="row-odd"><td><p>P479</p></td>
+<td><p>10933</p></td>
+</tr>
+<tr class="row-even"><td><p>P358</p></td>
+<td><p>10916</p></td>
+</tr>
+<tr class="row-odd"><td><p>P110</p></td>
+<td><p>10583</p></td>
+</tr>
+<tr class="row-even"><td><p>P5970</p></td>
+<td><p>10554</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3342</p></td>
+<td><p>10548</p></td>
+</tr>
+<tr class="row-even"><td><p>P4628</p></td>
+<td><p>10487</p></td>
+</tr>
+<tr class="row-odd"><td><p>P780</p></td>
+<td><p>10452</p></td>
+</tr>
+<tr class="row-even"><td><p>P2389</p></td>
+<td><p>10427</p></td>
+</tr>
+<tr class="row-odd"><td><p>P516</p></td>
+<td><p>10243</p></td>
+</tr>
+<tr class="row-even"><td><p>P1995</p></td>
+<td><p>10144</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5030</p></td>
+<td><p>10067</p></td>
+</tr>
+<tr class="row-even"><td><p>P1884</p></td>
+<td><p>10043</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2388</p></td>
+<td><p>10007</p></td>
+</tr>
+<tr class="row-even"><td><p>P1399</p></td>
+<td><p>9903</p></td>
+</tr>
+<tr class="row-odd"><td><p>P803</p></td>
+<td><p>9883</p></td>
+</tr>
+<tr class="row-even"><td><p>P200</p></td>
+<td><p>9680</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1308</p></td>
+<td><p>9587</p></td>
+</tr>
+<tr class="row-even"><td><p>P5816</p></td>
+<td><p>9445</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1594</p></td>
+<td><p>9442</p></td>
+</tr>
+<tr class="row-even"><td><p>P237</p></td>
+<td><p>9434</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2505</p></td>
+<td><p>9422</p></td>
+</tr>
+<tr class="row-even"><td><p>P5353</p></td>
+<td><p>9422</p></td>
+</tr>
+<tr class="row-odd"><td><p>P129</p></td>
+<td><p>9421</p></td>
+</tr>
+<tr class="row-even"><td><p>P398</p></td>
+<td><p>9419</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6087</p></td>
+<td><p>9370</p></td>
+</tr>
+<tr class="row-even"><td><p>P408</p></td>
+<td><p>9351</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3497</p></td>
+<td><p>9303</p></td>
+</tr>
+<tr class="row-even"><td><p>P4608</p></td>
+<td><p>9217</p></td>
+</tr>
+<tr class="row-odd"><td><p>P598</p></td>
+<td><p>9206</p></td>
+</tr>
+<tr class="row-even"><td><p>P376</p></td>
+<td><p>9165</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1434</p></td>
+<td><p>9141</p></td>
+</tr>
+<tr class="row-even"><td><p>P1327</p></td>
+<td><p>8989</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5841</p></td>
+<td><p>8935</p></td>
+</tr>
+<tr class="row-even"><td><p>P2596</p></td>
+<td><p>8918</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2650</p></td>
+<td><p>8890</p></td>
+</tr>
+<tr class="row-even"><td><p>P1389</p></td>
+<td><p>8859</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3716</p></td>
+<td><p>8821</p></td>
+</tr>
+<tr class="row-even"><td><p>P4320</p></td>
+<td><p>8540</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7153</p></td>
+<td><p>8529</p></td>
+</tr>
+<tr class="row-even"><td><p>P841</p></td>
+<td><p>8518</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2684</p></td>
+<td><p>8484</p></td>
+</tr>
+<tr class="row-even"><td><p>P1340</p></td>
+<td><p>8433</p></td>
+</tr>
+<tr class="row-odd"><td><p>P201</p></td>
+<td><p>8428</p></td>
+</tr>
+<tr class="row-even"><td><p>P1026</p></td>
+<td><p>8114</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4743</p></td>
+<td><p>8022</p></td>
+</tr>
+<tr class="row-even"><td><p>P828</p></td>
+<td><p>7922</p></td>
+</tr>
+<tr class="row-odd"><td><p>P797</p></td>
+<td><p>7912</p></td>
+</tr>
+<tr class="row-even"><td><p>P1431</p></td>
+<td><p>7824</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1028</p></td>
+<td><p>7818</p></td>
+</tr>
+<tr class="row-even"><td><p>P2978</p></td>
+<td><p>7790</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1990</p></td>
+<td><p>7720</p></td>
+</tr>
+<tr class="row-even"><td><p>P4323</p></td>
+<td><p>7606</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1299</p></td>
+<td><p>7572</p></td>
+</tr>
+<tr class="row-even"><td><p>P8989</p></td>
+<td><p>7567</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4330</p></td>
+<td><p>7523</p></td>
+</tr>
+<tr class="row-even"><td><p>P1347</p></td>
+<td><p>7430</p></td>
+</tr>
+<tr class="row-odd"><td><p>P92</p></td>
+<td><p>7411</p></td>
+</tr>
+<tr class="row-even"><td><p>P4002</p></td>
+<td><p>7408</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4202</p></td>
+<td><p>7407</p></td>
+</tr>
+<tr class="row-even"><td><p>P3823</p></td>
+<td><p>7383</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3179</p></td>
+<td><p>7281</p></td>
+</tr>
+<tr class="row-even"><td><p>P5606</p></td>
+<td><p>7254</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1535</p></td>
+<td><p>7253</p></td>
+</tr>
+<tr class="row-even"><td><p>P8289</p></td>
+<td><p>7177</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2614</p></td>
+<td><p>7104</p></td>
+</tr>
+<tr class="row-even"><td><p>P1547</p></td>
+<td><p>6949</p></td>
+</tr>
+<tr class="row-odd"><td><p>P530</p></td>
+<td><p>6940</p></td>
+</tr>
+<tr class="row-even"><td><p>P2975</p></td>
+<td><p>6872</p></td>
+</tr>
+<tr class="row-odd"><td><p>P930</p></td>
+<td><p>6848</p></td>
+</tr>
+<tr class="row-even"><td><p>P870</p></td>
+<td><p>6792</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2176</p></td>
+<td><p>6651</p></td>
+</tr>
+<tr class="row-even"><td><p>P1072</p></td>
+<td><p>6631</p></td>
+</tr>
+<tr class="row-odd"><td><p>P579</p></td>
+<td><p>6630</p></td>
+</tr>
+<tr class="row-even"><td><p>P2175</p></td>
+<td><p>6626</p></td>
+</tr>
+<tr class="row-odd"><td><p>P375</p></td>
+<td><p>6427</p></td>
+</tr>
+<tr class="row-even"><td><p>P163</p></td>
+<td><p>6397</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8933</p></td>
+<td><p>6306</p></td>
+</tr>
+<tr class="row-even"><td><p>P2500</p></td>
+<td><p>6231</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2563</p></td>
+<td><p>6221</p></td>
+</tr>
+<tr class="row-even"><td><p>P1875</p></td>
+<td><p>6205</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2747</p></td>
+<td><p>6169</p></td>
+</tr>
+<tr class="row-even"><td><p>P2499</p></td>
+<td><p>6126</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2408</p></td>
+<td><p>6080</p></td>
+</tr>
+<tr class="row-even"><td><p>P3803</p></td>
+<td><p>5873</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6569</p></td>
+<td><p>5871</p></td>
+</tr>
+<tr class="row-even"><td><p>P504</p></td>
+<td><p>5777</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1145</p></td>
+<td><p>5775</p></td>
+</tr>
+<tr class="row-even"><td><p>P2359</p></td>
+<td><p>5653</p></td>
+</tr>
+<tr class="row-odd"><td><p>P816</p></td>
+<td><p>5650</p></td>
+</tr>
+<tr class="row-even"><td><p>P3301</p></td>
+<td><p>5589</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6241</p></td>
+<td><p>5577</p></td>
+</tr>
+<tr class="row-even"><td><p>P5025</p></td>
+<td><p>5475</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3448</p></td>
+<td><p>5430</p></td>
+</tr>
+<tr class="row-even"><td><p>P748</p></td>
+<td><p>5404</p></td>
+</tr>
+<tr class="row-odd"><td><p>P556</p></td>
+<td><p>5358</p></td>
+</tr>
+<tr class="row-even"><td><p>P610</p></td>
+<td><p>5323</p></td>
+</tr>
+<tr class="row-odd"><td><p>P736</p></td>
+<td><p>5286</p></td>
+</tr>
+<tr class="row-even"><td><p>P2517</p></td>
+<td><p>5226</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2579</p></td>
+<td><p>5151</p></td>
+</tr>
+<tr class="row-even"><td><p>P5026</p></td>
+<td><p>5109</p></td>
+</tr>
+<tr class="row-odd"><td><p>P642</p></td>
+<td><p>5059</p></td>
+</tr>
+<tr class="row-even"><td><p>P425</p></td>
+<td><p>5023</p></td>
+</tr>
+<tr class="row-odd"><td><p>P741</p></td>
+<td><p>5019</p></td>
+</tr>
+<tr class="row-even"><td><p>P6977</p></td>
+<td><p>5016</p></td>
+</tr>
+<tr class="row-odd"><td><p>P87</p></td>
+<td><p>5008</p></td>
+</tr>
+<tr class="row-even"><td><p>P5278</p></td>
+<td><p>4911</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8138</p></td>
+<td><p>4872</p></td>
+</tr>
+<tr class="row-even"><td><p>P520</p></td>
+<td><p>4838</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2358</p></td>
+<td><p>4810</p></td>
+</tr>
+<tr class="row-even"><td><p>P2695</p></td>
+<td><p>4768</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1542</p></td>
+<td><p>4767</p></td>
+</tr>
+<tr class="row-even"><td><p>P826</p></td>
+<td><p>4757</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4584</p></td>
+<td><p>4722</p></td>
+</tr>
+<tr class="row-even"><td><p>P941</p></td>
+<td><p>4720</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5817</p></td>
+<td><p>4642</p></td>
+</tr>
+<tr class="row-even"><td><p>P823</p></td>
+<td><p>4565</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3092</p></td>
+<td><p>4547</p></td>
+</tr>
+<tr class="row-even"><td><p>P1791</p></td>
+<td><p>4535</p></td>
+</tr>
+<tr class="row-odd"><td><p>P852</p></td>
+<td><p>4506</p></td>
+</tr>
+<tr class="row-even"><td><p>P2363</p></td>
+<td><p>4497</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1811</p></td>
+<td><p>4467</p></td>
+</tr>
+<tr class="row-even"><td><p>P399</p></td>
+<td><p>4461</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1591</p></td>
+<td><p>4422</p></td>
+</tr>
+<tr class="row-even"><td><p>P1595</p></td>
+<td><p>4411</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1268</p></td>
+<td><p>4279</p></td>
+</tr>
+<tr class="row-even"><td><p>P1445</p></td>
+<td><p>4243</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3764</p></td>
+<td><p>4202</p></td>
+</tr>
+<tr class="row-even"><td><p>P689</p></td>
+<td><p>4116</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1809</p></td>
+<td><p>4085</p></td>
+</tr>
+<tr class="row-even"><td><p>P194</p></td>
+<td><p>4085</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3919</p></td>
+<td><p>4084</p></td>
+</tr>
+<tr class="row-even"><td><p>P5800</p></td>
+<td><p>4084</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2922</p></td>
+<td><p>4037</p></td>
+</tr>
+<tr class="row-even"><td><p>P3912</p></td>
+<td><p>4029</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5326</p></td>
+<td><p>4021</p></td>
+</tr>
+<tr class="row-even"><td><p>P1046</p></td>
+<td><p>3934</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3095</p></td>
+<td><p>3906</p></td>
+</tr>
+<tr class="row-even"><td><p>P1302</p></td>
+<td><p>3862</p></td>
+</tr>
+<tr class="row-odd"><td><p>P169</p></td>
+<td><p>3861</p></td>
+</tr>
+<tr class="row-even"><td><p>P3022</p></td>
+<td><p>3810</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1387</p></td>
+<td><p>3802</p></td>
+</tr>
+<tr class="row-even"><td><p>P6942</p></td>
+<td><p>3772</p></td>
+</tr>
+<tr class="row-odd"><td><p>P91</p></td>
+<td><p>3757</p></td>
+</tr>
+<tr class="row-even"><td><p>P7095</p></td>
+<td><p>3720</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7086</p></td>
+<td><p>3719</p></td>
+</tr>
+<tr class="row-even"><td><p>P6195</p></td>
+<td><p>3706</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3306</p></td>
+<td><p>3690</p></td>
+</tr>
+<tr class="row-even"><td><p>P9215</p></td>
+<td><p>3650</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3610</p></td>
+<td><p>3599</p></td>
+</tr>
+<tr class="row-even"><td><p>P908</p></td>
+<td><p>3582</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3730</p></td>
+<td><p>3576</p></td>
+</tr>
+<tr class="row-even"><td><p>P415</p></td>
+<td><p>3567</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3858</p></td>
+<td><p>3524</p></td>
+</tr>
+<tr class="row-even"><td><p>P6365</p></td>
+<td><p>3511</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1560</p></td>
+<td><p>3483</p></td>
+</tr>
+<tr class="row-even"><td><p>P3729</p></td>
+<td><p>3456</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3403</p></td>
+<td><p>3399</p></td>
+</tr>
+<tr class="row-even"><td><p>P3032</p></td>
+<td><p>3394</p></td>
+</tr>
+<tr class="row-odd"><td><p>P111</p></td>
+<td><p>3347</p></td>
+</tr>
+<tr class="row-even"><td><p>P5826</p></td>
+<td><p>3346</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1750</p></td>
+<td><p>3279</p></td>
+</tr>
+<tr class="row-even"><td><p>P9047</p></td>
+<td><p>3266</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3300</p></td>
+<td><p>3242</p></td>
+</tr>
+<tr class="row-even"><td><p>P6086</p></td>
+<td><p>3226</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8596</p></td>
+<td><p>3194</p></td>
+</tr>
+<tr class="row-even"><td><p>P765</p></td>
+<td><p>3085</p></td>
+</tr>
+<tr class="row-odd"><td><p>P113</p></td>
+<td><p>3070</p></td>
+</tr>
+<tr class="row-even"><td><p>P2848</p></td>
+<td><p>3067</p></td>
+</tr>
+<tr class="row-odd"><td><p>P914</p></td>
+<td><p>3062</p></td>
+</tr>
+<tr class="row-even"><td><p>P4195</p></td>
+<td><p>3056</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4000</p></td>
+<td><p>3037</p></td>
+</tr>
+<tr class="row-even"><td><p>P469</p></td>
+<td><p>3026</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6112</p></td>
+<td><p>3015</p></td>
+</tr>
+<tr class="row-even"><td><p>P8329</p></td>
+<td><p>3010</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1073</p></td>
+<td><p>3001</p></td>
+</tr>
+<tr class="row-even"><td><p>P3137</p></td>
+<td><p>2961</p></td>
+</tr>
+<tr class="row-odd"><td><p>P636</p></td>
+<td><p>2951</p></td>
+</tr>
+<tr class="row-even"><td><p>P483</p></td>
+<td><p>2949</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2846</p></td>
+<td><p>2921</p></td>
+</tr>
+<tr class="row-even"><td><p>P2365</p></td>
+<td><p>2916</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4661</p></td>
+<td><p>2891</p></td>
+</tr>
+<tr class="row-even"><td><p>P7419</p></td>
+<td><p>2885</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5028</p></td>
+<td><p>2861</p></td>
+</tr>
+<tr class="row-even"><td><p>P2882</p></td>
+<td><p>2846</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2239</p></td>
+<td><p>2823</p></td>
+</tr>
+<tr class="row-even"><td><p>P4792</p></td>
+<td><p>2823</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1029</p></td>
+<td><p>2779</p></td>
+</tr>
+<tr class="row-even"><td><p>P2377</p></td>
+<td><p>2762</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3150</p></td>
+<td><p>2758</p></td>
+</tr>
+<tr class="row-even"><td><p>P837</p></td>
+<td><p>2756</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3931</p></td>
+<td><p>2747</p></td>
+</tr>
+<tr class="row-even"><td><p>P3025</p></td>
+<td><p>2742</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3320</p></td>
+<td><p>2724</p></td>
+</tr>
+<tr class="row-even"><td><p>P1462</p></td>
+<td><p>2712</p></td>
+</tr>
+<tr class="row-odd"><td><p>P833</p></td>
+<td><p>2711</p></td>
+</tr>
+<tr class="row-even"><td><p>P1200</p></td>
+<td><p>2702</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3438</p></td>
+<td><p>2671</p></td>
+</tr>
+<tr class="row-even"><td><p>P3781</p></td>
+<td><p>2645</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4791</p></td>
+<td><p>2634</p></td>
+</tr>
+<tr class="row-even"><td><p>P927</p></td>
+<td><p>2617</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1321</p></td>
+<td><p>2612</p></td>
+</tr>
+<tr class="row-even"><td><p>P6193</p></td>
+<td><p>2611</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7603</p></td>
+<td><p>2606</p></td>
+</tr>
+<tr class="row-even"><td><p>P3402</p></td>
+<td><p>2603</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6364</p></td>
+<td><p>2594</p></td>
+</tr>
+<tr class="row-even"><td><p>P7047</p></td>
+<td><p>2585</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3279</p></td>
+<td><p>2567</p></td>
+</tr>
+<tr class="row-even"><td><p>P3780</p></td>
+<td><p>2511</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1999</p></td>
+<td><p>2419</p></td>
+</tr>
+<tr class="row-even"><td><p>P8791</p></td>
+<td><p>2417</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1657</p></td>
+<td><p>2416</p></td>
+</tr>
+<tr class="row-even"><td><p>P739</p></td>
+<td><p>2383</p></td>
+</tr>
+<tr class="row-odd"><td><p>P157</p></td>
+<td><p>2360</p></td>
+</tr>
+<tr class="row-even"><td><p>P5202</p></td>
+<td><p>2348</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1639</p></td>
+<td><p>2326</p></td>
+</tr>
+<tr class="row-even"><td><p>P2743</p></td>
+<td><p>2318</p></td>
+</tr>
+<tr class="row-odd"><td><p>P193</p></td>
+<td><p>2314</p></td>
+</tr>
+<tr class="row-even"><td><p>P3085</p></td>
+<td><p>2314</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5053</p></td>
+<td><p>2313</p></td>
+</tr>
+<tr class="row-even"><td><p>P5280</p></td>
+<td><p>2291</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1582</p></td>
+<td><p>2230</p></td>
+</tr>
+<tr class="row-even"><td><p>P4132</p></td>
+<td><p>2222</p></td>
+</tr>
+<tr class="row-odd"><td><p>P690</p></td>
+<td><p>2188</p></td>
+</tr>
+<tr class="row-even"><td><p>P3650</p></td>
+<td><p>2187</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5277</p></td>
+<td><p>2179</p></td>
+</tr>
+<tr class="row-even"><td><p>P1672</p></td>
+<td><p>2138</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1363</p></td>
+<td><p>2137</p></td>
+</tr>
+<tr class="row-even"><td><p>P7377</p></td>
+<td><p>2121</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1049</p></td>
+<td><p>2112</p></td>
+</tr>
+<tr class="row-even"><td><p>P5105</p></td>
+<td><p>2110</p></td>
+</tr>
+<tr class="row-odd"><td><p>P552</p></td>
+<td><p>2106</p></td>
+</tr>
+<tr class="row-even"><td><p>P812</p></td>
+<td><p>2082</p></td>
+</tr>
+<tr class="row-odd"><td><p>P618</p></td>
+<td><p>2081</p></td>
+</tr>
+<tr class="row-even"><td><p>P7501</p></td>
+<td><p>2076</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3834</p></td>
+<td><p>2069</p></td>
+</tr>
+<tr class="row-even"><td><p>P880</p></td>
+<td><p>2067</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3433</p></td>
+<td><p>2040</p></td>
+</tr>
+<tr class="row-even"><td><p>P4794</p></td>
+<td><p>2037</p></td>
+</tr>
+<tr class="row-odd"><td><p>P872</p></td>
+<td><p>2035</p></td>
+</tr>
+<tr class="row-even"><td><p>P6954</p></td>
+<td><p>2020</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7936</p></td>
+<td><p>2006</p></td>
+</tr>
+<tr class="row-even"><td><p>P1885</p></td>
+<td><p>1998</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2012</p></td>
+<td><p>1985</p></td>
+</tr>
+<tr class="row-even"><td><p>P2184</p></td>
+<td><p>1974</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2360</p></td>
+<td><p>1964</p></td>
+</tr>
+<tr class="row-even"><td><p>P1557</p></td>
+<td><p>1951</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3364</p></td>
+<td><p>1915</p></td>
+</tr>
+<tr class="row-even"><td><p>P6872</p></td>
+<td><p>1914</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1204</p></td>
+<td><p>1892</p></td>
+</tr>
+<tr class="row-even"><td><p>P4934</p></td>
+<td><p>1890</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2033</p></td>
+<td><p>1889</p></td>
+</tr>
+<tr class="row-even"><td><p>P4873</p></td>
+<td><p>1880</p></td>
+</tr>
+<tr class="row-odd"><td><p>P263</p></td>
+<td><p>1876</p></td>
+</tr>
+<tr class="row-even"><td><p>P122</p></td>
+<td><p>1852</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2564</p></td>
+<td><p>1845</p></td>
+</tr>
+<tr class="row-even"><td><p>P4312</p></td>
+<td><p>1827</p></td>
+</tr>
+<tr class="row-odd"><td><p>P807</p></td>
+<td><p>1818</p></td>
+</tr>
+<tr class="row-even"><td><p>P769</p></td>
+<td><p>1816</p></td>
+</tr>
+<tr class="row-odd"><td><p>P450</p></td>
+<td><p>1794</p></td>
+</tr>
+<tr class="row-even"><td><p>P2438</p></td>
+<td><p>1792</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3216</p></td>
+<td><p>1785</p></td>
+</tr>
+<tr class="row-even"><td><p>P2578</p></td>
+<td><p>1779</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4688</p></td>
+<td><p>1771</p></td>
+</tr>
+<tr class="row-even"><td><p>P2851</p></td>
+<td><p>1762</p></td>
+</tr>
+<tr class="row-odd"><td><p>P38</p></td>
+<td><p>1756</p></td>
+</tr>
+<tr class="row-even"><td><p>P3967</p></td>
+<td><p>1752</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1596</p></td>
+<td><p>1751</p></td>
+</tr>
+<tr class="row-even"><td><p>P2444</p></td>
+<td><p>1746</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2756</p></td>
+<td><p>1730</p></td>
+</tr>
+<tr class="row-even"><td><p>P521</p></td>
+<td><p>1715</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8413</p></td>
+<td><p>1707</p></td>
+</tr>
+<tr class="row-even"><td><p>P1879</p></td>
+<td><p>1694</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2652</p></td>
+<td><p>1691</p></td>
+</tr>
+<tr class="row-even"><td><p>P1151</p></td>
+<td><p>1680</p></td>
+</tr>
+<tr class="row-odd"><td><p>P631</p></td>
+<td><p>1675</p></td>
+</tr>
+<tr class="row-even"><td><p>P1074</p></td>
+<td><p>1672</p></td>
+</tr>
+<tr class="row-odd"><td><p>P208</p></td>
+<td><p>1632</p></td>
+</tr>
+<tr class="row-even"><td><p>P553</p></td>
+<td><p>1613</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8450</p></td>
+<td><p>1601</p></td>
+</tr>
+<tr class="row-even"><td><p>P853</p></td>
+<td><p>1590</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1165</p></td>
+<td><p>1586</p></td>
+</tr>
+<tr class="row-even"><td><p>P5769</p></td>
+<td><p>1585</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1574</p></td>
+<td><p>1566</p></td>
+</tr>
+<tr class="row-even"><td><p>P4745</p></td>
+<td><p>1554</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3489</p></td>
+<td><p>1546</p></td>
+</tr>
+<tr class="row-even"><td><p>P8670</p></td>
+<td><p>1528</p></td>
+</tr>
+<tr class="row-odd"><td><p>P199</p></td>
+<td><p>1506</p></td>
+</tr>
+<tr class="row-even"><td><p>P568</p></td>
+<td><p>1505</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4151</p></td>
+<td><p>1500</p></td>
+</tr>
+<tr class="row-even"><td><p>P567</p></td>
+<td><p>1493</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5623</p></td>
+<td><p>1472</p></td>
+</tr>
+<tr class="row-even"><td><p>P4952</p></td>
+<td><p>1471</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1283</p></td>
+<td><p>1451</p></td>
+</tr>
+<tr class="row-even"><td><p>P167</p></td>
+<td><p>1447</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1531</p></td>
+<td><p>1436</p></td>
+</tr>
+<tr class="row-even"><td><p>P2629</p></td>
+<td><p>1435</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1625</p></td>
+<td><p>1433</p></td>
+</tr>
+<tr class="row-even"><td><p>P66</p></td>
+<td><p>1427</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1414</p></td>
+<td><p>1424</p></td>
+</tr>
+<tr class="row-even"><td><p>P795</p></td>
+<td><p>1424</p></td>
+</tr>
+<tr class="row-odd"><td><p>P832</p></td>
+<td><p>1423</p></td>
+</tr>
+<tr class="row-even"><td><p>P5824</p></td>
+<td><p>1422</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3989</p></td>
+<td><p>1396</p></td>
+</tr>
+<tr class="row-even"><td><p>P85</p></td>
+<td><p>1389</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4913</p></td>
+<td><p>1388</p></td>
+</tr>
+<tr class="row-even"><td><p>P8744</p></td>
+<td><p>1376</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2545</p></td>
+<td><p>1370</p></td>
+</tr>
+<tr class="row-even"><td><p>P2291</p></td>
+<td><p>1364</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1419</p></td>
+<td><p>1344</p></td>
+</tr>
+<tr class="row-even"><td><p>P4044</p></td>
+<td><p>1331</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4322</p></td>
+<td><p>1330</p></td>
+</tr>
+<tr class="row-even"><td><p>P531</p></td>
+<td><p>1317</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6658</p></td>
+<td><p>1317</p></td>
+</tr>
+<tr class="row-even"><td><p>P3822</p></td>
+<td><p>1313</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2238</p></td>
+<td><p>1301</p></td>
+</tr>
+<tr class="row-even"><td><p>P3712</p></td>
+<td><p>1293</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5389</p></td>
+<td><p>1275</p></td>
+</tr>
+<tr class="row-even"><td><p>P3828</p></td>
+<td><p>1274</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4100</p></td>
+<td><p>1263</p></td>
+</tr>
+<tr class="row-even"><td><p>P505</p></td>
+<td><p>1258</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1740</p></td>
+<td><p>1252</p></td>
+</tr>
+<tr class="row-even"><td><p>P1576</p></td>
+<td><p>1248</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1398</p></td>
+<td><p>1234</p></td>
+</tr>
+<tr class="row-even"><td><p>P942</p></td>
+<td><p>1230</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5880</p></td>
+<td><p>1227</p></td>
+</tr>
+<tr class="row-even"><td><p>P6338</p></td>
+<td><p>1211</p></td>
+</tr>
+<tr class="row-odd"><td><p>P770</p></td>
+<td><p>1211</p></td>
+</tr>
+<tr class="row-even"><td><p>P2674</p></td>
+<td><p>1210</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2673</p></td>
+<td><p>1208</p></td>
+</tr>
+<tr class="row-even"><td><p>P2881</p></td>
+<td><p>1200</p></td>
+</tr>
+<tr class="row-odd"><td><p>P533</p></td>
+<td><p>1197</p></td>
+</tr>
+<tr class="row-even"><td><p>P5059</p></td>
+<td><p>1191</p></td>
+</tr>
+<tr class="row-odd"><td><p>P831</p></td>
+<td><p>1180</p></td>
+</tr>
+<tr class="row-even"><td><p>P694</p></td>
+<td><p>1178</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7779</p></td>
+<td><p>1175</p></td>
+</tr>
+<tr class="row-even"><td><p>P1290</p></td>
+<td><p>1165</p></td>
+</tr>
+<tr class="row-odd"><td><p>P35</p></td>
+<td><p>1139</p></td>
+</tr>
+<tr class="row-even"><td><p>P9241</p></td>
+<td><p>1134</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2679</p></td>
+<td><p>1125</p></td>
+</tr>
+<tr class="row-even"><td><p>P8111</p></td>
+<td><p>1113</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7888</p></td>
+<td><p>1111</p></td>
+</tr>
+<tr class="row-even"><td><p>P522</p></td>
+<td><p>1109</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1640</p></td>
+<td><p>1106</p></td>
+</tr>
+<tr class="row-even"><td><p>P3174</p></td>
+<td><p>1106</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5096</p></td>
+<td><p>1091</p></td>
+</tr>
+<tr class="row-even"><td><p>P1336</p></td>
+<td><p>1080</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3975</p></td>
+<td><p>1071</p></td>
+</tr>
+<tr class="row-even"><td><p>P5150</p></td>
+<td><p>1067</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1312</p></td>
+<td><p>1065</p></td>
+</tr>
+<tr class="row-even"><td><p>P4329</p></td>
+<td><p>1052</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6185</p></td>
+<td><p>1046</p></td>
+</tr>
+<tr class="row-even"><td><p>P406</p></td>
+<td><p>1039</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1455</p></td>
+<td><p>1037</p></td>
+</tr>
+<tr class="row-even"><td><p>P4777</p></td>
+<td><p>1020</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1075</p></td>
+<td><p>1006</p></td>
+</tr>
+<tr class="row-even"><td><p>P783</p></td>
+<td><p>987</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3354</p></td>
+<td><p>980</p></td>
+</tr>
+<tr class="row-even"><td><p>P1654</p></td>
+<td><p>974</p></td>
+</tr>
+<tr class="row-odd"><td><p>P542</p></td>
+<td><p>970</p></td>
+</tr>
+<tr class="row-even"><td><p>P470</p></td>
+<td><p>967</p></td>
+</tr>
+<tr class="row-odd"><td><p>P788</p></td>
+<td><p>966</p></td>
+</tr>
+<tr class="row-even"><td><p>P8324</p></td>
+<td><p>947</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8196</p></td>
+<td><p>933</p></td>
+</tr>
+<tr class="row-even"><td><p>P5873</p></td>
+<td><p>924</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3966</p></td>
+<td><p>911</p></td>
+</tr>
+<tr class="row-even"><td><p>P785</p></td>
+<td><p>892</p></td>
+</tr>
+<tr class="row-odd"><td><p>P784</p></td>
+<td><p>880</p></td>
+</tr>
+<tr class="row-even"><td><p>P6803</p></td>
+<td><p>874</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7984</p></td>
+<td><p>872</p></td>
+</tr>
+<tr class="row-even"><td><p>P468</p></td>
+<td><p>856</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1002</p></td>
+<td><p>840</p></td>
+</tr>
+<tr class="row-even"><td><p>P5869</p></td>
+<td><p>840</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8411</p></td>
+<td><p>823</p></td>
+</tr>
+<tr class="row-even"><td><p>P3496</p></td>
+<td><p>820</p></td>
+</tr>
+<tr class="row-odd"><td><p>P923</p></td>
+<td><p>807</p></td>
+</tr>
+<tr class="row-even"><td><p>P751</p></td>
+<td><p>804</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1881</p></td>
+<td><p>797</p></td>
+</tr>
+<tr class="row-even"><td><p>P3355</p></td>
+<td><p>789</p></td>
+</tr>
+<tr class="row-odd"><td><p>P612</p></td>
+<td><p>780</p></td>
+</tr>
+<tr class="row-even"><td><p>P2925</p></td>
+<td><p>771</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6568</p></td>
+<td><p>756</p></td>
+</tr>
+<tr class="row-even"><td><p>P248</p></td>
+<td><p>755</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1876</p></td>
+<td><p>748</p></td>
+</tr>
+<tr class="row-even"><td><p>P789</p></td>
+<td><p>731</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9325</p></td>
+<td><p>730</p></td>
+</tr>
+<tr class="row-even"><td><p>P822</p></td>
+<td><p>729</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8045</p></td>
+<td><p>728</p></td>
+</tr>
+<tr class="row-even"><td><p>P787</p></td>
+<td><p>727</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5056</p></td>
+<td><p>726</p></td>
+</tr>
+<tr class="row-even"><td><p>P4810</p></td>
+<td><p>723</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2633</p></td>
+<td><p>719</p></td>
+</tr>
+<tr class="row-even"><td><p>P6291</p></td>
+<td><p>716</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2813</p></td>
+<td><p>711</p></td>
+</tr>
+<tr class="row-even"><td><p>P8402</p></td>
+<td><p>710</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2937</p></td>
+<td><p>699</p></td>
+</tr>
+<tr class="row-even"><td><p>P5249</p></td>
+<td><p>698</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5072</p></td>
+<td><p>683</p></td>
+</tr>
+<tr class="row-even"><td><p>P534</p></td>
+<td><p>671</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3275</p></td>
+<td><p>664</p></td>
+</tr>
+<tr class="row-even"><td><p>P2825</p></td>
+<td><p>663</p></td>
+</tr>
+<tr class="row-odd"><td><p>P786</p></td>
+<td><p>662</p></td>
+</tr>
+<tr class="row-even"><td><p>P3173</p></td>
+<td><p>657</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8371</p></td>
+<td><p>652</p></td>
+</tr>
+<tr class="row-even"><td><p>P2935</p></td>
+<td><p>650</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5125</p></td>
+<td><p>649</p></td>
+</tr>
+<tr class="row-even"><td><p>P834</p></td>
+<td><p>645</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2371</p></td>
+<td><p>643</p></td>
+</tr>
+<tr class="row-even"><td><p>P6855</p></td>
+<td><p>641</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8706</p></td>
+<td><p>630</p></td>
+</tr>
+<tr class="row-even"><td><p>P3259</p></td>
+<td><p>629</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2852</p></td>
+<td><p>618</p></td>
+</tr>
+<tr class="row-even"><td><p>P8026</p></td>
+<td><p>617</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5052</p></td>
+<td><p>608</p></td>
+</tr>
+<tr class="row-even"><td><p>P8889</p></td>
+<td><p>605</p></td>
+</tr>
+<tr class="row-odd"><td><p>P944</p></td>
+<td><p>598</p></td>
+</tr>
+<tr class="row-even"><td><p>P1951</p></td>
+<td><p>589</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8646</p></td>
+<td><p>585</p></td>
+</tr>
+<tr class="row-even"><td><p>P3075</p></td>
+<td><p>584</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3815</p></td>
+<td><p>584</p></td>
+</tr>
+<tr class="row-even"><td><p>P4324</p></td>
+<td><p>582</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4428</p></td>
+<td><p>579</p></td>
+</tr>
+<tr class="row-even"><td><p>P924</p></td>
+<td><p>571</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7137</p></td>
+<td><p>569</p></td>
+</tr>
+<tr class="row-even"><td><p>P3091</p></td>
+<td><p>567</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4788</p></td>
+<td><p>567</p></td>
+</tr>
+<tr class="row-even"><td><p>P5804</p></td>
+<td><p>557</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4437</p></td>
+<td><p>544</p></td>
+</tr>
+<tr class="row-even"><td><p>P7078</p></td>
+<td><p>541</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1035</p></td>
+<td><p>538</p></td>
+</tr>
+<tr class="row-even"><td><p>P2872</p></td>
+<td><p>537</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3871</p></td>
+<td><p>531</p></td>
+</tr>
+<tr class="row-even"><td><p>P3592</p></td>
+<td><p>530</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2853</p></td>
+<td><p>528</p></td>
+</tr>
+<tr class="row-even"><td><p>P8032</p></td>
+<td><p>523</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8127</p></td>
+<td><p>522</p></td>
+</tr>
+<tr class="row-even"><td><p>P5460</p></td>
+<td><p>514</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7108</p></td>
+<td><p>511</p></td>
+</tr>
+<tr class="row-even"><td><p>P2378</p></td>
+<td><p>508</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6978</p></td>
+<td><p>508</p></td>
+</tr>
+<tr class="row-even"><td><p>P1840</p></td>
+<td><p>504</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9161</p></td>
+<td><p>497</p></td>
+</tr>
+<tr class="row-even"><td><p>P1906</p></td>
+<td><p>494</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9344</p></td>
+<td><p>494</p></td>
+</tr>
+<tr class="row-even"><td><p>P453</p></td>
+<td><p>493</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6758</p></td>
+<td><p>492</p></td>
+</tr>
+<tr class="row-even"><td><p>P5753</p></td>
+<td><p>490</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1158</p></td>
+<td><p>486</p></td>
+</tr>
+<tr class="row-even"><td><p>P3428</p></td>
+<td><p>477</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1479</p></td>
+<td><p>475</p></td>
+</tr>
+<tr class="row-even"><td><p>P5201</p></td>
+<td><p>474</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1546</p></td>
+<td><p>473</p></td>
+</tr>
+<tr class="row-even"><td><p>P1589</p></td>
+<td><p>472</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2770</p></td>
+<td><p>463</p></td>
+</tr>
+<tr class="row-even"><td><p>P3818</p></td>
+<td><p>461</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2512</p></td>
+<td><p>455</p></td>
+</tr>
+<tr class="row-even"><td><p>P4634</p></td>
+<td><p>454</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5126</p></td>
+<td><p>451</p></td>
+</tr>
+<tr class="row-even"><td><p>P2738</p></td>
+<td><p>445</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7573</p></td>
+<td><p>445</p></td>
+</tr>
+<tr class="row-even"><td><p>P4345</p></td>
+<td><p>434</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9597</p></td>
+<td><p>429</p></td>
+</tr>
+<tr class="row-even"><td><p>P8031</p></td>
+<td><p>425</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1622</p></td>
+<td><p>423</p></td>
+</tr>
+<tr class="row-even"><td><p>P805</p></td>
+<td><p>419</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9071</p></td>
+<td><p>419</p></td>
+</tr>
+<tr class="row-even"><td><p>P1068</p></td>
+<td><p>415</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7252</p></td>
+<td><p>414</p></td>
+</tr>
+<tr class="row-even"><td><p>P2989</p></td>
+<td><p>413</p></td>
+</tr>
+<tr class="row-odd"><td><p>P720</p></td>
+<td><p>411</p></td>
+</tr>
+<tr class="row-even"><td><p>P2992</p></td>
+<td><p>410</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4220</p></td>
+<td><p>406</p></td>
+</tr>
+<tr class="row-even"><td><p>P1201</p></td>
+<td><p>404</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4586</p></td>
+<td><p>403</p></td>
+</tr>
+<tr class="row-even"><td><p>P562</p></td>
+<td><p>402</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6962</p></td>
+<td><p>394</p></td>
+</tr>
+<tr class="row-even"><td><p>P8464</p></td>
+<td><p>394</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3195</p></td>
+<td><p>393</p></td>
+</tr>
+<tr class="row-even"><td><p>P3938</p></td>
+<td><p>390</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1731</p></td>
+<td><p>383</p></td>
+</tr>
+<tr class="row-even"><td><p>P4805</p></td>
+<td><p>381</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9086</p></td>
+<td><p>381</p></td>
+</tr>
+<tr class="row-even"><td><p>P588</p></td>
+<td><p>378</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8570</p></td>
+<td><p>378</p></td>
+</tr>
+<tr class="row-even"><td><p>P634</p></td>
+<td><p>375</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1605</p></td>
+<td><p>370</p></td>
+</tr>
+<tr class="row-even"><td><p>P3261</p></td>
+<td><p>370</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4271</p></td>
+<td><p>370</p></td>
+</tr>
+<tr class="row-even"><td><p>P1656</p></td>
+<td><p>360</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2098</p></td>
+<td><p>359</p></td>
+</tr>
+<tr class="row-even"><td><p>P3156</p></td>
+<td><p>357</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4032</p></td>
+<td><p>357</p></td>
+</tr>
+<tr class="row-even"><td><p>P4915</p></td>
+<td><p>356</p></td>
+</tr>
+<tr class="row-odd"><td><p>P756</p></td>
+<td><p>352</p></td>
+</tr>
+<tr class="row-even"><td><p>P1611</p></td>
+<td><p>345</p></td>
+</tr>
+<tr class="row-odd"><td><p>P943</p></td>
+<td><p>343</p></td>
+</tr>
+<tr class="row-even"><td><p>P2551</p></td>
+<td><p>339</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1322</p></td>
+<td><p>336</p></td>
+</tr>
+<tr class="row-even"><td><p>P2737</p></td>
+<td><p>332</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8874</p></td>
+<td><p>328</p></td>
+</tr>
+<tr class="row-even"><td><p>P3113</p></td>
+<td><p>327</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5422</p></td>
+<td><p>327</p></td>
+</tr>
+<tr class="row-even"><td><p>P459</p></td>
+<td><p>324</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4043</p></td>
+<td><p>322</p></td>
+</tr>
+<tr class="row-even"><td><p>P8852</p></td>
+<td><p>322</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8839</p></td>
+<td><p>317</p></td>
+</tr>
+<tr class="row-even"><td><p>P4147</p></td>
+<td><p>316</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2637</p></td>
+<td><p>315</p></td>
+</tr>
+<tr class="row-even"><td><p>P1034</p></td>
+<td><p>313</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1406</p></td>
+<td><p>313</p></td>
+</tr>
+<tr class="row-even"><td><p>P78</p></td>
+<td><p>311</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4149</p></td>
+<td><p>310</p></td>
+</tr>
+<tr class="row-even"><td><p>P4675</p></td>
+<td><p>310</p></td>
+</tr>
+<tr class="row-odd"><td><p>P868</p></td>
+<td><p>308</p></td>
+</tr>
+<tr class="row-even"><td><p>P8030</p></td>
+<td><p>307</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1620</p></td>
+<td><p>302</p></td>
+</tr>
+<tr class="row-even"><td><p>P1592</p></td>
+<td><p>301</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1000</p></td>
+<td><p>296</p></td>
+</tr>
+<tr class="row-even"><td><p>P6902</p></td>
+<td><p>296</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4543</p></td>
+<td><p>294</p></td>
+</tr>
+<tr class="row-even"><td><p>P5996</p></td>
+<td><p>290</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6439</p></td>
+<td><p>290</p></td>
+</tr>
+<tr class="row-even"><td><p>P1060</p></td>
+<td><p>289</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5304</p></td>
+<td><p>289</p></td>
+</tr>
+<tr class="row-even"><td><p>P114</p></td>
+<td><p>280</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2286</p></td>
+<td><p>280</p></td>
+</tr>
+<tr class="row-even"><td><p>P5658</p></td>
+<td><p>274</p></td>
+</tr>
+<tr class="row-odd"><td><p>P589</p></td>
+<td><p>274</p></td>
+</tr>
+<tr class="row-even"><td><p>P6166</p></td>
+<td><p>272</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5514</p></td>
+<td><p>271</p></td>
+</tr>
+<tr class="row-even"><td><p>P3719</p></td>
+<td><p>268</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5940</p></td>
+<td><p>268</p></td>
+</tr>
+<tr class="row-even"><td><p>P3262</p></td>
+<td><p>267</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6819</p></td>
+<td><p>264</p></td>
+</tr>
+<tr class="row-even"><td><p>P4875</p></td>
+<td><p>262</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5995</p></td>
+<td><p>261</p></td>
+</tr>
+<tr class="row-even"><td><p>P887</p></td>
+<td><p>261</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7469</p></td>
+<td><p>260</p></td>
+</tr>
+<tr class="row-even"><td><p>P1593</p></td>
+<td><p>259</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2827</p></td>
+<td><p>258</p></td>
+</tr>
+<tr class="row-even"><td><p>P6186</p></td>
+<td><p>258</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6477</p></td>
+<td><p>256</p></td>
+</tr>
+<tr class="row-even"><td><p>P3310</p></td>
+<td><p>253</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3359</p></td>
+<td><p>252</p></td>
+</tr>
+<tr class="row-even"><td><p>P517</p></td>
+<td><p>252</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5196</p></td>
+<td><p>249</p></td>
+</tr>
+<tr class="row-even"><td><p>P624</p></td>
+<td><p>248</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2849</p></td>
+<td><p>247</p></td>
+</tr>
+<tr class="row-even"><td><p>P3833</p></td>
+<td><p>246</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1537</p></td>
+<td><p>240</p></td>
+</tr>
+<tr class="row-even"><td><p>P3189</p></td>
+<td><p>240</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3082</p></td>
+<td><p>238</p></td>
+</tr>
+<tr class="row-even"><td><p>P2546</p></td>
+<td><p>235</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5004</p></td>
+<td><p>235</p></td>
+</tr>
+<tr class="row-even"><td><p>P501</p></td>
+<td><p>232</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8701</p></td>
+<td><p>229</p></td>
+</tr>
+<tr class="row-even"><td><p>P6606</p></td>
+<td><p>228</p></td>
+</tr>
+<tr class="row-odd"><td><p>P967</p></td>
+<td><p>227</p></td>
+</tr>
+<tr class="row-even"><td><p>P1637</p></td>
+<td><p>223</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6587</p></td>
+<td><p>223</p></td>
+</tr>
+<tr class="row-even"><td><p>P4353</p></td>
+<td><p>221</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3190</p></td>
+<td><p>220</p></td>
+</tr>
+<tr class="row-even"><td><p>P3461</p></td>
+<td><p>220</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2634</p></td>
+<td><p>219</p></td>
+</tr>
+<tr class="row-even"><td><p>P2318</p></td>
+<td><p>216</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1678</p></td>
+<td><p>214</p></td>
+</tr>
+<tr class="row-even"><td><p>P1079</p></td>
+<td><p>212</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1429</p></td>
+<td><p>212</p></td>
+</tr>
+<tr class="row-even"><td><p>P4185</p></td>
+<td><p>212</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9600</p></td>
+<td><p>212</p></td>
+</tr>
+<tr class="row-even"><td><p>P3015</p></td>
+<td><p>209</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2155</p></td>
+<td><p>206</p></td>
+</tr>
+<tr class="row-even"><td><p>P3985</p></td>
+<td><p>202</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3437</p></td>
+<td><p>199</p></td>
+</tr>
+<tr class="row-even"><td><p>P1264</p></td>
+<td><p>198</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2739</p></td>
+<td><p>198</p></td>
+</tr>
+<tr class="row-even"><td><p>P5642</p></td>
+<td><p>198</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2675</p></td>
+<td><p>194</p></td>
+</tr>
+<tr class="row-even"><td><p>P7163</p></td>
+<td><p>194</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1018</p></td>
+<td><p>192</p></td>
+</tr>
+<tr class="row-even"><td><p>P4321</p></td>
+<td><p>192</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4379</p></td>
+<td><p>191</p></td>
+</tr>
+<tr class="row-even"><td><p>P5132</p></td>
+<td><p>191</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2700</p></td>
+<td><p>190</p></td>
+</tr>
+<tr class="row-even"><td><p>P2384</p></td>
+<td><p>188</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1202</p></td>
+<td><p>184</p></td>
+</tr>
+<tr class="row-even"><td><p>P2575</p></td>
+<td><p>184</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7479</p></td>
+<td><p>183</p></td>
+</tr>
+<tr class="row-even"><td><p>P4446</p></td>
+<td><p>182</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7327</p></td>
+<td><p>182</p></td>
+</tr>
+<tr class="row-even"><td><p>P744</p></td>
+<td><p>181</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1880</p></td>
+<td><p>179</p></td>
+</tr>
+<tr class="row-even"><td><p>P2976</p></td>
+<td><p>179</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8225</p></td>
+<td><p>172</p></td>
+</tr>
+<tr class="row-even"><td><p>P2838</p></td>
+<td><p>171</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4646</p></td>
+<td><p>170</p></td>
+</tr>
+<tr class="row-even"><td><p>P1304</p></td>
+<td><p>169</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2869</p></td>
+<td><p>169</p></td>
+</tr>
+<tr class="row-even"><td><p>P6889</p></td>
+<td><p>169</p></td>
+</tr>
+<tr class="row-odd"><td><p>P913</p></td>
+<td><p>169</p></td>
+</tr>
+<tr class="row-even"><td><p>P8308</p></td>
+<td><p>168</p></td>
+</tr>
+<tr class="row-odd"><td><p>P878</p></td>
+<td><p>168</p></td>
+</tr>
+<tr class="row-even"><td><p>P489</p></td>
+<td><p>167</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2715</p></td>
+<td><p>166</p></td>
+</tr>
+<tr class="row-even"><td><p>P3739</p></td>
+<td><p>166</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3033</p></td>
+<td><p>163</p></td>
+</tr>
+<tr class="row-even"><td><p>P1924</p></td>
+<td><p>162</p></td>
+</tr>
+<tr class="row-odd"><td><p>P518</p></td>
+<td><p>161</p></td>
+</tr>
+<tr class="row-even"><td><p>P6426</p></td>
+<td><p>158</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3005</p></td>
+<td><p>157</p></td>
+</tr>
+<tr class="row-even"><td><p>P209</p></td>
+<td><p>156</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2701</p></td>
+<td><p>155</p></td>
+</tr>
+<tr class="row-even"><td><p>P4843</p></td>
+<td><p>155</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7075</p></td>
+<td><p>154</p></td>
+</tr>
+<tr class="row-even"><td><p>P4770</p></td>
+<td><p>150</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2647</p></td>
+<td><p>148</p></td>
+</tr>
+<tr class="row-even"><td><p>P5009</p></td>
+<td><p>144</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3777</p></td>
+<td><p>142</p></td>
+</tr>
+<tr class="row-even"><td><p>P8786</p></td>
+<td><p>140</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5012</p></td>
+<td><p>138</p></td>
+</tr>
+<tr class="row-even"><td><p>P2681</p></td>
+<td><p>137</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3356</p></td>
+<td><p>137</p></td>
+</tr>
+<tr class="row-even"><td><p>P7514</p></td>
+<td><p>137</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3080</p></td>
+<td><p>136</p></td>
+</tr>
+<tr class="row-even"><td><p>P6532</p></td>
+<td><p>134</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2682</p></td>
+<td><p>133</p></td>
+</tr>
+<tr class="row-even"><td><p>P8546</p></td>
+<td><p>133</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3349</p></td>
+<td><p>132</p></td>
+</tr>
+<tr class="row-even"><td><p>P7209</p></td>
+<td><p>132</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2974</p></td>
+<td><p>130</p></td>
+</tr>
+<tr class="row-even"><td><p>P7160</p></td>
+<td><p>129</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3014</p></td>
+<td><p>128</p></td>
+</tr>
+<tr class="row-even"><td><p>P4424</p></td>
+<td><p>127</p></td>
+</tr>
+<tr class="row-odd"><td><p>P523</p></td>
+<td><p>126</p></td>
+</tr>
+<tr class="row-even"><td><p>P5523</p></td>
+<td><p>126</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3103</p></td>
+<td><p>124</p></td>
+</tr>
+<tr class="row-even"><td><p>P5152</p></td>
+<td><p>124</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1534</p></td>
+<td><p>123</p></td>
+</tr>
+<tr class="row-even"><td><p>P8193</p></td>
+<td><p>123</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2289</p></td>
+<td><p>122</p></td>
+</tr>
+<tr class="row-even"><td><p>P1911</p></td>
+<td><p>121</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2058</p></td>
+<td><p>120</p></td>
+</tr>
+<tr class="row-even"><td><p>P500</p></td>
+<td><p>119</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2379</p></td>
+<td><p>118</p></td>
+</tr>
+<tr class="row-even"><td><p>P5307</p></td>
+<td><p>118</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1318</p></td>
+<td><p>117</p></td>
+</tr>
+<tr class="row-even"><td><p>P1568</p></td>
+<td><p>116</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5707</p></td>
+<td><p>116</p></td>
+</tr>
+<tr class="row-even"><td><p>P210</p></td>
+<td><p>115</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3263</p></td>
+<td><p>115</p></td>
+</tr>
+<tr class="row-even"><td><p>P2560</p></td>
+<td><p>114</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1032</p></td>
+<td><p>111</p></td>
+</tr>
+<tr class="row-even"><td><p>P1136</p></td>
+<td><p>110</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1558</p></td>
+<td><p>110</p></td>
+</tr>
+<tr class="row-even"><td><p>P5109</p></td>
+<td><p>110</p></td>
+</tr>
+<tr class="row-odd"><td><p>P524</p></td>
+<td><p>109</p></td>
+</tr>
+<tr class="row-even"><td><p>P8001</p></td>
+<td><p>107</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5998</p></td>
+<td><p>106</p></td>
+</tr>
+<tr class="row-even"><td><p>P2159</p></td>
+<td><p>105</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5110</p></td>
+<td><p>105</p></td>
+</tr>
+<tr class="row-even"><td><p>P5832</p></td>
+<td><p>105</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5588</p></td>
+<td><p>103</p></td>
+</tr>
+<tr class="row-even"><td><p>P418</p></td>
+<td><p>102</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7376</p></td>
+<td><p>102</p></td>
+</tr>
+<tr class="row-even"><td><p>P3026</p></td>
+<td><p>101</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5330</p></td>
+<td><p>101</p></td>
+</tr>
+<tr class="row-even"><td><p>P811</p></td>
+<td><p>100</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8571</p></td>
+<td><p>100</p></td>
+</tr>
+<tr class="row-even"><td><p>P3512</p></td>
+<td><p>98</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5386</p></td>
+<td><p>98</p></td>
+</tr>
+<tr class="row-even"><td><p>P4387</p></td>
+<td><p>97</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2462</p></td>
+<td><p>96</p></td>
+</tr>
+<tr class="row-even"><td><p>P5131</p></td>
+<td><p>96</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6718</p></td>
+<td><p>95</p></td>
+</tr>
+<tr class="row-even"><td><p>P2329</p></td>
+<td><p>93</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1878</p></td>
+<td><p>92</p></td>
+</tr>
+<tr class="row-even"><td><p>P3776</p></td>
+<td><p>92</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9419</p></td>
+<td><p>92</p></td>
+</tr>
+<tr class="row-even"><td><p>P3161</p></td>
+<td><p>91</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5023</p></td>
+<td><p>89</p></td>
+</tr>
+<tr class="row-even"><td><p>P3358</p></td>
+<td><p>87</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3158</p></td>
+<td><p>86</p></td>
+</tr>
+<tr class="row-even"><td><p>P8956</p></td>
+<td><p>86</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1041</p></td>
+<td><p>85</p></td>
+</tr>
+<tr class="row-even"><td><p>P3094</p></td>
+<td><p>85</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1199</p></td>
+<td><p>84</p></td>
+</tr>
+<tr class="row-even"><td><p>P3374</p></td>
+<td><p>83</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3701</p></td>
+<td><p>81</p></td>
+</tr>
+<tr class="row-even"><td><p>P543</p></td>
+<td><p>80</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6533</p></td>
+<td><p>78</p></td>
+</tr>
+<tr class="row-even"><td><p>P6534</p></td>
+<td><p>78</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1078</p></td>
+<td><p>77</p></td>
+</tr>
+<tr class="row-even"><td><p>P1703</p></td>
+<td><p>76</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2152</p></td>
+<td><p>76</p></td>
+</tr>
+<tr class="row-even"><td><p>P9059</p></td>
+<td><p>76</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2667</p></td>
+<td><p>75</p></td>
+</tr>
+<tr class="row-even"><td><p>P1571</p></td>
+<td><p>74</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3679</p></td>
+<td><p>74</p></td>
+</tr>
+<tr class="row-even"><td><p>P4290</p></td>
+<td><p>74</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5475</p></td>
+<td><p>74</p></td>
+</tr>
+<tr class="row-even"><td><p>P1137</p></td>
+<td><p>72</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6452</p></td>
+<td><p>72</p></td>
+</tr>
+<tr class="row-even"><td><p>P545</p></td>
+<td><p>70</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3902</p></td>
+<td><p>69</p></td>
+</tr>
+<tr class="row-even"><td><p>P9139</p></td>
+<td><p>69</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3019</p></td>
+<td><p>67</p></td>
+</tr>
+<tr class="row-even"><td><p>P5805</p></td>
+<td><p>67</p></td>
+</tr>
+<tr class="row-odd"><td><p>P707</p></td>
+<td><p>67</p></td>
+</tr>
+<tr class="row-even"><td><p>P2453</p></td>
+<td><p>66</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2964</p></td>
+<td><p>66</p></td>
+</tr>
+<tr class="row-even"><td><p>P8625</p></td>
+<td><p>66</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4967</p></td>
+<td><p>65</p></td>
+</tr>
+<tr class="row-even"><td><p>P5051</p></td>
+<td><p>65</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8131</p></td>
+<td><p>65</p></td>
+</tr>
+<tr class="row-even"><td><p>P9191</p></td>
+<td><p>65</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3205</p></td>
+<td><p>64</p></td>
+</tr>
+<tr class="row-even"><td><p>P2319</p></td>
+<td><p>63</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3081</p></td>
+<td><p>63</p></td>
+</tr>
+<tr class="row-even"><td><p>P1706</p></td>
+<td><p>62</p></td>
+</tr>
+<tr class="row-odd"><td><p>P369</p></td>
+<td><p>62</p></td>
+</tr>
+<tr class="row-even"><td><p>P693</p></td>
+<td><p>62</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8453</p></td>
+<td><p>62</p></td>
+</tr>
+<tr class="row-even"><td><p>P5444</p></td>
+<td><p>61</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1789</p></td>
+<td><p>60</p></td>
+</tr>
+<tr class="row-even"><td><p>P2828</p></td>
+<td><p>60</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9237</p></td>
+<td><p>60</p></td>
+</tr>
+<tr class="row-even"><td><p>P1013</p></td>
+<td><p>59</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2784</p></td>
+<td><p>59</p></td>
+</tr>
+<tr class="row-even"><td><p>P9549</p></td>
+<td><p>59</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5135</p></td>
+<td><p>58</p></td>
+</tr>
+<tr class="row-even"><td><p>P5537</p></td>
+<td><p>58</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6437</p></td>
+<td><p>58</p></td>
+</tr>
+<tr class="row-even"><td><p>P7309</p></td>
+<td><p>58</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9302</p></td>
+<td><p>58</p></td>
+</tr>
+<tr class="row-even"><td><p>P2680</p></td>
+<td><p>57</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3440</p></td>
+<td><p>57</p></td>
+</tr>
+<tr class="row-even"><td><p>P3490</p></td>
+<td><p>57</p></td>
+</tr>
+<tr class="row-odd"><td><p>P550</p></td>
+<td><p>57</p></td>
+</tr>
+<tr class="row-even"><td><p>P4600</p></td>
+<td><p>56</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1903</p></td>
+<td><p>55</p></td>
+</tr>
+<tr class="row-even"><td><p>P3264</p></td>
+<td><p>55</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3491</p></td>
+<td><p>55</p></td>
+</tr>
+<tr class="row-even"><td><p>P546</p></td>
+<td><p>55</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1012</p></td>
+<td><p>54</p></td>
+</tr>
+<tr class="row-even"><td><p>P3680</p></td>
+<td><p>54</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7374</p></td>
+<td><p>54</p></td>
+</tr>
+<tr class="row-even"><td><p>P9652</p></td>
+<td><p>54</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1704</p></td>
+<td><p>53</p></td>
+</tr>
+<tr class="row-even"><td><p>P2392</p></td>
+<td><p>52</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3460</p></td>
+<td><p>52</p></td>
+</tr>
+<tr class="row-even"><td><p>P8865</p></td>
+<td><p>52</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3335</p></td>
+<td><p>51</p></td>
+</tr>
+<tr class="row-even"><td><p>P4599</p></td>
+<td><p>51</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1686</p></td>
+<td><p>49</p></td>
+</tr>
+<tr class="row-even"><td><p>P4545</p></td>
+<td><p>48</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4733</p></td>
+<td><p>48</p></td>
+</tr>
+<tr class="row-even"><td><p>P7604</p></td>
+<td><p>48</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1887</p></td>
+<td><p>47</p></td>
+</tr>
+<tr class="row-even"><td><p>P2288</p></td>
+<td><p>47</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4622</p></td>
+<td><p>47</p></td>
+</tr>
+<tr class="row-even"><td><p>P5328</p></td>
+<td><p>47</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5446</p></td>
+<td><p>47</p></td>
+</tr>
+<tr class="row-even"><td><p>P3093</p></td>
+<td><p>46</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7045</p></td>
+<td><p>46</p></td>
+</tr>
+<tr class="row-even"><td><p>P1039</p></td>
+<td><p>44</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2396</p></td>
+<td><p>44</p></td>
+</tr>
+<tr class="row-even"><td><p>P8693</p></td>
+<td><p>44</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1393</p></td>
+<td><p>43</p></td>
+</tr>
+<tr class="row-even"><td><p>P2361</p></td>
+<td><p>43</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7861</p></td>
+<td><p>43</p></td>
+</tr>
+<tr class="row-even"><td><p>P5136</p></td>
+<td><p>42</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7781</p></td>
+<td><p>42</p></td>
+</tr>
+<tr class="row-even"><td><p>P2095</p></td>
+<td><p>40</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8307</p></td>
+<td><p>40</p></td>
+</tr>
+<tr class="row-even"><td><p>P9234</p></td>
+<td><p>40</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1909</p></td>
+<td><p>39</p></td>
+</tr>
+<tr class="row-even"><td><p>P2210</p></td>
+<td><p>39</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2303</p></td>
+<td><p>39</p></td>
+</tr>
+<tr class="row-even"><td><p>P2820</p></td>
+<td><p>39</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3415</p></td>
+<td><p>39</p></td>
+</tr>
+<tr class="row-even"><td><p>P916</p></td>
+<td><p>39</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9566</p></td>
+<td><p>39</p></td>
+</tr>
+<tr class="row-even"><td><p>P4426</p></td>
+<td><p>38</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8500</p></td>
+<td><p>38</p></td>
+</tr>
+<tr class="row-even"><td><p>P1779</p></td>
+<td><p>37</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2279</p></td>
+<td><p>37</p></td>
+</tr>
+<tr class="row-even"><td><p>P2308</p></td>
+<td><p>37</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8058</p></td>
+<td><p>37</p></td>
+</tr>
+<tr class="row-even"><td><p>P8938</p></td>
+<td><p>37</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2501</p></td>
+<td><p>36</p></td>
+</tr>
+<tr class="row-even"><td><p>P2502</p></td>
+<td><p>36</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7719</p></td>
+<td><p>35</p></td>
+</tr>
+<tr class="row-even"><td><p>P2587</p></td>
+<td><p>34</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4292</p></td>
+<td><p>34</p></td>
+</tr>
+<tr class="row-even"><td><p>P2366</p></td>
+<td><p>33</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2746</p></td>
+<td><p>33</p></td>
+</tr>
+<tr class="row-even"><td><p>P6106</p></td>
+<td><p>33</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5102</p></td>
+<td><p>32</p></td>
+</tr>
+<tr class="row-even"><td><p>P1851</p></td>
+<td><p>31</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4443</p></td>
+<td><p>31</p></td>
+</tr>
+<tr class="row-even"><td><p>P4900</p></td>
+<td><p>31</p></td>
+</tr>
+<tr class="row-odd"><td><p>P514</p></td>
+<td><p>31</p></td>
+</tr>
+<tr class="row-even"><td><p>P5206</p></td>
+<td><p>31</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2156</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-even"><td><p>P2445</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4968</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-even"><td><p>P7253</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1372</p></td>
+<td><p>29</p></td>
+</tr>
+<tr class="row-even"><td><p>P5248</p></td>
+<td><p>29</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1211</p></td>
+<td><p>28</p></td>
+</tr>
+<tr class="row-even"><td><p>P5024</p></td>
+<td><p>28</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6875</p></td>
+<td><p>28</p></td>
+</tr>
+<tr class="row-even"><td><p>P8927</p></td>
+<td><p>28</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3816</p></td>
+<td><p>27</p></td>
+</tr>
+<tr class="row-even"><td><p>P6540</p></td>
+<td><p>27</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7406</p></td>
+<td><p>27</p></td>
+</tr>
+<tr class="row-even"><td><p>P8745</p></td>
+<td><p>27</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2821</p></td>
+<td><p>26</p></td>
+</tr>
+<tr class="row-even"><td><p>P5134</p></td>
+<td><p>26</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7508</p></td>
+<td><p>26</p></td>
+</tr>
+<tr class="row-even"><td><p>P8403</p></td>
+<td><p>26</p></td>
+</tr>
+<tr class="row-odd"><td><p>P560</p></td>
+<td><p>25</p></td>
+</tr>
+<tr class="row-even"><td><p>P8115</p></td>
+<td><p>25</p></td>
+</tr>
+<tr class="row-odd"><td><p>P873</p></td>
+<td><p>25</p></td>
+</tr>
+<tr class="row-even"><td><p>P8746</p></td>
+<td><p>25</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8901</p></td>
+<td><p>25</p></td>
+</tr>
+<tr class="row-even"><td><p>P1425</p></td>
+<td><p>24</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2591</p></td>
+<td><p>24</p></td>
+</tr>
+<tr class="row-even"><td><p>P5133</p></td>
+<td><p>24</p></td>
+</tr>
+<tr class="row-odd"><td><p>P654</p></td>
+<td><p>24</p></td>
+</tr>
+<tr class="row-even"><td><p>P9192</p></td>
+<td><p>24</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2353</p></td>
+<td><p>23</p></td>
+</tr>
+<tr class="row-even"><td><p>P6440</p></td>
+<td><p>23</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7767</p></td>
+<td><p>22</p></td>
+</tr>
+<tr class="row-even"><td><p>P4444</p></td>
+<td><p>21</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4774</p></td>
+<td><p>21</p></td>
+</tr>
+<tr class="row-even"><td><p>P4878</p></td>
+<td><p>21</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6237</p></td>
+<td><p>21</p></td>
+</tr>
+<tr class="row-even"><td><p>P7167</p></td>
+<td><p>21</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8652</p></td>
+<td><p>21</p></td>
+</tr>
+<tr class="row-even"><td><p>P2375</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2376</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p>P3831</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5872</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p>P8738</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8822</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p>P8929</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1227</p></td>
+<td><p>19</p></td>
+</tr>
+<tr class="row-even"><td><p>P1629</p></td>
+<td><p>19</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2831</p></td>
+<td><p>19</p></td>
+</tr>
+<tr class="row-even"><td><p>P6118</p></td>
+<td><p>19</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6840</p></td>
+<td><p>19</p></td>
+</tr>
+<tr class="row-even"><td><p>P7500</p></td>
+<td><p>19</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8194</p></td>
+<td><p>19</p></td>
+</tr>
+<tr class="row-even"><td><p>P8431</p></td>
+<td><p>19</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2702</p></td>
+<td><p>18</p></td>
+</tr>
+<tr class="row-even"><td><p>P2822</p></td>
+<td><p>18</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4070</p></td>
+<td><p>18</p></td>
+</tr>
+<tr class="row-even"><td><p>P5095</p></td>
+<td><p>18</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8006</p></td>
+<td><p>18</p></td>
+</tr>
+<tr class="row-even"><td><p>P8764</p></td>
+<td><p>18</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4452</p></td>
+<td><p>17</p></td>
+</tr>
+<tr class="row-even"><td><p>P6524</p></td>
+<td><p>17</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8306</p></td>
+<td><p>17</p></td>
+</tr>
+<tr class="row-even"><td><p>P1606</p></td>
+<td><p>16</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3493</p></td>
+<td><p>16</p></td>
+</tr>
+<tr class="row-even"><td><p>P447</p></td>
+<td><p>16</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4988</p></td>
+<td><p>16</p></td>
+</tr>
+<tr class="row-even"><td><p>P6001</p></td>
+<td><p>16</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1775</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-even"><td><p>P1780</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2888</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-even"><td><p>P3027</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6116</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-even"><td><p>P9030</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-odd"><td><p>P928</p></td>
+<td><p>15</p></td>
+</tr>
+<tr class="row-even"><td><p>P1910</p></td>
+<td><p>14</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2839</p></td>
+<td><p>14</p></td>
+</tr>
+<tr class="row-even"><td><p>P4099</p></td>
+<td><p>14</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5591</p></td>
+<td><p>14</p></td>
+</tr>
+<tr class="row-even"><td><p>P8536</p></td>
+<td><p>14</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8702</p></td>
+<td><p>14</p></td>
+</tr>
+<tr class="row-even"><td><p>P3028</p></td>
+<td><p>13</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3416</p></td>
+<td><p>13</p></td>
+</tr>
+<tr class="row-even"><td><p>P8739</p></td>
+<td><p>13</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3773</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>P4082</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5203</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>P6530</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6563</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>P8331</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8535</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-even"><td><p>P2127</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3772</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>P538</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6608</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>P7378</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7643</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>P8004</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8258</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>P143</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1604</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-even"><td><p>P1677</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4006</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-even"><td><p>P6531</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9239</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-even"><td><p>P1349</p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1898</p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-even"><td><p>P1916</p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3357</p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-even"><td><p>P3771</p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-odd"><td><p>P537</p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-even"><td><p>P565</p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1660</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>P2414</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2577</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>P3741</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5913</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>P7169</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8339</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>P8866</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1171</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>P1774</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1776</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>P3447</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3648</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>P5185</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6939</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>P7903</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8097</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>P8263</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8810</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>P926</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9660</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>P1210</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1437</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>P1897</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2841</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>P3774</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4241</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>P4425</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4624</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>P6948</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7442</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>P8203</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8626</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>P8627</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8864</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>P9028</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>P925</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>P1777</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1912</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>P1956</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4882</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>P5054</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5137</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>P5438</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6191</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>P6657</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6884</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>P6938</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7582</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>P8480</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9353</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>P1011</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1170</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>P1310</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2302</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>P3274</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3452</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>P5589</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7010</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>P7162</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7174</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>P7600</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7601</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>P8107</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8615</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>P9611</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>P970</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>P2429</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2876</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>P3037</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3294</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>P5425</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>P548</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>P5564</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5961</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>P5967</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6095</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>P6271</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7482</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>P817</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9260</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>P1221</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1709</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>P1855</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1913</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>P1915</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1918</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>P2553</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2912</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>P3969</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>P4809</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>P4954</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5070</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>P5881</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5911</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>P6149</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>P659</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>P660</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>P6684</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>P922</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>P9235</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>P929</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1135</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P1194</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1354</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P1642</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>P1914</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P1917</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2352</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P2433</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2443</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P2875</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>P3323</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P3464</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>P405</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P4850</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5314</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P5439</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>P5828</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P6243</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7122</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P7152</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>P7486</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P8241</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>P8423</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>P8824</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="queries">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Queries</a><a class="headerlink" href="#queries" title="Link to this heading">#</a></h2>
+<table class="docutils align-left">
+<thead>
+<tr class="row-odd"><th class="head"><p>Query</p></th>
+<th class="head"><p>Language</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(((((P279</span> <span class="pre">P279)</span> <span class="pre">P279)</span> <span class="pre">P279)</span> <span class="pre">P279)</span> <span class="pre">P279)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((((P22</span> <span class="pre">|</span> <span class="pre">P25)</span> <span class="pre">|</span> <span class="pre">P40)</span> <span class="pre">|</span> <span class="pre">P1038)</span> <span class="pre">|</span> <span class="pre">P3373)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((((P279</span> <span class="pre">P279)</span> <span class="pre">P279)</span> <span class="pre">P279)</span> <span class="pre">P279)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(((P31</span> <span class="pre">P31)</span> <span class="pre">P31)</span> <span class="pre">P31)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P101</span> <span class="pre">|</span> <span class="pre">P425)</span> <span class="pre">|</span> <span class="pre">P641)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/6</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P1647)*</span> <span class="pre">P767)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/7</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P17)*</span> <span class="pre">P17)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/8</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P279)*</span> <span class="pre">P425)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/9</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P460</span> <span class="pre">|</span> <span class="pre">P2888)</span> <span class="pre">|</span> <span class="pre">P2959)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/10</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P50</span> <span class="pre">(P279)*)</span> <span class="pre">P31)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/11</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P101</span> <span class="pre">|</span> <span class="pre">P425)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/12</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P131</span> <span class="pre">(P131)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/13</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P131</span> <span class="pre">|</span> <span class="pre">P17)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/14</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P155</span> <span class="pre">|</span> <span class="pre">P156)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/15</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P159</span> <span class="pre">(P159)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/16</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P171</span> <span class="pre">P105)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/17</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P17</span> <span class="pre">|</span> <span class="pre">P495)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/18</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P31</span> <span class="pre">P31)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/19</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P361</span> <span class="pre">(P361)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/20</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P50</span> <span class="pre">|</span> <span class="pre">P86)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/21</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P61</span> <span class="pre">|</span> <span class="pre">P170)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/22</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P171_r</span> <span class="pre">P31)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/23</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P50_r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/24</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P150</span> <span class="pre">(P150)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/25</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P138</span> <span class="pre">P31)</span> <span class="pre">(P279)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/26</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P361_r</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/27</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P279_r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/28</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P40</span> <span class="pre">P40_r)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/29</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P131)*</span> <span class="pre">P17)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/30</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P50</span> <span class="pre">|</span> <span class="pre">P2093)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/31</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P460</span> <span class="pre">|</span> <span class="pre">P2959)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/32</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P131</span> <span class="pre">P131)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/33</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P131</span> <span class="pre">P131)</span> <span class="pre">P131)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/34</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(((P131</span> <span class="pre">P131)</span> <span class="pre">P131)</span> <span class="pre">P131)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/35</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((((P131</span> <span class="pre">P131)</span> <span class="pre">P131)</span> <span class="pre">P131)</span> <span class="pre">P131)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/36</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P131</span> <span class="pre">P17)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/37</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P910_r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/38</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P279)*</span> <span class="pre">P1709)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/39</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P69_r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/40</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P127</span> <span class="pre">(P127)*)</span> <span class="pre">(P156)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/41</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P749</span> <span class="pre">(P749)*)</span> <span class="pre">(P156)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/42</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P131</span> <span class="pre">(P279)*)</span> <span class="pre">P17)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/43</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P19</span> <span class="pre">(P625)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/44</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P166</span> <span class="pre">(P279)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/45</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P460</span> <span class="pre">|</span> <span class="pre">P460_r)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/46</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P460_r</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/47</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P279</span> <span class="pre">P279)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/48</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(((((P3356</span> <span class="pre">|</span> <span class="pre">P3357)</span> <span class="pre">|</span> <span class="pre">P3358)</span> <span class="pre">|</span> <span class="pre">P3359)</span> <span class="pre">|</span> <span class="pre">P3354)</span> <span class="pre">|</span> <span class="pre">P3355)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/49</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P1629</span> <span class="pre">($</span> <span class="pre">|</span> <span class="pre">P361))</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/50</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P355_r</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/51</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P1830_r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/52</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P749_r</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/53</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P425_r</span> <span class="pre">(P279)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/54</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(((P131</span> <span class="pre">($</span> <span class="pre">|</span> <span class="pre">P131))</span> <span class="pre">($</span> <span class="pre">|</span> <span class="pre">P131))</span> <span class="pre">($</span> <span class="pre">|</span> <span class="pre">P131))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/55</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P1533_r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/56</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P106</span> <span class="pre">|</span> <span class="pre">P39)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/57</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P195</span> <span class="pre">P361)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/58</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P195</span> <span class="pre">(P361)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/59</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P39_r</span> <span class="pre">(P279_r)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/60</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P39</span> <span class="pre">(P279)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/61</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P144_r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/62</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(((P131</span> <span class="pre">(P279)*)</span> <span class="pre">|</span> <span class="pre">(P276</span> <span class="pre">(P279)*))</span> <span class="pre">|</span> <span class="pre">(P361</span> <span class="pre">(P279)*))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/63</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P527</span> <span class="pre">P688)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/64</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P3342</span> <span class="pre">(P279)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/65</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P527</span> <span class="pre">(P527)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/66</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P1456_r</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/67</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P159</span> <span class="pre">(P131)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/68</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P3876_r</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/69</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P361)*</span> <span class="pre">P17)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/70</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P57_r</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/71</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P361</span> <span class="pre">|</span> <span class="pre">P749)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/72</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P2868</span> <span class="pre">(P279)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/73</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P276</span> <span class="pre">|</span> <span class="pre">P131)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/74</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P19</span> <span class="pre">P17)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/75</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P108</span> <span class="pre">|</span> <span class="pre">P463)</span> <span class="pre">|</span> <span class="pre">(P1416</span> <span class="pre">(P361)*))</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/76</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(((P22</span> <span class="pre">|</span> <span class="pre">P25)</span> <span class="pre">|</span> <span class="pre">P40_r)</span> <span class="pre">((P22</span> <span class="pre">|</span> <span class="pre">P25)</span> <span class="pre">|</span> <span class="pre">P40_r))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/77</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P170_r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/78</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(((P279</span> <span class="pre">P279)</span> <span class="pre">P279)</span> <span class="pre">P279)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/79</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P166</span> <span class="pre">(P31)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/80</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P166</span> <span class="pre">($</span> <span class="pre">|</span> <span class="pre">P31))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/81</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P17_r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/82</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P131_r</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/83</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P131_r</span> <span class="pre">(P131_r)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/84</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P170</span> <span class="pre">(P279)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/85</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P170</span> <span class="pre">(P1647)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/86</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P1066</span> <span class="pre">(P1066)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/87</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P22</span> <span class="pre">|</span> <span class="pre">P25)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/88</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P27</span> <span class="pre">P31)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/89</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P1064</span> <span class="pre">P31)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/90</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P195</span> <span class="pre">(P527_r)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/91</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P279</span> <span class="pre">|</span> <span class="pre">(P279</span> <span class="pre">P279))</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/92</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(((((((P373</span> <span class="pre">|</span> <span class="pre">P18)</span> <span class="pre">|</span> <span class="pre">P2257)</span> <span class="pre">|</span> <span class="pre">P856)</span> <span class="pre">|</span> <span class="pre">P17)</span> <span class="pre">|</span> <span class="pre">P910)</span> <span class="pre">|</span> <span class="pre">P1346)</span> <span class="pre">|</span> <span class="pre">P646)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/93</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P1344</span> <span class="pre">P31)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/94</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P19</span> <span class="pre">($</span> <span class="pre">|</span> <span class="pre">P276))</span> <span class="pre">(P131</span> <span class="pre">(P131)*))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/95</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P361</span> <span class="pre">|</span> <span class="pre">P463)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/96</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P973</span> <span class="pre">|</span> <span class="pre">P1343)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/97</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P150</span> <span class="pre">(P131)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/98</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P279</span> <span class="pre">P279)</span> <span class="pre">P279)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/99</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P527</span> <span class="pre">(P150)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/100</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P19</span> <span class="pre">(P131)*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/101</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P161</span> <span class="pre">|</span> <span class="pre">P57)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/102</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P190</span> <span class="pre">P17)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/103</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P910</span> <span class="pre">|</span> <span class="pre">P301_r)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/104</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P421</span> <span class="pre">((P460</span> <span class="pre">|</span> <span class="pre">P421))*)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/105</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P26</span> <span class="pre">P27)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/106</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P680</span> <span class="pre">|</span> <span class="pre">P681)</span> <span class="pre">|</span> <span class="pre">P682)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/107</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P108</span> <span class="pre">(P749)*)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/108</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P194</span> <span class="pre">($</span> <span class="pre">|</span> <span class="pre">P527))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/109</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P176</span> <span class="pre">|</span> <span class="pre">P287)</span> <span class="pre">|</span> <span class="pre">P178)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/110</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(P527</span> <span class="pre">|</span> <span class="pre">P361_r)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/111</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P2094_r</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rpq/112</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">((P276</span> <span class="pre">|</span> <span class="pre">P131)</span> <span class="pre">P17)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#info">Info</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#construction">Construction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caveats">Caveats</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-statistics">Graph Statistics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edges-statistics">Edges Statistics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#queries">Queries</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2019-2026, vdshk.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.21.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

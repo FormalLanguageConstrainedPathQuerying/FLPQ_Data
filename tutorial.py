@@ -2,11 +2,11 @@
 #
 # Release
 #
-# :   6.2.0
+# :   6.3.0
 #
 # Date
 #
-# :   Nov 25, 2026
+# :   Dec 05, 2026
 #
 # This guide can help you start working with FLPQ_Data.
 #

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Graphs &#8212; FLPQ_Data 6.2.0 documentation</title>
+    <title>Graphs &#8212; FLPQ_Data 6.3.0 documentation</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
 
-    <script src="../_static/documentation_options.js?v=ee8dae47"></script>
+    <script src="../_static/documentation_options.js?v=fc4b925d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'graphs/index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="search" type="application/opensearchdescription+xml"
-          title="Search within FLPQ_Data 6.2.0 documentation"
+          title="Search within FLPQ_Data 6.3.0 documentation"
           href="../_static/opensearch.xml"/>
     <link rel="author" title="About these documents" href="../about.html" />
     <link rel="index" title="Index" href="../genindex.html" />
@@ -162,8 +162,8 @@
       
     
     
-    <img src="../_static/FLPQDataLogo.svg" class="logo__image only-light" alt="FLPQ_Data 6.2.0 documentation - Home"/>
-    <img src="../_static/FLPQDataLogo.svg" class="logo__image only-dark pst-js-only" alt="FLPQ_Data 6.2.0 documentation - Home"/>
+    <img src="../_static/FLPQDataLogo.svg" class="logo__image only-light" alt="FLPQ_Data 6.3.0 documentation - Home"/>
+    <img src="../_static/FLPQDataLogo.svg" class="logo__image only-dark pst-js-only" alt="FLPQ_Data 6.3.0 documentation - Home"/>
   
   
 </a></div>
@@ -466,10 +466,10 @@
 <span id="id1"></span><h1>Graphs<a class="headerlink" href="#graphs" title="Link to this heading">#</a></h1>
 <dl class="field-list simple">
 <dt class="field-odd">Release<span class="colon">:</span></dt>
-<dd class="field-odd"><p>6.2.0</p>
+<dd class="field-odd"><p>6.3.0</p>
 </dd>
 <dt class="field-even">Date<span class="colon">:</span></dt>
-<dd class="field-even"><p>Nov 25, 2026</p>
+<dd class="field-even"><p>Dec 05, 2026</p>
 </dd>
 </dl>
 <p>The graph catalog, organized by category: each category page lists its
@@ -576,8 +576,10 @@ is dropped.</p>
 </section>
 <section id="contents">
 <h2>Contents<a class="headerlink" href="#contents" title="Link to this heading">#</a></h2>
-<p>The per-category tables include one count column per grammar language
-applicable to that category, each headed <code class="docutils literal notranslate"><span class="pre">Reachable</span> <span class="pre">pairs</span></code> (or
+<p>The per-category tables are machine-rendered from the registry and the
+reachable-pairs CSV (<a class="reference internal" href="../utils.html#graph-tables"><span class="std std-ref">Graph tables</span></a>), so no cell is maintained by hand.
+Each table includes one count column per grammar language applicable to that
+category, each headed <code class="docutils literal notranslate"><span class="pre">Reachable</span> <span class="pre">pairs</span></code> (or
 <code class="docutils literal notranslate"><span class="pre">Reachable</span> <span class="pre">pairs</span> <span class="pre">/</span> <span class="pre">&lt;grammar&gt;</span></code> in categories with several languages, such
 as RDF). Each cell shows the number of vertex pairs reachable with respect
 to the respective language (i.e. the number of pairs <code class="docutils literal notranslate"><span class="pre">(u,</span> <span class="pre">v)</span></code> for which
@@ -587,7 +589,9 @@ may generate the same language and yield the same count. A cell reading
 “not available” means the value has not been computed yet; an empty cell
 means the grammar does not apply to that graph. Each table also has a
 <code class="docutils literal notranslate"><span class="pre">Size</span> <span class="pre">(MB)</span></code> column: the download size of the graph’s archive, in
-megabytes. A category table omits the <code class="docutils literal notranslate"><span class="pre">Reachable</span> <span class="pre">pairs</span></code> column when no
+megabytes. <code class="docutils literal notranslate"><span class="pre">Num</span> <span class="pre">Edges</span></code> counts stored edges only — reversed edges are not
+stored in the archives and are not part of the count (<a class="reference internal" href="../file_structure.html#file-structure"><span class="std std-ref">File structure</span></a>).
+A category table omits the <code class="docutils literal notranslate"><span class="pre">Reachable</span> <span class="pre">pairs</span></code> column when no
 single canonical grammar applies to the whole category (e.g. per-graph RPQ
 queries); the per-query counts then live in the per-graph tables of the
 <a class="reference internal" href="../reachable_pairs.html#reachable-pairs"><span class="std std-ref">Reachable Pair Counts</span></a> page.</p>
@@ -627,7 +631,7 @@ it.</p>
 <td><p>10</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="social_networks.html#graphs-social-networks"><span class="std std-ref">Social Networks</span></a></p></td>
-<td><p>2</p></td>
+<td><p>3</p></td>
 </tr>
 </tbody>
 </table>

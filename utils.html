@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Maintainer tools &#8212; FLPQ_Data 6.2.0 documentation</title>
+    <title>Maintainer tools &#8212; FLPQ_Data 6.3.0 documentation</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
 
-    <script src="_static/documentation_options.js?v=ee8dae47"></script>
+    <script src="_static/documentation_options.js?v=fc4b925d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -50,7 +50,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'utils';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="search" type="application/opensearchdescription+xml"
-          title="Search within FLPQ_Data 6.2.0 documentation"
+          title="Search within FLPQ_Data 6.3.0 documentation"
           href="_static/opensearch.xml"/>
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
@@ -160,8 +160,8 @@
       
     
     
-    <img src="_static/FLPQDataLogo.svg" class="logo__image only-light" alt="FLPQ_Data 6.2.0 documentation - Home"/>
-    <img src="_static/FLPQDataLogo.svg" class="logo__image only-dark pst-js-only" alt="FLPQ_Data 6.2.0 documentation - Home"/>
+    <img src="_static/FLPQDataLogo.svg" class="logo__image only-light" alt="FLPQ_Data 6.3.0 documentation - Home"/>
+    <img src="_static/FLPQDataLogo.svg" class="logo__image only-dark pst-js-only" alt="FLPQ_Data 6.3.0 documentation - Home"/>
   
   
 </a></div>
@@ -451,10 +451,10 @@
 <span id="utils"></span><h1>Maintainer tools<a class="headerlink" href="#maintainer-tools" title="Link to this heading">#</a></h1>
 <dl class="field-list simple">
 <dt class="field-odd">Release<span class="colon">:</span></dt>
-<dd class="field-odd"><p>6.2.0</p>
+<dd class="field-odd"><p>6.3.0</p>
 </dd>
 <dt class="field-even">Date<span class="colon">:</span></dt>
-<dd class="field-even"><p>Nov 25, 2026</p>
+<dd class="field-even"><p>Dec 05, 2026</p>
 </dd>
 </dl>
 <p>The <code class="docutils literal notranslate"><span class="pre">utils/</span></code> directory contains maintainer scripts for managing the dataset
@@ -485,40 +485,9 @@ cfpq-data bucket).</p></li>
 verifies that the stored object size equals the local file size and reports
 an error otherwise. The verified size is then reported in bytes and
 megabytes, with the same MB formatting as the <code class="docutils literal notranslate"><span class="pre">Size</span> <span class="pre">(MB)</span></code> column of the
-graph tables, so a new graph’s table row can be
-filled directly from the upload output.</p>
-</section>
-<section id="archive-sizes">
-<span id="id1"></span><h2>Archive sizes<a class="headerlink" href="#archive-sizes" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">utils/archive_sizes.py</span></code> keeps the <code class="docutils literal notranslate"><span class="pre">Size</span> <span class="pre">(MB)</span></code> column of the graph tables
-in sync with the stored archives:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">utils</span><span class="o">/</span><span class="n">archive_sizes</span><span class="o">.</span><span class="n">py</span> <span class="p">[</span><span class="o">--</span><span class="n">update</span><span class="p">]</span>
-</pre></div>
-</div>
-<p>The tool covers every list-table with a <code class="docutils literal notranslate"><span class="pre">Download</span></code> column in
-<code class="docutils literal notranslate"><span class="pre">docs/graphs/*.rst</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/old_graphs/index.rst</span></code> — currently the nine
-per-category tables (115 archives at the <code class="docutils literal notranslate"><span class="pre">6.0.0/graph/</span></code> prefix) and the
-old-graphs table (54 archives at the <code class="docutils literal notranslate"><span class="pre">4.0.0/graph/</span></code> prefix). For every
-referenced archive it issues an S3 <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> request and compares the
-<code class="docutils literal notranslate"><span class="pre">Content-Length</span></code> with the table cell, formatted in MB (three decimals below
-one megabyte, two from one up — the rule lives in <code class="docutils literal notranslate"><span class="pre">utils/sizes.py</span></code> and is
-shared with <a class="reference internal" href="#upload-to-s3"><span class="std std-ref">Upload to Yandex S3</span></a>).</p>
-<p>Behavior:</p>
-<ul class="simple">
-<li><p><strong>Check mode (default).</strong> Reports every row whose size cell disagrees with
-the stored object (or a missing column or link) and exits non-zero, so it
-can gate a commit.</p></li>
-<li><p><strong>``–update``.</strong> Fetches all sizes first, then rewrites the tables —
-inserting the <code class="docutils literal notranslate"><span class="pre">Size</span> <span class="pre">(MB)</span></code> column before <code class="docutils literal notranslate"><span class="pre">Download</span></code> where it is missing
-and fixing drifted cells. All-or-nothing: if any archive cannot be fetched,
-nothing is written.</p></li>
-<li><p><strong>URL keying.</strong> Sizes are keyed by full URL, not archive name: the
-<code class="docutils literal notranslate"><span class="pre">4.0.0</span></code>, <code class="docutils literal notranslate"><span class="pre">5.0.0</span></code>, and <code class="docutils literal notranslate"><span class="pre">6.0.0</span></code> prefixes hold same-named archives with
-different content.</p></li>
-</ul>
-<p>When adding a new graph, upload it first (<a class="reference internal" href="#upload-to-s3"><span class="std std-ref">Upload to Yandex S3</span></a> prints the
-verified size), add the table row with that value, and run this tool before
-committing so every row — including the new one — matches S3.</p>
+graph tables; the size is recorded in the registry by
+<a class="reference internal" href="#generate-registry"><span class="std std-ref">Graph registry</span></a> and the table row is rendered by
+<a class="reference internal" href="#graph-tables"><span class="std std-ref">Graph tables</span></a>.</p>
 </section>
 <section id="strip-stored-reverse-edges">
 <span id="strip-reverse-edges"></span><h2>Strip stored reverse edges<a class="headerlink" href="#strip-stored-reverse-edges" title="Link to this heading">#</a></h2>
@@ -585,41 +554,37 @@ prints the rows instead of writing them.</p>
 </section>
 <section id="reachable-pair-counts">
 <span id="reachable-pairs-tables"></span><h2>Reachable pair counts<a class="headerlink" href="#reachable-pair-counts" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">utils/reachable_pairs_tables.py</span></code> keeps the reachable-pairs renderings in
-sync with <code class="docutils literal notranslate"><span class="pre">flpq_data/dataset/reachable_pairs.csv</span></code>, the single source of
-truth for the reference counts (<a class="reference internal" href="reachable_pairs.html#reachable-pairs"><span class="std std-ref">Reachable Pair Counts</span></a>):</p>
+<p><code class="docutils literal notranslate"><span class="pre">utils/reachable_pairs_tables.py</span></code> keeps the per-graph reachable-pairs
+tables of <code class="docutils literal notranslate"><span class="pre">docs/reachable_pairs.rst</span></code> in sync with
+<code class="docutils literal notranslate"><span class="pre">flpq_data/dataset/reachable_pairs.csv</span></code>, the single source of truth for
+the reference counts (<a class="reference internal" href="reachable_pairs.html#reachable-pairs"><span class="std std-ref">Reachable Pair Counts</span></a>):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">utils</span><span class="o">/</span><span class="n">reachable_pairs_tables</span><span class="o">.</span><span class="n">py</span> <span class="p">[</span><span class="o">--</span><span class="n">update</span><span class="p">]</span>
 </pre></div>
 </div>
-<p>The tool covers two renderings: the per-graph tables of
-<code class="docutils literal notranslate"><span class="pre">docs/reachable_pairs.rst</span></code> (one section per graph category, one table
-per graph, every query class rendered, between the
-<code class="docutils literal notranslate"><span class="pre">reachable-pairs-tables</span></code> markers) and the count columns of the eight
-per-category graph tables in <code class="docutils literal notranslate"><span class="pre">docs/graphs/*.rst</span></code>. The graph-to-category
-mapping is derived from the site itself: each category page’s toctree lists
-its data pages, and the archive name in a data page’s download URL is the
-graph name (page titles are not reliable).</p>
+<p>The tool covers the per-graph tables (one section per graph category, one
+table per graph, every query class rendered, between the
+<code class="docutils literal notranslate"><span class="pre">reachable-pairs-tables</span></code> markers); the count columns of the per-category
+graph tables in <code class="docutils literal notranslate"><span class="pre">docs/graphs/*.rst</span></code> are rendered by <a class="reference internal" href="#graph-tables"><span class="std std-ref">Graph tables</span></a>.
+The graph-to-category mapping is derived from the site itself: each category
+page’s toctree lists its data pages, and the archive name in a data page’s
+download URL is the graph name (page titles are not reliable).</p>
 <p>Behavior:</p>
 <ul class="simple">
-<li><p><strong>Check mode (default).</strong> Reports every drifted cell or table region —
-plus CSV rows with an unknown <code class="docutils literal notranslate"><span class="pre">query_class</span></code>, whose graph is unknown,
-whose category disagrees with the docs, or which has no count column in
-its category — and exits non-zero, so it can gate a commit. The
-count-column check applies to CFPQ rows only: the graph tables render
-CFPQ counts only, while the other classes are rendered in the per-graph
-tables of <code class="docutils literal notranslate"><span class="pre">docs/reachable_pairs.rst</span></code>.</p></li>
-<li><p><strong>``–update``.</strong> Rewrites the reachable-pairs region and fixes the
-drifted cells in place; lines that need no change keep their exact text.</p></li>
+<li><p><strong>Check mode (default).</strong> Reports every drifted table region — plus CSV
+rows with an unknown <code class="docutils literal notranslate"><span class="pre">query_class</span></code>, whose graph is unknown, whose
+category disagrees with the docs, or which has no count column in its
+category — and exits non-zero, so it can gate a commit. The count-column
+check applies to CFPQ rows only: the graph tables render CFPQ counts only,
+while the other classes are rendered in the per-graph tables of
+<code class="docutils literal notranslate"><span class="pre">docs/reachable_pairs.rst</span></code>.</p></li>
+<li><p><strong>``–update``.</strong> Rewrites the reachable-pairs region.</p></li>
 </ul>
-<p>On the category pages a cell is a number (the count), <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">available</span></code>
-(a pair without a computed value yet), or empty (the grammar does not apply
-to that graph) — the convention explained on the <a class="reference internal" href="graphs/index.html#graphs"><span class="std std-ref">Graphs</span></a> page.</p>
 <p>When a new count is computed, add the row to the CSV with the graph’s
 category and query class and run this tool with <code class="docutils literal notranslate"><span class="pre">--update</span></code> before
 committing.</p>
 </section>
 <section id="applicable-graphs">
-<span id="id2"></span><h2>Applicable graphs<a class="headerlink" href="#applicable-graphs" title="Link to this heading">#</a></h2>
+<span id="id1"></span><h2>Applicable graphs<a class="headerlink" href="#applicable-graphs" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">utils/applicable_graphs.py</span></code> keeps the per-class “Applicable graphs” lists
 of <code class="docutils literal notranslate"><span class="pre">docs/queries/{cfpq,rpq,mcfpq}/index.rst</span></code> in sync with the same CSV
 registry:</p>
@@ -643,6 +608,48 @@ sentence instead of an empty list.</p></li>
 <p>When a query is added for a graph, add its row to the CSV first and run this
 tool with <code class="docutils literal notranslate"><span class="pre">--update</span></code> before committing.</p>
 </section>
+<section id="graph-tables">
+<span id="id2"></span><h2>Graph tables<a class="headerlink" href="#graph-tables" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">utils/graph_tables.py</span></code> renders the per-category graph tables of
+<code class="docutils literal notranslate"><span class="pre">docs/graphs/*.rst</span></code> from the machine sources, so no cell is maintained by
+hand:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">utils</span><span class="o">/</span><span class="n">graph_tables</span><span class="o">.</span><span class="n">py</span> <span class="p">[</span><span class="o">--</span><span class="n">update</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Every cell of a category table is machine-derivable, so the whole table is
+rendered — between the <code class="docutils literal notranslate"><span class="pre">graph-table</span></code> markers — instead of edited:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Num</span> <span class="pre">Nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">Num</span> <span class="pre">Edges</span></code>, and <code class="docutils literal notranslate"><span class="pre">Size</span> <span class="pre">(MB)</span></code> come from the registry
+(<a class="reference internal" href="#generate-registry"><span class="std std-ref">Graph registry</span></a>); the size is rendered from the exact
+<code class="docutils literal notranslate"><span class="pre">size_bytes</span></code> with the shared MB formatting of <code class="docutils literal notranslate"><span class="pre">utils/sizes.py</span></code>.</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">Reachable</span> <span class="pre">pairs</span></code> count columns come from
+<code class="docutils literal notranslate"><span class="pre">flpq_data/dataset/reachable_pairs.csv</span></code> (CFPQ rows only; the (column,
+grammar) pairs per category are <code class="docutils literal notranslate"><span class="pre">GRAMMAR_COLUMNS</span></code> in
+<a class="reference internal" href="#reachable-pairs-tables"><span class="std std-ref">Reachable pair counts</span></a>). A cell is a number (the count),
+<code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">available</span></code> (a pair without a computed value yet), or empty (the
+grammar does not apply to that graph) — the convention explained on the
+<a class="reference internal" href="graphs/index.html#graphs"><span class="std std-ref">Graphs</span></a> page.</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">Graph</span></code> cell is a <code class="docutils literal notranslate"><span class="pre">:ref:</span></code> to the graph’s data page (the page
+mapping is derived from the site, as in <a class="reference internal" href="#reachable-pairs-tables"><span class="std std-ref">Reachable pair counts</span></a>).</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">Download</span></code> link is the archive name plus the dataset URL.</p></li>
+</ul>
+<p>Rows are sorted by (num_nodes, name). Before anything is written the
+registry, the CSV, and the site are cross-checked pairwise: a registry graph
+the docs do not list (or list in the wrong category), a registry graph
+without a reachable-pairs row, a CSV graph the registry does not know, or a
+docs category with no registry graph is a validation problem that blocks the
+run.</p>
+<p>Behavior:</p>
+<ul class="simple">
+<li><p><strong>Check mode (default).</strong> Renders every table and reports the regions that
+disagree with the registry and the CSV (or any validation problem), exiting
+non-zero, so it can gate a commit. The check is offline: it reads the
+bundled registry and the CSV only.</p></li>
+<li><p><strong>``–update``.</strong> Rewrites the drifted regions.</p></li>
+</ul>
+<p>When the registry or the CSV changes (a new graph, a new count, a
+re-uploaded archive), run this tool with <code class="docutils literal notranslate"><span class="pre">--update</span></code> before committing.</p>
+</section>
 <section id="graph-registry">
 <span id="generate-registry"></span><h2>Graph registry<a class="headerlink" href="#graph-registry" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">utils/generate_registry.py</span></code> regenerates
@@ -655,10 +662,10 @@ the live dataset:</p>
 <p>For every graph in <code class="docutils literal notranslate"><span class="pre">reachable_pairs.csv</span></code> the tool downloads the archive
 from the current dataset prefix and records: the category (from the CSV),
 the node and edge counts (loaded with the package’s own MTX reader), the
-archive size in MB and its sha256, and the query list from the archive’s
-<code class="docutils literal notranslate"><span class="pre">queries/</span></code> tree (class, name, representations — the class-to-representation
-mapping is reused from <a class="reference internal" href="reference/tools/index.html#archive-structure"><span class="std std-ref">Archive structure checker</span></a>). The result is written as
-deterministic JSON.</p>
+exact archive size in bytes, the archive size in MB, and its sha256, and the
+query list from the archive’s <code class="docutils literal notranslate"><span class="pre">queries/</span></code> tree (class, name,
+representations — the class-to-representation mapping is reused from
+<a class="reference internal" href="reference/tools/index.html#archive-structure"><span class="std std-ref">Archive structure checker</span></a>). The result is written as deterministic JSON.</p>
 <p>Behavior:</p>
 <ul class="simple">
 <li><p><strong>All-or-nothing.</strong> If any archive cannot be downloaded or processed,
@@ -762,12 +769,12 @@ authenticated <code class="docutils literal notranslate"><span class="pre">gh</s
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upload-to-yandex-s3">Upload to Yandex S3</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#archive-sizes">Archive sizes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strip-stored-reverse-edges">Strip stored reverse edges</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#merge-partial-archives">Merge partial archives</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-reachable-pairs-rows">Add reachable-pairs rows</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reachable-pair-counts">Reachable pair counts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#applicable-graphs">Applicable graphs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-tables">Graph tables</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#graph-registry">Graph registry</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#migrate-from-google-drive">Migrate from Google Drive</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sync-the-plan-comment">Sync the plan comment</a></li>

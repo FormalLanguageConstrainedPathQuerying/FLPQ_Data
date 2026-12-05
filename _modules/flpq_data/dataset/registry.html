@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>flpq_data.dataset.registry &#8212; FLPQ_Data 6.2.0 documentation</title>
+    <title>flpq_data.dataset.registry &#8212; FLPQ_Data 6.3.0 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=cb8930eaaf36d9849b67" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=cb8930eaaf36d9849b67" />
 
-    <script src="../../../_static/documentation_options.js?v=ee8dae47"></script>
+    <script src="../../../_static/documentation_options.js?v=fc4b925d"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -49,7 +49,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/flpq_data/dataset/registry';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="search" type="application/opensearchdescription+xml"
-          title="Search within FLPQ_Data 6.2.0 documentation"
+          title="Search within FLPQ_Data 6.3.0 documentation"
           href="../../../_static/opensearch.xml"/>
     <link rel="author" title="About these documents" href="../../../about.html" />
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -158,8 +158,8 @@
       
     
     
-    <img src="../../../_static/FLPQDataLogo.svg" class="logo__image only-light" alt="FLPQ_Data 6.2.0 documentation - Home"/>
-    <img src="../../../_static/FLPQDataLogo.svg" class="logo__image only-dark pst-js-only" alt="FLPQ_Data 6.2.0 documentation - Home"/>
+    <img src="../../../_static/FLPQDataLogo.svg" class="logo__image only-light" alt="FLPQ_Data 6.3.0 documentation - Home"/>
+    <img src="../../../_static/FLPQDataLogo.svg" class="logo__image only-dark pst-js-only" alt="FLPQ_Data 6.3.0 documentation - Home"/>
   
   
 </a></div>
@@ -493,7 +493,10 @@
 <span class="sd">    num_edges : int</span>
 <span class="sd">        The number of stored edges (the sum of the MTX nnz).</span>
 <span class="sd">    size_mb : float</span>
-<span class="sd">        The archive size in MB (three decimals).</span>
+<span class="sd">        The archive size in MB (three decimals, derived from</span>
+<span class="sd">        ``size_bytes``).</span>
+<span class="sd">    size_bytes : int</span>
+<span class="sd">        The exact archive size in bytes.</span>
 <span class="sd">    sha256 : str</span>
 <span class="sd">        The sha256 hex digest of the ``&lt;name&gt;.tar.gz`` archive.</span>
 <span class="sd">    queries : tuple[QueryInfo, ...]</span>
@@ -505,6 +508,7 @@
     <span class="n">num_nodes</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">num_edges</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">size_mb</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">size_bytes</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">sha256</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">queries</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">QueryInfo</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
 
@@ -518,6 +522,7 @@
         <span class="n">num_nodes</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">"num_nodes"</span><span class="p">],</span>
         <span class="n">num_edges</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">"num_edges"</span><span class="p">],</span>
         <span class="n">size_mb</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">"size_mb"</span><span class="p">],</span>
+        <span class="n">size_bytes</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">"size_bytes"</span><span class="p">],</span>
         <span class="n">sha256</span><span class="o">=</span><span class="n">record</span><span class="p">[</span><span class="s2">"sha256"</span><span class="p">],</span>
         <span class="n">queries</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span>
             <span class="n">QueryInfo</span><span class="p">(</span>
@@ -539,7 +544,7 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; from flpq_data import *</span>
 <span class="sd">    &gt;&gt;&gt; len(graph_names())</span>
-<span class="sd">    115</span>
+<span class="sd">    116</span>
 <span class="sd">    &gt;&gt;&gt; graph_names()[0]</span>
 <span class="sd">    'airflow'</span>
 
