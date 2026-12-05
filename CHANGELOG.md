@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.3.0] - 2026-12-05
+
 ### Added
 
 - The `wikidata` graph in the `social_networks` category (#196, #197): a
