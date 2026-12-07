@@ -333,46 +333,107 @@ MCFPQ uses ``.mcfg``; all of them live inside the self-contained graph
 archives (see "Dataset layout and migration" below). A ``.cnf <-> .mcfg``
 converter is a follow-up task.
 
+.. _site_structure:
+
 Site structure
 --------------
 
-The Dataset section has one sub-section per query class next to the shared
-graph catalog: each class reuses the existing layout — an index page with its
-"Applicable graphs" list, plus one page per named template where the class
-has them — while the graph catalog stays shared. RPQ has no named templates:
-its queries are per-graph regular expressions documented on the per-graph
-pages.
+The Dataset section is grouped by query class: class → graph category →
+graph (e.g. CFPQ → C alias analysis → crypto). Storage is unchanged: each
+graph is one self-contained archive carrying all of its queries of all
+classes (see :ref:`file_structure`); the class partition is
+presentation-only.
 
 .. code-block:: text
 
    Dataset
-   ├── Graphs           shared catalog (9 categories, 116 pages)
-   ├── CFPQ             grammar templates (4 + indexed grammars) | applicable graphs
-   ├── RPQ              per-graph queries (regular expressions)  | applicable graphs
-   ├── MCFPQ            grammar templates (MCFG)                 | applicable graphs
-   └── Reachable pairs  per-graph tables; flat CSV download
+   ├── CFPQ             class page: definition, formalism, file format, category summary
+   │   ├── C alias analysis    category page: canonical grammars, graph table
+   │   │   └── crypto          graph page: Info / Stats / Edges / Queries
+   │   ├── RDF
+   │   ├── Java points-to
+   │   ├── Field-sensitive alias
+   │   ├── Context-sensitive data flow
+   │   ├── Data provenance
+   │   ├── Name resolution
+   │   ├── Biological (UniProt)
+   │   └── Indexed grammars    standalone concept page
+   ├── RPQ              class page + Social networks category
+   ├── MCFPQ            class page (no categories yet)
+   ├── Contributing data
+   └── File structure   gains the format-conversion content of the former Graphs index page
 
-There is no separate benchmarks section: benchmarking data and results are
-not part of the dataset site. The per-class "applicable graphs" lists are
-rendered from the reachable-pairs registry (``reachable_pairs.csv``) by a
-``utils/`` generator and cross-link the shared per-graph pages — no graph page
-is duplicated. The sidebar navigation depth (``navigation_depth = 3`` in
-``docs/conf.py``) accommodates the section -> class -> template pages without
-change.
+There is no top-level "Graphs" or "Reachable pairs" section: the
+format-conversion content of the former Graphs index page folds into
+:ref:`file_structure`, and the reachable-pair counts integrate into the
+class → category → graph structure (see below). There is no separate
+benchmarks section: benchmarking data and results are not part of the
+dataset site.
+
+One home per fact
+^^^^^^^^^^^^^^^^^
+
+- **Graph page = the query's home.** Every graph page carries a uniform,
+  machine-rendered Queries section: one row per query — name, class,
+  description (from the archive's ``queries/README.md``), representations,
+  link to the canonical grammar, and the reachable-pair count.
+- **Category page = the canonical-grammar home.** The category page's
+  "Canonical grammars" section documents the category's canonical
+  grammar(s): parameterization, the concrete grammar, the RSM (if any), and
+  the optimized variant (if any).
+- **Class page = conceptual only.** Definition, formalism, file format, and
+  a category summary; no per-query or per-graph data.
+
+No templates level
+^^^^^^^^^^^^^^^^^^
+
+The template-to-category mapping is 1:1 — each named template is canonical
+for exactly one category and none is shared — so there is no ``templates/``
+level: the CFPQ template pages fold into the category pages' "Canonical
+grammars" sections (the parameter tables and RSMs move to C alias analysis,
+RDF, and Java points-to). The ``dyck`` template page is dropped (no data in
+the dataset; the generator is documented in the API reference);
+``indexed_grammars`` stays a standalone concept page under CFPQ. The
+template labels move onto the category pages so existing inbound references
+keep resolving.
 
 Reachable pair counts
 ^^^^^^^^^^^^^^^^^^^^^
 
-The single flat table currently rendered on the
-:ref:`reachable pairs <reachable_pairs>` page is removed; it is too large to
-scan. The page renders one table per graph instead (columns: Query,
-Reachable pairs; one row per query, grouped by category), so every table
-stays small. The flat table survives as a downloadable CSV — the single
-source of truth for automatic processing — which gains a ``category`` and a
-``query_class`` column so it is self-describing. A generator script in
-``utils/`` renders the per-graph tables from that CSV, and the per-category
-graph tables are rendered whole from the CSV and the registry
-(:ref:`graph_tables`), so no count is hand-maintained in two places.
+The standalone reachable-pairs page is retired. Counts live in the category
+tables (one column per canonical grammar) and in the graph-page Queries
+sections. The flat CSV remains the single source of truth for automatic
+processing — with a ``category`` and a ``query_class`` column so it is
+self-describing — and is offered as a download from a short subsection on
+the Dataset landing page. A generator script in ``utils/`` renders the
+tables from that CSV and the registry (:ref:`graph_tables`), so no count is
+hand-maintained in two places.
+
+Multi-class graphs
+^^^^^^^^^^^^^^^^^^
+
+A graph carrying queries of several classes is listed under every class that
+has queries for it: one shared graph page, listed in each class's category
+table. The page file lives under the class with the most queries for the
+graph.
+
+Navigation
+^^^^^^^^^^
+
+The sidebar navigation depth grows from 3 to 4 (``navigation_depth`` in
+``docs/conf.py``) to accommodate section → class → category → graph.
+
+Contribution guardrails
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The design is the guardrail for new data contributions: the issue template
+gains a Class field (mandatory for a new category; otherwise it states the
+query class(es) of the graph, making the multi-class rule explicit); the
+new-category and new-grammar-for-existing-category cases must supply the
+parameterization (if parameterized) and the RSM (if provided) for the
+category page's "Canonical grammars" section; and the per-query
+``queries/README.md`` description is published on the graph page, so
+contributors write it knowing its audience.
 
 Package structure
 -----------------
