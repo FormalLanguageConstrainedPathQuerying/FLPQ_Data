@@ -45,10 +45,10 @@ All three classes use the same query pattern: a language :math:`L` constrains
 the paths of a labeled graph, and a pair :math:`(u, v)` is reachable if some
 string of :math:`L` labels a path from :math:`u` to :math:`v`. The classes
 differ only in the language class used for the constraint and in the
-formalism that specifies it. The existing data — the :ref:`graphs <graphs>`
-catalog, the :ref:`query templates <cfpq_queries>`, and the
-:ref:`reachable pair counts <reachable_pairs>` — is CFPQ and RPQ data; the
-shared graph catalog is reused by all classes.
+formalism that specifies it. The existing data is CFPQ and RPQ data; on the
+site, graphs are grouped under the query classes that have queries for them
+(see :ref:`site_structure`), and a graph carrying queries of several classes
+is listed under every one of them.
 
 Regular path queries
 --------------------
