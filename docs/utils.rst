@@ -88,8 +88,8 @@ Every new query directory must also have a row in the reachable-pairs
 registry (``flpq_data/dataset/reachable_pairs.csv``): the same graph, the
 same query class, and the query directory name as the stem of the row's
 ``grammar`` file. This keeps the registry — the single source of truth behind
-the :ref:`reachable_pairs_tables` and :ref:`applicable_graphs` renderings — in
-step with the archives; an unregistered query aborts the merge.
+the :ref:`graph_tables` and :ref:`graph_queries` renderings — in step with the
+archives; an unregistered query aborts the merge.
 
 The output file must be named after the graph (``<graph>.tar.gz``): the
 upload tool stores it under that name, replacing the previous archive.
@@ -123,9 +123,8 @@ Site model
 ----------
 
 ``utils/site_model.py`` is the shared model of the docs site that the
-rendering tools (:ref:`reachable_pairs_tables`, :ref:`applicable_graphs`,
-:ref:`graph_tables`, :ref:`graph_queries`) build on: the query classes
-(``docs/<class>/index.rst``), their categories
+rendering tools (:ref:`graph_tables`, :ref:`graph_queries`) build on: the
+query classes (``docs/<class>/index.rst``), their categories
 (``docs/<class>/<category>.rst``), and the per-graph data pages
 (``docs/<class>/data/<page>.rst``). Storage is one self-contained archive
 per graph; the class partition is presentation-only.
@@ -139,70 +138,6 @@ URL is the graph name (page titles are not reliable).
 The module provides the mappings (class → categories → data pages → graphs,
 and the inverses), the reachable-pairs CSV row loader, and the generic
 marker-region replacement helper behind every rendering tool.
-
-.. _reachable_pairs_tables:
-
-Reachable pair counts
----------------------
-
-``utils/reachable_pairs_tables.py`` keeps the per-graph reachable-pairs
-tables of ``docs/reachable_pairs.rst`` in sync with
-``flpq_data/dataset/reachable_pairs.csv``, the single source of truth for
-the reference counts (:ref:`reachable_pairs`)::
-
-   python utils/reachable_pairs_tables.py [--update]
-
-The tool covers the per-graph tables (one section per graph category, one
-table per graph, every query class rendered, between the
-``reachable-pairs-tables`` markers); the count columns of the per-category
-graph tables in ``docs/graphs/*.rst`` are rendered by :ref:`graph_tables`.
-The graph-to-category mapping is derived from the site itself: each category
-page's toctree lists its data pages, and the archive name in a data page's
-download URL is the graph name (page titles are not reliable).
-
-Behavior:
-
-- **Check mode (default).** Reports every drifted table region — plus CSV
-  rows with an unknown ``query_class``, whose graph is unknown, whose
-  category disagrees with the docs, or which has no count column in its
-  category — and exits non-zero, so it can gate a commit. The count-column
-  check applies to CFPQ rows only: the graph tables render CFPQ counts only,
-  while the other classes are rendered in the per-graph tables of
-  ``docs/reachable_pairs.rst``.
-- **``--update``.** Rewrites the reachable-pairs region.
-
-When a new count is computed, add the row to the CSV with the graph's
-category and query class and run this tool with ``--update`` before
-committing.
-
-.. _applicable_graphs:
-
-Applicable graphs
------------------
-
-``utils/applicable_graphs.py`` keeps the per-class "Applicable graphs" lists
-of ``docs/queries/{cfpq,rpq,mcfpq}/index.rst`` in sync with the same CSV
-registry::
-
-   python utils/applicable_graphs.py [--update]
-
-For each query class the tool lists the graphs that carry at least one query
-of that class, grouped by graph category and cross-linking the shared
-per-graph pages (``:ref:`` to ``docs/graphs/data/*.rst``), so no graph page
-is duplicated. The lists are delimited by the ``applicable-graphs`` markers.
-The graph-to-category and graph-to-page mappings and the CSV validation are
-reused from :ref:`reachable_pairs_tables`.
-
-Behavior:
-
-- **Check mode (default).** Reports every drifted region — plus CSV rows the
-  site cannot account for — and exits non-zero, so it can gate a commit.
-- **``--update``.** Rewrites the drifted regions in place.
-- **Empty class.** A class with no registered graphs renders a placeholder
-  sentence instead of an empty list.
-
-When a query is added for a graph, add its row to the CSV first and run this
-tool with ``--update`` before committing.
 
 .. _graph_tables:
 
@@ -223,13 +158,13 @@ rendered — between the ``graph-table`` markers — instead of edited:
   ``size_bytes`` with the shared MB formatting of ``utils/sizes.py``.
 - the ``Reachable pairs`` count columns come from
   ``flpq_data/dataset/reachable_pairs.csv`` (CFPQ rows only; the (column,
-  grammar) pairs per category are ``GRAMMAR_COLUMNS`` in
-  :ref:`reachable_pairs_tables`). A cell is a number (the count),
+  grammar) pairs per category are ``GRAMMAR_COLUMNS`` in this tool). A cell
+  is a number (the count),
   ``not available`` (a pair without a computed value yet), or empty (the
   grammar does not apply to that graph) — the convention explained on the
   :ref:`cfpq_queries` page.
 - the ``Graph`` cell is a ``:ref:`` to the graph's data page (the page
-  mapping is derived from the site, as in :ref:`reachable_pairs_tables`).
+  mapping is derived from the site, see :ref:`site_model`).
 - the ``Download`` link is the archive name plus the dataset URL.
 
 The class index pages (``docs/<class>/index.rst``) with at least one

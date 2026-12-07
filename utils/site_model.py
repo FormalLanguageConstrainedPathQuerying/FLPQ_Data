@@ -13,9 +13,8 @@ lists its data pages (``data/`` entries); and the archive name in a data
 page's download URL is the graph name (page titles are not reliable, e.g.
 ``xz_field_sensitive_alias.rst`` is titled "xz").
 
-The rendering tools (``graph_tables.py``, ``graph_queries.py``,
-``reachable_pairs_tables.py``, ``applicable_graphs.py``) build on this
-model; none of them re-derives the layout.
+The rendering tools (``graph_tables.py``, ``graph_queries.py``) build on
+this model; neither re-derives the layout.
 
 Usage: import from the tools, e.g.::
 

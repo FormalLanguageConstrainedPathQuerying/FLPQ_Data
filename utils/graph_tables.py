@@ -339,9 +339,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(f"error: {error}")
         return 1
 
-    # Validation problems block any update (all-or-nothing, like
-    # reachable_pairs_tables.py): a record the other sources cannot
-    # account for must be fixed before anything is rewritten.
+    # Validation problems block any update (all-or-nothing): a record the
+    # other sources cannot account for must be fixed before anything is
+    # rewritten.
     problems = (
         _validation_problems(rows, site_map)
         + _grammar_column_problems(rows)
