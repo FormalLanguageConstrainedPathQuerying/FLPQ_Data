@@ -124,7 +124,8 @@ Load grammar
 Graph archives from the dataset are self-contained: besides the graph they carry the
 queries that apply to the graph under ``queries/`` — one directory per query with its
 grammar template and a precomputed ``results.mtx`` (see :ref:`file_structure`).
-The grammar templates themselves are described in the :ref:`CFPQ section <cfpq_queries>`.
+The canonical grammars are described on the respective category pages of the
+:ref:`CFPQ section <cfpq_queries>`.
 
 A grammar template may use indexed symbols (e.g. ``load_i``); we materialize it over a
 concrete graph with functions :obj:`cnf_template_from_text <flpq_data.queries.cfpq.readwrite.cnf_template.cnf_template_from_text>`
@@ -213,7 +214,7 @@ We can also generate a grammar for specified template using one of the generator
 Generate a Dyck grammar
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-For example, let's generate a :ref:`dyck` grammar of the balanced strings with ``a`` as an opening parenthesis, ``b`` as a closing parenthesis, and without the empty string.
+For example, let's generate a Dyck grammar of the balanced strings with ``a`` as an opening parenthesis, ``b`` as a closing parenthesis, and without the empty string, using :obj:`dyck_grammar <flpq_data.queries.cfpq.generators.dyck_grammar>`.
 
 .. nbplot::
 

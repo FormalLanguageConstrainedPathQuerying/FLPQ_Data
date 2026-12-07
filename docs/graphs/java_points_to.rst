@@ -178,17 +178,64 @@ are not stored (see :ref:`file_structure`).
 
 .. graph-table:end
 
+.. _java_points-to:
+
 Canonical grammars
 ------------------
 
 Grammars for the field-sensitive analysis of Java programs introduced in `"Giga-scale exhaustive points-to analysis for Java in under a minute" <https://dl.acm.org/doi/10.1145/2858965.2814307>`_.
-Template for these grammars is described on the :ref:`java_points-to` page.
+The grammar tracks the dataflow between heap objects that are stored in and loaded from fields :math:`f \in \textit{fields}`; the dataflow of the program is constructed from object creations, variable assignments, and load/store operations on fields.
+
+Parameters
+^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+
+   * - Parameter
+     - Description
+   * - :math:`\textit{fields}`
+     - List of fields :math:`f` used in Java program for load/store operations
+
+Template
+^^^^^^^^
 
 .. math::
    \textit{PointsTo} \, \rightarrow \, (\textit{assign} \mid \textit{load}_f \, \textit{Alias} \, \textit{store}_f)^{*} \, \textit{alloc} \, \\
    \textit{Alias} \, \rightarrow \, \textit{PointsTo} \, \textit{FlowsTo} \, \\
    \textit{FlowsTo} \, \rightarrow \, \textit{alloc}_r \, (\textit{assign}_r \mid \textit{store}_{r\_f} \, \textit{Alias} \, \textit{load}_{r\_f})^* \, \\
    \forall \, f \, \in \, Fields
+
+Recursive state machine
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: /_static/img/rsm_java_points_to.svg
+   :alt: Java Points-To RSM
+
+.. code-block:: text
+
+   start: PointsTo
+   [box PointsTo]
+   start: 0
+   final: 1
+   0 --assign--> 0
+   0 --alloc--> 1
+   0 --load_i--> p_i
+   p_i --Alias--> q_i
+   q_i --store_i--> 0
+   [box FlowsTo]
+   start: 0
+   final: 1
+   0 --alloc_r--> 1
+   1 --store_r_i--> p_i
+   p_i --Alias--> q_i
+   q_i --load_r_i--> 1
+   1 --assign_r--> 1
+   [box Alias]
+   start: 0
+   final: 2
+   0 --PointsTo--> 1
+   1 --FlowsTo--> 2
 
 Optimized variant
 ^^^^^^^^^^^^^^^^^

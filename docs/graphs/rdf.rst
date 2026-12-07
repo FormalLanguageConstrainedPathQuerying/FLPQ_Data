@@ -232,11 +232,41 @@ queries over RDF as in `"Context-Free Path Queries on RDF Graphs" <https://arxiv
 
 .. graph-table:end
 
+.. _nested_parentheses:
+
 Canonical grammars
 ------------------
 
 Nested parentheses grammars introduced in `"Context-Free Path Queries on RDF Graphs" <https://arxiv.org/abs/1506.00743>`_.
-Template for these grammars is described on the :ref:`nested_parentheses` page.
+They generate languages of the nested parentheses of :math:`|\textit{types}|` types; for example, such a grammar with :math:`\textit{types} = \{(a, b)\}` and :math:`\textit{eps} = \textit{True}` generates the language :math:`\{a^n b^n \ | \ n \geq 0\}`.
+
+Parameters
+^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+
+   * - Parameter
+     - Description
+   * - :math:`\textit{types}`
+     - List of pairs :math:`(\textit{op}_i, \textit{cp}_i)` with opening and closing parentheses for each type
+   * - :math:`\textit{eps}`
+     - :math:`\textit{True}` if empty string is in the language and :math:`\textit{False}` otherwise
+
+Template
+^^^^^^^^
+
+.. math::
+
+   \begin{aligned}
+   S \, &\rightarrow \, \varepsilon \, \qquad \qquad &\textit{if } \textit{eps} = \textit{True} \, \\
+   S \, &\rightarrow \, \textit{op}_i \, \textit{cp}_i \qquad \qquad &\textit{if } \textit{eps} = \textit{False} \, \\
+   S \, &\rightarrow \, \textit{op}_i \, S \, \textit{cp}_i \, &\\
+   &\forall \, (\textit{op}_i, \textit{cp}_i) \, \in \, \textit{types} \, &\\
+   \end{aligned}
+
+Concrete grammars
+^^^^^^^^^^^^^^^^^
 
 .. math::
 
@@ -285,3 +315,24 @@ Template for these grammars is described on the :ref:`nested_parentheses` page.
 .. code-block:: python
 
    S -> broaderTransitive S broaderTransitive_r | broaderTransitive broaderTransitive_r
+
+Recursive state machine
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: /_static/img/rsm_nested_parentheses.svg
+   :alt: Nested Parentheses RSM
+
+.. code-block:: text
+
+   start: S
+   [box S]
+   start: 0
+   final: 2
+   0 --type_r--> 1
+   1 --type--> 2
+   0 --subClassOf_r--> 3
+   3 --subClassOf--> 2
+   3 --S--> 5
+   5 --subClassOf--> 2
+   1 --S--> 4
+   4 --type--> 2

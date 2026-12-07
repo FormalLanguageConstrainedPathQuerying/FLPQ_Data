@@ -170,6 +170,8 @@ discovered for each program.
 
 .. graph-table:end
 
+.. _c_alias:
+
 Canonical grammars
 ------------------
 
@@ -178,7 +180,33 @@ Canonical grammars
    In order to get the original graph you must apply function :obj:`change_edges <flpq_data.graphs.utils.change_edges>` with ``mapping={"a": "A", "d": "D"}`` to this graph. In this case these grammars must be updated.
 
 Grammars for the alias analysis of C programs introduced in `"Demand-driven alias analysis for C" <https://dl.acm.org/doi/10.1145/1328897.1328464>`_.
-Template for these grammars is described on the :ref:`c_alias` page.
+The alias problem is formulated as a context-free language (CFL) reachability problem over a graph representation of the assignments :math:`a` and pointer dereference relations :math:`d` in a program.
+
+Parameters
+^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+
+   * - Parameter
+     - Description
+   * - ``assigment_labels``
+     - Pair :math:`(a, a_r)` where label :math:`a` represents the assignment operation and :math:`a_r` is reverse to it
+   * - ``dereference_labels``
+     - Pair :math:`(d, d_r)` where label :math:`d` represents pointer dereference relation and :math:`d_r` is reverse to it
+
+Template
+^^^^^^^^
+
+.. math::
+
+   \begin{aligned}
+   S \, &\rightarrow \, d_r \, V \, d \, \\
+   V \, &\rightarrow \, ((S \, \mid \, \varepsilon) \, a_r)^{*} \, (S \, \mid \, \varepsilon) \, (a \, (S \, \mid \, \varepsilon))^{*} \, \\
+   \end{aligned}
+
+Concrete grammars
+^^^^^^^^^^^^^^^^^
 
 .. math::
 
@@ -217,6 +245,33 @@ Template for these grammars is described on the :ref:`c_alias` page.
 
    S -> d_r V d
    V -> ((S|epsilon) a_r)* (S|epsilon) (a (S|epsilon))*
+
+Recursive state machine
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: /_static/img/rsm_c_alias.svg
+   :alt: C Alias RSM
+
+.. code-block:: text
+
+   start: S
+   [box S]
+   start: 0
+   final: 3
+   0 --d_r--> 1
+   1 --V--> 2
+   2 --d--> 3
+   [box V]
+   start: 0
+   final: 0, 1, 2, 3
+   0 --a--> 2
+   0 --a_r--> 0
+   0 --S--> 1
+   1 --a_r--> 0
+   1 --a--> 2
+   2 --a--> 2
+   2 --S--> 3
+   3 --a--> 2
 
 Optimized variant
 ^^^^^^^^^^^^^^^^^
