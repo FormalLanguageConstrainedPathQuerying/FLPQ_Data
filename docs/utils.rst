@@ -124,10 +124,11 @@ Site model
 
 ``utils/site_model.py`` is the shared model of the docs site that the
 rendering tools (:ref:`reachable_pairs_tables`, :ref:`applicable_graphs`,
-:ref:`graph_tables`) build on: the query classes (``docs/<class>/index.rst``),
-their categories (``docs/<class>/<category>.rst``), and the per-graph data
-pages (``docs/<class>/data/<page>.rst``). Storage is one self-contained
-archive per graph; the class partition is presentation-only.
+:ref:`graph_tables`, :ref:`graph_queries`) build on: the query classes
+(``docs/<class>/index.rst``), their categories
+(``docs/<class>/<category>.rst``), and the per-graph data pages
+(``docs/<class>/data/<page>.rst``). Storage is one self-contained archive
+per graph; the class partition is presentation-only.
 
 The model is derived from the site itself rather than maintained: a toctree
 entry of a class index page is a category iff the registry knows it (this
@@ -248,6 +249,48 @@ Behavior:
 
 When the registry or the CSV changes (a new graph, a new count, a
 re-uploaded archive), run this tool with ``--update`` before committing.
+
+.. _graph_queries:
+
+Graph queries
+-------------
+
+``utils/graph_queries.py`` renders the ``Queries`` section of every graph
+page (``docs/<class>/data/*.rst``) from the machine sources, so no cell is
+maintained by hand::
+
+   python utils/graph_queries.py [--update]
+
+One row per registry query of the graph, in registry order (class, then
+name), between the ``graph-queries`` markers at the end of the page:
+
+- ``Query``, ``Class``, ``Description``, and ``Representations`` come from
+  the registry (:ref:`generate_registry`); the description is the body of
+  the query's section in the archive's ``queries/README.md``.
+- the ``Canonical grammar`` cell is a ``:ref:`` to the category page (whose
+  "Canonical grammars" section documents the grammar) for CFPQ queries,
+  ``—`` for the other classes.
+- the ``Reachable pairs`` cell is the count of the CSV row whose ``grammar``
+  stem is the query name (``flpq_data/dataset/reachable_pairs.csv``): a
+  number, ``not available`` (a row without a computed value yet), or ``—``
+  (the query has no CSV row yet).
+
+Before anything is written the registry, the CSV, and the site are
+cross-checked: a graph page without a registry record, or a CSV row whose
+``grammar`` stem matches no registry query of its graph, is a validation
+problem that blocks the run.
+
+Behavior:
+
+- **Check mode (default).** Renders every section and reports the pages that
+  disagree with the registry and the CSV (or any validation problem),
+  exiting non-zero, so it can gate a commit. The check is offline: it reads
+  the bundled registry and the CSV only.
+- **``--update``.** Rewrites the drifted sections; a hand-written ``Queries``
+  section is removed when its region is first written.
+
+When the registry or the CSV changes (a new query, a new count), run this
+tool with ``--update`` before committing.
 
 .. _generate_registry:
 

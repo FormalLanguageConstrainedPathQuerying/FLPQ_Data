@@ -43,3 +43,26 @@ Edges Statistics
      - 2849201
    * - a
      - 858568
+
+.. graph-queries:begin
+
+Queries
+-------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Query
+     - Class
+     - Description
+     - Representations
+     - Canonical grammar
+     - Reachable pairs
+   * - c_alias
+     - cfpq
+     - Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).
+     - cnf, rsm
+     - :ref:`graphs_c_alias_analysis`
+     - 18825025
+
+.. graph-queries:end

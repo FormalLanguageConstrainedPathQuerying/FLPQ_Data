@@ -53,3 +53,26 @@ Edges Statistics
      - 500983
    * - refers_to
      - 259105
+
+.. graph-queries:begin
+
+Queries
+-------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Query
+     - Class
+     - Description
+     - Representations
+     - Canonical grammar
+     - Reachable pairs
+   * - unigraph_7
+     - cfpq
+     - Query ``unigraph_7`` of the unigraph_7 graph.
+     - cnf
+     - :ref:`graphs_biological_uniprot`
+     - 2320964134
+
+.. graph-queries:end

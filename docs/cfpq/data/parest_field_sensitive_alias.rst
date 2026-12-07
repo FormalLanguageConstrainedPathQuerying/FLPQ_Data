@@ -45,3 +45,26 @@ Edges Statistics
      - 7610
    * - :math:`f_i`
      - 8983
+
+.. graph-queries:begin
+
+Queries
+-------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Query
+     - Class
+     - Description
+     - Representations
+     - Canonical grammar
+     - Reachable pairs
+   * - vf
+     - cfpq
+     - Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the ``f_i`` family distinguishes struct fields).
+     - cnf, rsm
+     - :ref:`graphs_field_sensitive_alias`
+     - 49415038
+
+.. graph-queries:end

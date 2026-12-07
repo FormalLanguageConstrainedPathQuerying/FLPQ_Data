@@ -57,3 +57,26 @@ Edges Statistics
      - 53
    * - wasAttributedTo
      - 206
+
+.. graph-queries:begin
+
+Queries
+-------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Query
+     - Class
+     - Description
+     - Representations
+     - Canonical grammar
+     - Reachable pairs
+   * - prov_derivation
+     - cfpq
+     - Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (``wasDerivedFrom``, ``specializationOf``, ``wasGeneratedBy``, ``used``).
+     - cnf
+     - :ref:`graphs_data_provenance`
+     - 2912
+
+.. graph-queries:end

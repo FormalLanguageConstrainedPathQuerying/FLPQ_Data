@@ -51,3 +51,26 @@ Edges Statistics
      - 53796
    * - vpsh_i
      - 551892
+
+.. graph-queries:begin
+
+Queries
+-------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Query
+     - Class
+     - Description
+     - Representations
+     - Canonical grammar
+     - Reachable pairs
+   * - name_resolution
+     - cfpq
+     - Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions).
+     - cnf
+     - :ref:`graphs_name_resolution`
+     - not available
+
+.. graph-queries:end

@@ -44,15 +44,25 @@ Edges Statistics
    * - friend
      - 30622564
 
+.. graph-queries:begin
 
 Queries
 -------
 
 .. list-table::
    :header-rows: 1
-   :align: left
 
    * - Query
-     - Language
-   * - ``rpq/1``
-     - ``friend``
+     - Class
+     - Description
+     - Representations
+     - Canonical grammar
+     - Reachable pairs
+   * - 1
+     - rpq
+     - Language: ``friend`` — exactly one directed friendship edge. Every path of length one in the graph satisfies the query, so the reference ``results.mtx`` is the ``friend`` adjacency matrix: 30,622,564 pairs.
+     - re, rsm
+     - —
+     - 30622564
+
+.. graph-queries:end

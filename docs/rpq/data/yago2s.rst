@@ -218,91 +218,253 @@ Edges Statistics
    * - hasNumberOfThings
      - 1
 
+.. graph-queries:begin
 
 Queries
 -------
 
 .. list-table::
    :header-rows: 1
-   :align: left
 
    * - Query
-     - Language
-   * - ``rpq/1``
-     - ``isMarriedTo livesIn isLocatedIn isLocatedIn* dealsWith dealsWith*``
-   * - ``rpq/2``
-     - ``happenedIn hasCapital hasCapital* created created*``
-   * - ``rpq/3``
-     - ``happenedIn hasCapital hasCapital* owns owns*``
-   * - ``rpq/4``
-     - ``happenedIn hasCapital hasCapital* participatedIn participatedIn*``
-   * - ``rpq/5``
-     - ``happenedIn dealsWith dealsWith* hasCapital hasCapital*``
-   * - ``rpq/6``
-     - ``isCitizenOf hasCapital hasCapital* created created*``
-   * - ``rpq/7``
-     - ``isCitizenOf hasCapital hasCapital* owns owns*``
-   * - ``rpq/8``
-     - ``isCitizenOf hasCapital hasCapital* participatedIn participatedIn*``
-   * - ``rpq/9``
-     - ``isCitizenOf dealsWith dealsWith* hasCapital hasCapital*``
-   * - ``rpq/10``
-     - ``isLocatedIn hasCapital hasCapital* created created*``
-   * - ``rpq/11``
-     - ``isLocatedIn hasCapital hasCapital* owns owns*``
-   * - ``rpq/12``
-     - ``isLocatedIn dealsWith dealsWith* hasCapital hasCapital*``
-   * - ``rpq/13``
-     - ``isPoliticianOf hasCapital hasCapital* created created*``
-   * - ``rpq/14``
-     - ``isPoliticianOf hasCapital hasCapital* owns owns*``
-   * - ``rpq/15``
-     - ``isPoliticianOf hasCapital hasCapital* participatedIn participatedIn*``
-   * - ``rpq/16``
-     - ``wasBornIn hasCapital hasCapital* created created*``
-   * - ``rpq/17``
-     - ``wasBornIn hasCapital hasCapital* owns owns*``
-   * - ``rpq/18``
-     - ``wasBornIn hasCapital hasCapital* participatedIn participatedIn*``
-   * - ``rpq/19``
-     - ``wasBornIn dealsWith dealsWith* hasCapital hasCapital*``
-   * - ``rpq/20``
-     - ``created hasChild hasChild* isMarriedTo isMarriedTo*``
-   * - ``rpq/21``
-     - ``created influences influences* isMarriedTo isMarriedTo*``
-   * - ``rpq/22``
-     - ``created influences influences* hasChild hasChild*``
-   * - ``rpq/23``
-     - ``created isMarriedTo isMarriedTo* hasChild hasChild*``
-   * - ``rpq/24``
-     - ``hasChild influences influences* isMarriedTo isMarriedTo*``
-   * - ``rpq/25``
-     - ``hasChild influences influences* hasChild hasChild*``
-   * - ``rpq/26``
-     - ``hasChild isMarriedTo isMarriedTo* hasChild hasChild*``
-   * - ``rpq/27``
-     - ``hasChild hasChild hasChild* isMarriedTo isMarriedTo*``
-   * - ``rpq/28``
-     - ``influences hasChild hasChild* isMarriedTo isMarriedTo*``
-   * - ``rpq/29``
-     - ``influences isMarriedTo isMarriedTo* hasChild hasChild*``
-   * - ``rpq/30``
-     - ``influences influences influences* isMarriedTo isMarriedTo*``
-   * - ``rpq/31``
-     - ``influences influences influences* hasChild hasChild*``
-   * - ``rpq/32``
-     - ``isKnownFor hasChild hasChild* isMarriedTo isMarriedTo*``
-   * - ``rpq/33``
-     - ``isKnownFor isMarriedTo isMarriedTo* hasChild hasChild*``
-   * - ``rpq/34``
-     - ``isKnownFor influences influences* isMarriedTo isMarriedTo*``
-   * - ``rpq/35``
-     - ``isKnownFor influences influences* hasChild hasChild*``
-   * - ``rpq/36``
-     - ``isMarriedTo influences influences* isMarriedTo isMarriedTo*``
-   * - ``rpq/37``
-     - ``isMarriedTo influences influences* hasChild hasChild*``
-   * - ``rpq/38``
-     - ``isMarriedTo hasChild hasChild* isMarriedTo isMarriedTo*``
-   * - ``rpq/39``
-     - ``isMarriedTo isMarriedTo isMarriedTo* hasChild hasChild*``
+     - Class
+     - Description
+     - Representations
+     - Canonical grammar
+     - Reachable pairs
+   * - 1
+     - rpq
+     - Language: ``isMarriedTo · livesIn · isLocatedIn⁺ · dealsWith⁺``. Reference result: 4,904 pairs.
+     - re, rsm
+     - —
+     - 4904
+   * - 10
+     - rpq
+     - Language: ``isLocatedIn · hasCapital⁺ · created⁺``. Reference result: 1,719 pairs.
+     - re, rsm
+     - —
+     - 1719
+   * - 11
+     - rpq
+     - Language: ``isLocatedIn · hasCapital⁺ · owns⁺``. Reference result: 681,074 pairs.
+     - re, rsm
+     - —
+     - 681074
+   * - 12
+     - rpq
+     - Language: ``isLocatedIn · dealsWith⁺ · hasCapital⁺``. Reference result: 4,450,339 pairs.
+     - re, rsm
+     - —
+     - 4450339
+   * - 13
+     - rpq
+     - Language: ``isPoliticianOf · hasCapital⁺ · created⁺``. Reference result: 90 pairs.
+     - re, rsm
+     - —
+     - 90
+   * - 14
+     - rpq
+     - Language: ``isPoliticianOf · hasCapital⁺ · owns⁺``. Reference result: 2,794 pairs.
+     - re, rsm
+     - —
+     - 2794
+   * - 15
+     - rpq
+     - Language: ``isPoliticianOf · hasCapital⁺ · participatedIn⁺``. Reference result: 0 pairs.
+     - re, rsm
+     - —
+     - 0
+   * - 16
+     - rpq
+     - Language: ``wasBornIn · hasCapital⁺ · created⁺``. Reference result: 0 pairs.
+     - re, rsm
+     - —
+     - 0
+   * - 17
+     - rpq
+     - Language: ``wasBornIn · hasCapital⁺ · owns⁺``. Reference result: 0 pairs.
+     - re, rsm
+     - —
+     - 0
+   * - 18
+     - rpq
+     - Language: ``wasBornIn · hasCapital⁺ · participatedIn⁺``. Reference result: 0 pairs.
+     - re, rsm
+     - —
+     - 0
+   * - 19
+     - rpq
+     - Language: ``wasBornIn · dealsWith⁺ · hasCapital⁺``. Reference result: 31,150 pairs.
+     - re, rsm
+     - —
+     - 31150
+   * - 2
+     - rpq
+     - Language: ``happenedIn · hasCapital⁺ · created⁺``. Reference result: 11 pairs.
+     - re, rsm
+     - —
+     - 11
+   * - 20
+     - rpq
+     - Language: ``created · hasChild⁺ · isMarriedTo⁺``. Reference result: 3,451 pairs.
+     - re, rsm
+     - —
+     - 3451
+   * - 21
+     - rpq
+     - Language: ``created · influences⁺ · isMarriedTo⁺``. Reference result: 3,027 pairs.
+     - re, rsm
+     - —
+     - 3027
+   * - 22
+     - rpq
+     - Language: ``created · influences⁺ · hasChild⁺``. Reference result: 548 pairs.
+     - re, rsm
+     - —
+     - 548
+   * - 23
+     - rpq
+     - Language: ``created · isMarriedTo⁺ · hasChild⁺``. Reference result: 3,648 pairs.
+     - re, rsm
+     - —
+     - 3648
+   * - 24
+     - rpq
+     - Language: ``hasChild · influences⁺ · isMarriedTo⁺``. Reference result: 20,908 pairs.
+     - re, rsm
+     - —
+     - 20908
+   * - 25
+     - rpq
+     - Language: ``hasChild · influences⁺ · hasChild⁺``. Reference result: 6,716 pairs.
+     - re, rsm
+     - —
+     - 6716
+   * - 26
+     - rpq
+     - Language: ``hasChild · isMarriedTo⁺ · hasChild⁺``. Reference result: 1,640,425 pairs.
+     - re, rsm
+     - —
+     - 1640425
+   * - 27
+     - rpq
+     - Language: ``hasChild · hasChild⁺ · isMarriedTo⁺``. Reference result: 1,539,124 pairs.
+     - re, rsm
+     - —
+     - 1539124
+   * - 28
+     - rpq
+     - Language: ``influences · hasChild⁺ · isMarriedTo⁺``. Reference result: 2,424 pairs.
+     - re, rsm
+     - —
+     - 2424
+   * - 29
+     - rpq
+     - Language: ``influences · isMarriedTo⁺ · hasChild⁺``. Reference result: 3,064 pairs.
+     - re, rsm
+     - —
+     - 3064
+   * - 3
+     - rpq
+     - Language: ``happenedIn · hasCapital⁺ · owns⁺``. Reference result: 4,448 pairs.
+     - re, rsm
+     - —
+     - 4448
+   * - 30
+     - rpq
+     - Language: ``influences · influences⁺ · isMarriedTo⁺``. Reference result: 812,005 pairs.
+     - re, rsm
+     - —
+     - 812005
+   * - 31
+     - rpq
+     - Language: ``influences · influences⁺ · hasChild⁺``. Reference result: 252,933 pairs.
+     - re, rsm
+     - —
+     - 252933
+   * - 32
+     - rpq
+     - Language: ``isKnownFor · hasChild⁺ · isMarriedTo⁺``. Reference result: 14 pairs.
+     - re, rsm
+     - —
+     - 14
+   * - 33
+     - rpq
+     - Language: ``isKnownFor · isMarriedTo⁺ · hasChild⁺``. Reference result: 29 pairs.
+     - re, rsm
+     - —
+     - 29
+   * - 34
+     - rpq
+     - Language: ``isKnownFor · influences⁺ · isMarriedTo⁺``. Reference result: 8,224 pairs.
+     - re, rsm
+     - —
+     - 8224
+   * - 35
+     - rpq
+     - Language: ``isKnownFor · influences⁺ · hasChild⁺``. Reference result: 3,917 pairs.
+     - re, rsm
+     - —
+     - 3917
+   * - 36
+     - rpq
+     - Language: ``isMarriedTo · influences⁺ · isMarriedTo⁺``. Reference result: 59,204 pairs.
+     - re, rsm
+     - —
+     - 59204
+   * - 37
+     - rpq
+     - Language: ``isMarriedTo · influences⁺ · hasChild⁺``. Reference result: 17,986 pairs.
+     - re, rsm
+     - —
+     - 17986
+   * - 38
+     - rpq
+     - Language: ``isMarriedTo · hasChild⁺ · isMarriedTo⁺``. Reference result: 1,420,359 pairs.
+     - re, rsm
+     - —
+     - 1420359
+   * - 39
+     - rpq
+     - Language: ``isMarriedTo · isMarriedTo⁺ · hasChild⁺``. Reference result: 1,714,168 pairs.
+     - re, rsm
+     - —
+     - 1714168
+   * - 4
+     - rpq
+     - Language: ``happenedIn · hasCapital⁺ · participatedIn⁺``. Reference result: 2,902 pairs.
+     - re, rsm
+     - —
+     - 2902
+   * - 5
+     - rpq
+     - Language: ``happenedIn · dealsWith⁺ · hasCapital⁺``. Reference result: 52,122 pairs.
+     - re, rsm
+     - —
+     - 52122
+   * - 6
+     - rpq
+     - Language: ``isCitizenOf · hasCapital⁺ · created⁺``. Reference result: 0 pairs.
+     - re, rsm
+     - —
+     - 0
+   * - 7
+     - rpq
+     - Language: ``isCitizenOf · hasCapital⁺ · owns⁺``. Reference result: 88,062 pairs.
+     - re, rsm
+     - —
+     - 88062
+   * - 8
+     - rpq
+     - Language: ``isCitizenOf · hasCapital⁺ · participatedIn⁺``. Reference result: 12,249 pairs.
+     - re, rsm
+     - —
+     - 12249
+   * - 9
+     - rpq
+     - Language: ``isCitizenOf · dealsWith⁺ · hasCapital⁺``. Reference result: 369,903 pairs.
+     - re, rsm
+     - —
+     - 369903
+
+.. graph-queries:end

@@ -53,3 +53,26 @@ Edges Statistics
      - 14685
    * - :math:`\textit{store}_f`
      - 4173
+
+.. graph-queries:begin
+
+Queries
+-------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Query
+     - Class
+     - Description
+     - Representations
+     - Canonical grammar
+     - Reachable pairs
+   * - java_points_to
+     - cfpq
+     - Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).
+     - cnf, rsm
+     - :ref:`graphs_java_points_to`
+     - 561720
+
+.. graph-queries:end

@@ -2886,237 +2886,691 @@ Edges Statistics
    * - P8824
      - 1
 
+.. graph-queries:begin
 
 Queries
 -------
 
 .. list-table::
    :header-rows: 1
-   :align: left
 
    * - Query
-     - Language
-   * - ``rpq/1``
-     - ``(((((P279 P279) P279) P279) P279) P279)``
-   * - ``rpq/2``
-     - ``((((P22 | P25) | P40) | P1038) | P3373)``
-   * - ``rpq/3``
-     - ``((((P279 P279) P279) P279) P279)``
-   * - ``rpq/4``
-     - ``(((P31 P31) P31) P31)``
-   * - ``rpq/5``
-     - ``((P101 | P425) | P641)``
-   * - ``rpq/6``
-     - ``((P1647)* P767)``
-   * - ``rpq/7``
-     - ``((P17)* P17)``
-   * - ``rpq/8``
-     - ``((P279)* P425)``
-   * - ``rpq/9``
-     - ``((P460 | P2888) | P2959)``
-   * - ``rpq/10``
-     - ``((P50 (P279)*) P31)``
-   * - ``rpq/11``
-     - ``(P101 | P425)``
-   * - ``rpq/12``
-     - ``(P131 (P131)*)``
-   * - ``rpq/13``
-     - ``(P131 | P17)``
-   * - ``rpq/14``
-     - ``(P155 | P156)``
-   * - ``rpq/15``
-     - ``(P159 (P159)*)``
-   * - ``rpq/16``
-     - ``(P171 P105)``
-   * - ``rpq/17``
-     - ``(P17 | P495)``
-   * - ``rpq/18``
-     - ``(P31 P31)``
-   * - ``rpq/19``
-     - ``(P361 (P361)*)``
-   * - ``rpq/20``
-     - ``(P50 | P86)``
-   * - ``rpq/21``
-     - ``(P61 | P170)``
-   * - ``rpq/22``
-     - ``(P171_r P31)``
-   * - ``rpq/23``
-     - ``P50_r``
-   * - ``rpq/24``
-     - ``(P150 (P150)*)``
-   * - ``rpq/25``
-     - ``((P138 P31) (P279)*)``
-   * - ``rpq/26``
-     - ``P361_r``
-   * - ``rpq/27``
-     - ``P279_r``
-   * - ``rpq/28``
-     - ``(P40 P40_r)``
-   * - ``rpq/29``
-     - ``((P131)* P17)``
-   * - ``rpq/30``
-     - ``(P50 | P2093)``
-   * - ``rpq/31``
-     - ``(P460 | P2959)``
-   * - ``rpq/32``
-     - ``(P131 P131)``
-   * - ``rpq/33``
-     - ``((P131 P131) P131)``
-   * - ``rpq/34``
-     - ``(((P131 P131) P131) P131)``
-   * - ``rpq/35``
-     - ``((((P131 P131) P131) P131) P131)``
-   * - ``rpq/36``
-     - ``(P131 P17)``
-   * - ``rpq/37``
-     - ``P910_r``
-   * - ``rpq/38``
-     - ``((P279)* P1709)``
-   * - ``rpq/39``
-     - ``P69_r``
-   * - ``rpq/40``
-     - ``((P127 (P127)*) (P156)*)``
-   * - ``rpq/41``
-     - ``((P749 (P749)*) (P156)*)``
-   * - ``rpq/42``
-     - ``((P131 (P279)*) P17)``
-   * - ``rpq/43``
-     - ``(P19 (P625)*)``
-   * - ``rpq/44``
-     - ``(P166 (P279)*)``
-   * - ``rpq/45``
-     - ``(P460 | P460_r)``
-   * - ``rpq/46``
-     - ``P460_r``
-   * - ``rpq/47``
-     - ``(P279 P279)``
-   * - ``rpq/48``
-     - ``(((((P3356 | P3357) | P3358) | P3359) | P3354) | P3355)``
-   * - ``rpq/49``
-     - ``(P1629 ($ | P361))``
-   * - ``rpq/50``
-     - ``P355_r``
-   * - ``rpq/51``
-     - ``P1830_r``
-   * - ``rpq/52``
-     - ``P749_r``
-   * - ``rpq/53``
-     - ``(P425_r (P279)*)``
-   * - ``rpq/54``
-     - ``(((P131 ($ | P131)) ($ | P131)) ($ | P131))``
-   * - ``rpq/55``
-     - ``P1533_r``
-   * - ``rpq/56``
-     - ``(P106 | P39)``
-   * - ``rpq/57``
-     - ``(P195 P361)``
-   * - ``rpq/58``
-     - ``(P195 (P361)*)``
-   * - ``rpq/59``
-     - ``(P39_r (P279_r)*)``
-   * - ``rpq/60``
-     - ``(P39 (P279)*)``
-   * - ``rpq/61``
-     - ``P144_r``
-   * - ``rpq/62``
-     - ``(((P131 (P279)*) | (P276 (P279)*)) | (P361 (P279)*))``
-   * - ``rpq/63``
-     - ``(P527 P688)``
-   * - ``rpq/64``
-     - ``(P3342 (P279)*)``
-   * - ``rpq/65``
-     - ``(P527 (P527)*)``
-   * - ``rpq/66``
-     - ``P1456_r``
-   * - ``rpq/67``
-     - ``(P159 (P131)*)``
-   * - ``rpq/68``
-     - ``P3876_r``
-   * - ``rpq/69``
-     - ``((P361)* P17)``
-   * - ``rpq/70``
-     - ``P57_r``
-   * - ``rpq/71``
-     - ``(P361 | P749)``
-   * - ``rpq/72``
-     - ``(P2868 (P279)*)``
-   * - ``rpq/73``
-     - ``(P276 | P131)``
-   * - ``rpq/74``
-     - ``(P19 P17)``
-   * - ``rpq/75``
-     - ``((P108 | P463) | (P1416 (P361)*))``
-   * - ``rpq/76``
-     - ``(((P22 | P25) | P40_r) ((P22 | P25) | P40_r))``
-   * - ``rpq/77``
-     - ``P170_r``
-   * - ``rpq/78``
-     - ``(((P279 P279) P279) P279)``
-   * - ``rpq/79``
-     - ``(P166 (P31)*)``
-   * - ``rpq/80``
-     - ``(P166 ($ | P31))``
-   * - ``rpq/81``
-     - ``P17_r``
-   * - ``rpq/82``
-     - ``P131_r``
-   * - ``rpq/83``
-     - ``(P131_r (P131_r)*)``
-   * - ``rpq/84``
-     - ``(P170 (P279)*)``
-   * - ``rpq/85``
-     - ``(P170 (P1647)*)``
-   * - ``rpq/86``
-     - ``(P1066 (P1066)*)``
-   * - ``rpq/87``
-     - ``(P22 | P25)``
-   * - ``rpq/88``
-     - ``(P27 P31)``
-   * - ``rpq/89``
-     - ``(P1064 P31)``
-   * - ``rpq/90``
-     - ``(P195 (P527_r)*)``
-   * - ``rpq/91``
-     - ``(P279 | (P279 P279))``
-   * - ``rpq/92``
-     - ``(((((((P373 | P18) | P2257) | P856) | P17) | P910) | P1346) | P646)``
-   * - ``rpq/93``
-     - ``(P1344 P31)``
-   * - ``rpq/94``
-     - ``((P19 ($ | P276)) (P131 (P131)*))``
-   * - ``rpq/95``
-     - ``(P361 | P463)``
-   * - ``rpq/96``
-     - ``(P973 | P1343)``
-   * - ``rpq/97``
-     - ``(P150 (P131)*)``
-   * - ``rpq/98``
-     - ``((P279 P279) P279)``
-   * - ``rpq/99``
-     - ``(P527 (P150)*)``
-   * - ``rpq/100``
-     - ``(P19 (P131)*)``
-   * - ``rpq/101``
-     - ``(P161 | P57)``
-   * - ``rpq/102``
-     - ``(P190 P17)``
-   * - ``rpq/103``
-     - ``(P910 | P301_r)``
-   * - ``rpq/104``
-     - ``(P421 ((P460 | P421))*)``
-   * - ``rpq/105``
-     - ``(P26 P27)``
-   * - ``rpq/106``
-     - ``((P680 | P681) | P682)``
-   * - ``rpq/107``
-     - ``(P108 (P749)*)``
-   * - ``rpq/108``
-     - ``(P194 ($ | P527))``
-   * - ``rpq/109``
-     - ``((P176 | P287) | P178)``
-   * - ``rpq/110``
-     - ``(P527 | P361_r)``
-   * - ``rpq/111``
-     - ``P2094_r``
-   * - ``rpq/112``
-     - ``((P276 | P131) P17)``
+     - Class
+     - Description
+     - Representations
+     - Canonical grammar
+     - Reachable pairs
+   * - 1
+     - rpq
+     - Regular language: ``(((((P279 P279) P279) P279) P279) P279)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **22,842,638 ordered pairs**.
+     - re, rsm
+     - —
+     - 22842638
+   * - 10
+     - rpq
+     - Regular language: ``((P50 (P279)*) P31)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,954,697 ordered pairs**.
+     - re, rsm
+     - —
+     - 10954697
+   * - 100
+     - rpq
+     - Regular language: ``(P19 (P131)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **11,939,064 ordered pairs**.
+     - re, rsm
+     - —
+     - 11939064
+   * - 101
+     - rpq
+     - Regular language: ``(P161 | P57)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,636,236 ordered pairs**.
+     - re, rsm
+     - —
+     - 1636236
+   * - 102
+     - rpq
+     - Regular language: ``(P190 P17)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **41,757 ordered pairs**.
+     - re, rsm
+     - —
+     - 41757
+   * - 103
+     - rpq
+     - Regular language: ``(P910 | P301_r)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **667,516 ordered pairs**.
+     - re, rsm
+     - —
+     - 667516
+   * - 104
+     - rpq
+     - Regular language: ``(P421 ((P460 | P421))*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **13,474,519 ordered pairs**.
+     - re, rsm
+     - —
+     - 13474519
+   * - 105
+     - rpq
+     - Regular language: ``(P26 P27)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **214,787 ordered pairs**.
+     - re, rsm
+     - —
+     - 214787
+   * - 106
+     - rpq
+     - Regular language: ``((P680 | P681) | P682)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,123,940 ordered pairs**.
+     - re, rsm
+     - —
+     - 3123940
+   * - 107
+     - rpq
+     - Regular language: ``(P108 (P749)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,938,409 ordered pairs**.
+     - re, rsm
+     - —
+     - 1938409
+   * - 108
+     - rpq
+     - Regular language: ``(P194 ($ | P527))``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **6,881 ordered pairs**.
+     - re, rsm
+     - —
+     - 6881
+   * - 109
+     - rpq
+     - Regular language: ``((P176 | P287) | P178)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **171,176 ordered pairs**.
+     - re, rsm
+     - —
+     - 171176
+   * - 11
+     - rpq
+     - Regular language: ``(P101 | P425)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **221,804 ordered pairs**.
+     - re, rsm
+     - —
+     - 221804
+   * - 110
+     - rpq
+     - Regular language: ``(P527 | P361_r)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **5,028,249 ordered pairs**.
+     - re, rsm
+     - —
+     - 5028249
+   * - 111
+     - rpq
+     - Regular language: ``P2094_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **339,415 ordered pairs**.
+     - re, rsm
+     - —
+     - 339415
+   * - 112
+     - rpq
+     - Regular language: ``((P276 | P131) P17)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **11,382,512 ordered pairs**.
+     - re, rsm
+     - —
+     - 11382512
+   * - 12
+     - rpq
+     - Regular language: ``(P131 (P131)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **39,845,931 ordered pairs**.
+     - re, rsm
+     - —
+     - 39845931
+   * - 13
+     - rpq
+     - Regular language: ``(P131 | P17)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **24,493,160 ordered pairs**.
+     - re, rsm
+     - —
+     - 24493160
+   * - 14
+     - rpq
+     - Regular language: ``(P155 | P156)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,061,518 ordered pairs**.
+     - re, rsm
+     - —
+     - 2061518
+   * - 15
+     - rpq
+     - Regular language: ``(P159 (P159)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **403,869 ordered pairs**.
+     - re, rsm
+     - —
+     - 403869
+   * - 16
+     - rpq
+     - Regular language: ``(P171 P105)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,088,173 ordered pairs**.
+     - re, rsm
+     - —
+     - 3088173
+   * - 17
+     - rpq
+     - Regular language: ``(P17 | P495)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **15,212,367 ordered pairs**.
+     - re, rsm
+     - —
+     - 15212367
+   * - 18
+     - rpq
+     - Regular language: ``(P31 P31)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **51,182,202 ordered pairs**.
+     - re, rsm
+     - —
+     - 51182202
+   * - 19
+     - rpq
+     - Regular language: ``(P361 (P361)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **7,510,010 ordered pairs**.
+     - re, rsm
+     - —
+     - 7510010
+   * - 2
+     - rpq
+     - Regular language: ``((((P22 | P25) | P40) | P1038) | P3373)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,247,384 ordered pairs**.
+     - re, rsm
+     - —
+     - 3247384
+   * - 20
+     - rpq
+     - Regular language: ``(P50 | P86)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **21,254,228 ordered pairs**.
+     - re, rsm
+     - —
+     - 21254228
+   * - 21
+     - rpq
+     - Regular language: ``(P61 | P170)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **842,928 ordered pairs**.
+     - re, rsm
+     - —
+     - 842928
+   * - 22
+     - rpq
+     - Regular language: ``(P171_r P31)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **346,606 ordered pairs**.
+     - re, rsm
+     - —
+     - 346606
+   * - 23
+     - rpq
+     - Regular language: ``P50_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **21,081,509 ordered pairs**.
+     - re, rsm
+     - —
+     - 21081509
+   * - 24
+     - rpq
+     - Regular language: ``(P150 (P150)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **8,545,965 ordered pairs**.
+     - re, rsm
+     - —
+     - 8545965
+   * - 25
+     - rpq
+     - Regular language: ``((P138 P31) (P279)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **8,706,803 ordered pairs**.
+     - re, rsm
+     - —
+     - 8706803
+   * - 26
+     - rpq
+     - Regular language: ``P361_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,901,598 ordered pairs**.
+     - re, rsm
+     - —
+     - 3901598
+   * - 27
+     - rpq
+     - Regular language: ``P279_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,127,933 ordered pairs**.
+     - re, rsm
+     - —
+     - 3127933
+   * - 28
+     - rpq
+     - Regular language: ``(P40 P40_r)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,198,378 ordered pairs**.
+     - re, rsm
+     - —
+     - 1198378
+   * - 29
+     - rpq
+     - Regular language: ``((P131)* P17)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **15,215,551 ordered pairs**.
+     - re, rsm
+     - —
+     - 15215551
+   * - 3
+     - rpq
+     - Regular language: ``((((P279 P279) P279) P279) P279)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **19,672,314 ordered pairs**.
+     - re, rsm
+     - —
+     - 19672314
+   * - 30
+     - rpq
+     - Regular language: ``(P50 | P2093)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **21,081,509 ordered pairs**.
+     - re, rsm
+     - —
+     - 21081509
+   * - 31
+     - rpq
+     - Regular language: ``(P460 | P2959)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **276,621 ordered pairs**.
+     - re, rsm
+     - —
+     - 276621
+   * - 32
+     - rpq
+     - Regular language: ``(P131 P131)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **11,668,183 ordered pairs**.
+     - re, rsm
+     - —
+     - 11668183
+   * - 33
+     - rpq
+     - Regular language: ``((P131 P131) P131)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **9,589,108 ordered pairs**.
+     - re, rsm
+     - —
+     - 9589108
+   * - 34
+     - rpq
+     - Regular language: ``(((P131 P131) P131) P131)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **7,010,521 ordered pairs**.
+     - re, rsm
+     - —
+     - 7010521
+   * - 35
+     - rpq
+     - Regular language: ``((((P131 P131) P131) P131) P131)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **4,217,595 ordered pairs**.
+     - re, rsm
+     - —
+     - 4217595
+   * - 36
+     - rpq
+     - Regular language: ``(P131 P17)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,099,443 ordered pairs**.
+     - re, rsm
+     - —
+     - 10099443
+   * - 37
+     - rpq
+     - Regular language: ``P910_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **659,734 ordered pairs**.
+     - re, rsm
+     - —
+     - 659734
+   * - 38
+     - rpq
+     - Regular language: ``((P279)* P1709)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2 ordered pairs**.
+     - re, rsm
+     - —
+     - 2
+   * - 39
+     - rpq
+     - Regular language: ``P69_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,098,794 ordered pairs**.
+     - re, rsm
+     - —
+     - 2098794
+   * - 4
+     - rpq
+     - Regular language: ``(((P31 P31) P31) P31)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **28,464,753 ordered pairs**.
+     - re, rsm
+     - —
+     - 28464753
+   * - 40
+     - rpq
+     - Regular language: ``((P127 (P127)*) (P156)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **686,553 ordered pairs**.
+     - re, rsm
+     - —
+     - 686553
+   * - 41
+     - rpq
+     - Regular language: ``((P749 (P749)*) (P156)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **152,299 ordered pairs**.
+     - re, rsm
+     - —
+     - 152299
+   * - 42
+     - rpq
+     - Regular language: ``((P131 (P279)*) P17)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,099,581 ordered pairs**.
+     - re, rsm
+     - —
+     - 10099581
+   * - 43
+     - rpq
+     - Regular language: ``(P19 (P625)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,798,839 ordered pairs**.
+     - re, rsm
+     - —
+     - 2798839
+   * - 44
+     - rpq
+     - Regular language: ``(P166 (P279)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **12,348,228 ordered pairs**.
+     - re, rsm
+     - —
+     - 12348228
+   * - 45
+     - rpq
+     - Regular language: ``(P460 | P460_r)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **277,027 ordered pairs**.
+     - re, rsm
+     - —
+     - 277027
+   * - 46
+     - rpq
+     - Regular language: ``P460_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **264,235 ordered pairs**.
+     - re, rsm
+     - —
+     - 264235
+   * - 47
+     - rpq
+     - Regular language: ``(P279 P279)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **7,517,456 ordered pairs**.
+     - re, rsm
+     - —
+     - 7517456
+   * - 48
+     - rpq
+     - Regular language: ``(((((P3356 | P3357) | P3358) | P3359) | P3354) | P3355)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,174 ordered pairs**.
+     - re, rsm
+     - —
+     - 2174
+   * - 49
+     - rpq
+     - Regular language: ``(P1629 ($ | P361))``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **21 ordered pairs**.
+     - re, rsm
+     - —
+     - 21
+   * - 5
+     - rpq
+     - Regular language: ``((P101 | P425) | P641)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,026,975 ordered pairs**.
+     - re, rsm
+     - —
+     - 2026975
+   * - 50
+     - rpq
+     - Regular language: ``P355_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **84,590 ordered pairs**.
+     - re, rsm
+     - —
+     - 84590
+   * - 51
+     - rpq
+     - Regular language: ``P1830_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **40,311 ordered pairs**.
+     - re, rsm
+     - —
+     - 40311
+   * - 52
+     - rpq
+     - Regular language: ``P749_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **111,177 ordered pairs**.
+     - re, rsm
+     - —
+     - 111177
+   * - 53
+     - rpq
+     - Regular language: ``(P425_r (P279)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **90,605 ordered pairs**.
+     - re, rsm
+     - —
+     - 90605
+   * - 54
+     - rpq
+     - Regular language: ``(((P131 ($ | P131)) ($ | P131)) ($ | P131))``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **36,319,597 ordered pairs**.
+     - re, rsm
+     - —
+     - 36319597
+   * - 55
+     - rpq
+     - Regular language: ``P1533_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **18,109 ordered pairs**.
+     - re, rsm
+     - —
+     - 18109
+   * - 56
+     - rpq
+     - Regular language: ``(P106 | P39)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **9,642,979 ordered pairs**.
+     - re, rsm
+     - —
+     - 9642979
+   * - 57
+     - rpq
+     - Regular language: ``(P195 P361)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **326,583 ordered pairs**.
+     - re, rsm
+     - —
+     - 326583
+   * - 58
+     - rpq
+     - Regular language: ``(P195 (P361)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,837,252 ordered pairs**.
+     - re, rsm
+     - —
+     - 1837252
+   * - 59
+     - rpq
+     - Regular language: ``(P39_r (P279_r)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,118,372 ordered pairs**.
+     - re, rsm
+     - —
+     - 1118372
+   * - 6
+     - rpq
+     - Regular language: ``((P1647)* P767)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **39,152 ordered pairs**.
+     - re, rsm
+     - —
+     - 39152
+   * - 60
+     - rpq
+     - Regular language: ``(P39 (P279)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **33,241,603 ordered pairs**.
+     - re, rsm
+     - —
+     - 33241603
+   * - 61
+     - rpq
+     - Regular language: ``P144_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **45,583 ordered pairs**.
+     - re, rsm
+     - —
+     - 45583
+   * - 62
+     - rpq
+     - Regular language: ``(((P131 (P279)*) | (P276 (P279)*)) | (P361 (P279)*))``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **37,227,640 ordered pairs**.
+     - re, rsm
+     - —
+     - 37227640
+   * - 63
+     - rpq
+     - Regular language: ``(P527 P688)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **45,141 ordered pairs**.
+     - re, rsm
+     - —
+     - 45141
+   * - 64
+     - rpq
+     - Regular language: ``(P3342 (P279)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,993 ordered pairs**.
+     - re, rsm
+     - —
+     - 10993
+   * - 65
+     - rpq
+     - Regular language: ``(P527 (P527)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,427,766 ordered pairs**.
+     - re, rsm
+     - —
+     - 3427766
+   * - 66
+     - rpq
+     - Regular language: ``P1456_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **18,900 ordered pairs**.
+     - re, rsm
+     - —
+     - 18900
+   * - 67
+     - rpq
+     - Regular language: ``(P159 (P131)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,751,109 ordered pairs**.
+     - re, rsm
+     - —
+     - 1751109
+   * - 68
+     - rpq
+     - Regular language: ``P3876_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **15,227 ordered pairs**.
+     - re, rsm
+     - —
+     - 15227
+   * - 69
+     - rpq
+     - Regular language: ``((P361)* P17)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **15,281,927 ordered pairs**.
+     - re, rsm
+     - —
+     - 15281927
+   * - 7
+     - rpq
+     - Regular language: ``((P17)* P17)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **14,551,333 ordered pairs**.
+     - re, rsm
+     - —
+     - 14551333
+   * - 70
+     - rpq
+     - Regular language: ``P57_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **312,966 ordered pairs**.
+     - re, rsm
+     - —
+     - 312966
+   * - 71
+     - rpq
+     - Regular language: ``(P361 | P749)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **4,010,352 ordered pairs**.
+     - re, rsm
+     - —
+     - 4010352
+   * - 72
+     - rpq
+     - Regular language: ``(P2868 (P279)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **6,617,795 ordered pairs**.
+     - re, rsm
+     - —
+     - 6617795
+   * - 73
+     - rpq
+     - Regular language: ``(P276 | P131)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **12,647,596 ordered pairs**.
+     - re, rsm
+     - —
+     - 12647596
+   * - 74
+     - rpq
+     - Regular language: ``(P19 P17)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,846,313 ordered pairs**.
+     - re, rsm
+     - —
+     - 2846313
+   * - 75
+     - rpq
+     - Regular language: ``((P108 | P463) | (P1416 (P361)*))``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,914,614 ordered pairs**.
+     - re, rsm
+     - —
+     - 1914614
+   * - 76
+     - rpq
+     - Regular language: ``(((P22 | P25) | P40_r) ((P22 | P25) | P40_r))``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,639,414 ordered pairs**.
+     - re, rsm
+     - —
+     - 1639414
+   * - 77
+     - rpq
+     - Regular language: ``P170_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **759,552 ordered pairs**.
+     - re, rsm
+     - —
+     - 759552
+   * - 78
+     - rpq
+     - Regular language: ``(((P279 P279) P279) P279)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **17,003,009 ordered pairs**.
+     - re, rsm
+     - —
+     - 17003009
+   * - 79
+     - rpq
+     - Regular language: ``(P166 (P31)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,834,032 ordered pairs**.
+     - re, rsm
+     - —
+     - 3834032
+   * - 8
+     - rpq
+     - Regular language: ``((P279)* P425)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **592,340 ordered pairs**.
+     - re, rsm
+     - —
+     - 592340
+   * - 80
+     - rpq
+     - Regular language: ``(P166 ($ | P31))``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,355,653 ordered pairs**.
+     - re, rsm
+     - —
+     - 2355653
+   * - 81
+     - rpq
+     - Regular language: ``P17_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **13,993,590 ordered pairs**.
+     - re, rsm
+     - —
+     - 13993590
+   * - 82
+     - rpq
+     - Regular language: ``P131_r``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,596,933 ordered pairs**.
+     - re, rsm
+     - —
+     - 10596933
+   * - 83
+     - rpq
+     - Regular language: ``(P131_r (P131_r)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **39,845,931 ordered pairs**.
+     - re, rsm
+     - —
+     - 39845931
+   * - 84
+     - rpq
+     - Regular language: ``(P170 (P279)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **769,765 ordered pairs**.
+     - re, rsm
+     - —
+     - 769765
+   * - 85
+     - rpq
+     - Regular language: ``(P170 (P1647)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **759,552 ordered pairs**.
+     - re, rsm
+     - —
+     - 759552
+   * - 86
+     - rpq
+     - Regular language: ``(P1066 (P1066)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **20,807,317 ordered pairs**.
+     - re, rsm
+     - —
+     - 20807317
+   * - 87
+     - rpq
+     - Regular language: ``(P22 | P25)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,418,275 ordered pairs**.
+     - re, rsm
+     - —
+     - 1418275
+   * - 88
+     - rpq
+     - Regular language: ``(P27 P31)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **13,451,055 ordered pairs**.
+     - re, rsm
+     - —
+     - 13451055
+   * - 89
+     - rpq
+     - Regular language: ``(P1064 P31)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **27,181 ordered pairs**.
+     - re, rsm
+     - —
+     - 27181
+   * - 9
+     - rpq
+     - Regular language: ``((P460 | P2888) | P2959)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **276,636 ordered pairs**.
+     - re, rsm
+     - —
+     - 276636
+   * - 90
+     - rpq
+     - Regular language: ``(P195 (P527_r)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,049,402 ordered pairs**.
+     - re, rsm
+     - —
+     - 2049402
+   * - 91
+     - rpq
+     - Regular language: ``(P279 | (P279 P279))``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,184,949 ordered pairs**.
+     - re, rsm
+     - —
+     - 10184949
+   * - 92
+     - rpq
+     - Regular language: ``(((((((P373 | P18) | P2257) | P856) | P17) | P910) | P1346) | P646)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **14,871,403 ordered pairs**.
+     - re, rsm
+     - —
+     - 14871403
+   * - 93
+     - rpq
+     - Regular language: ``(P1344 P31)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **375,833 ordered pairs**.
+     - re, rsm
+     - —
+     - 375833
+   * - 94
+     - rpq
+     - Regular language: ``((P19 ($ | P276)) (P131 (P131)*))``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **9,172,752 ordered pairs**.
+     - re, rsm
+     - —
+     - 9172752
+   * - 95
+     - rpq
+     - Regular language: ``(P361 | P463)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **4,277,302 ordered pairs**.
+     - re, rsm
+     - —
+     - 4277302
+   * - 96
+     - rpq
+     - Regular language: ``(P973 | P1343)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **854,389 ordered pairs**.
+     - re, rsm
+     - —
+     - 854389
+   * - 97
+     - rpq
+     - Regular language: ``(P150 (P131)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,406,927 ordered pairs**.
+     - re, rsm
+     - —
+     - 1406927
+   * - 98
+     - rpq
+     - Regular language: ``((P279 P279) P279)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **12,330,811 ordered pairs**.
+     - re, rsm
+     - —
+     - 12330811
+   * - 99
+     - rpq
+     - Regular language: ``(P527 (P150)*)``. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **13,540,302 ordered pairs**.
+     - re, rsm
+     - —
+     - 13540302
+
+.. graph-queries:end

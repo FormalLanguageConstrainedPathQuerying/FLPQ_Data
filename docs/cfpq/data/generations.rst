@@ -75,3 +75,38 @@ Edges Statistics
      - 1
    * - oneOf
      - 1
+
+.. graph-queries:begin
+
+Queries
+-------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Query
+     - Class
+     - Description
+     - Representations
+     - Canonical grammar
+     - Reachable pairs
+   * - nested_parentheses_subClassOf
+     - cfpq
+     - Nested-parentheses paths over the ``subClassOf`` edge.
+     - cnf
+     - :ref:`graphs_rdf`
+     - 0
+   * - nested_parentheses_subClassOf_type
+     - cfpq
+     - Nested-parentheses paths over the ``subClassOf`` and ``type`` edges.
+     - cnf, rsm
+     - :ref:`graphs_rdf`
+     - 12
+   * - nested_parentheses_type
+     - cfpq
+     - Nested-parentheses paths over the ``type`` edge.
+     - cnf
+     - :ref:`graphs_rdf`
+     - 12
+
+.. graph-queries:end
