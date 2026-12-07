@@ -16,7 +16,9 @@ them (e.g. to Google Drive), and open the issue with the links, the
 validation output, the SHA256 of every archive, and the motivation. The
 maintainers upload the archives and merge them into the dataset — no pull
 request is needed. Every archive must follow the layout documented in
-:ref:`file_structure`.
+:ref:`file_structure`. The site is grouped by query class — class →
+category → graph (see the :ref:`site structure <site_structure>` of the
+FLPQ design).
 
 Contribution cases
 ------------------
@@ -27,6 +29,14 @@ a new grammar, and new queries for existing graph(s) — and what each
 requires; its remaining sections carry every required field (statistics,
 grammar definitions, category description). A set of graphs for a category
 goes into one issue as several archives (one graph per archive).
+
+The template's Info table carries the Class field — the query class(es) of
+the contributed queries, mandatory for a new category and stated otherwise,
+since a graph is listed under every class that has queries for it. For a new
+grammar or a new category, the parameterization (if parameterized) and the
+RSM (if provided) go to the category page's "Canonical grammars" section.
+The per-query ``queries/README.md`` description is published on the graph
+page (its Queries section), so contributors write it knowing its audience.
 
 Validation
 ----------

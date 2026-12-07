@@ -23,6 +23,7 @@ Pick the case that applies to this issue (an issue may combine several archives 
 |---|---|
 | Version | ``<Current version of FLPQ_Data>`` |
 | Category | ``<Existing category name, or "new: <proposed name>" (N/A for case 4)>`` |
+| Class | ``<The query class(es) of the contributed queries — RPQ, CFPQ, MCFPQ, comma-separated when several. Mandatory for a new category (case 3); otherwise it states the class(es) of the graph, which is listed under every class that has queries for it>`` |
 
 ## Archives
 
@@ -79,7 +80,7 @@ The query file formats — including the recursive state machine (`.rsm`) format
 | License | ``<The license of the data>`` |
 | Caveats | ``<Known limitations or approximations, or "None">`` |
 
-**Partial archive.** Instead of a full description document, the `queries/README.md` fragment carries one `## <class>/<query>` section per new query, each describing the language (in words and/or in LaTeX) and its purpose on this graph.
+**Partial archive.** Instead of a full description document, the `queries/README.md` fragment carries one `## <class>/<query>` section per new query, each describing the language (in words and/or in LaTeX) and its purpose on this graph. The per-query description is published on the graph page (its Queries section) — write it knowing its audience.
 
 *New graphs only — a partial archive adds no nodes or edges.*
 
@@ -104,14 +105,16 @@ List the stored labels only (no `_r` reversed-edge rows). A family of indexed la
 Canonical grammars are documented on the category page, not on the per-graph page. Pick the case that applies:
 
 1. **Existing grammar(s)** — name the grammar(s) from the category's "Canonical grammars" section that apply; they become the table column(s) filled in for the new row(s). No new grammar text on the site.
-2. **New grammar** — provide the grammar below; it will be added to the category page and a new column to its table. The same grammar must also be instantiated as at least one query directory with `results.mtx` in a contributed archive.
-3. **New category** — provide the canonical grammar(s) below plus the category name and description; a new category page will be created with them.
+2. **New grammar** — provide the grammar below; it will be added to the category page's "Canonical grammars" section and a new column to its table. If the grammar is parameterized, supply the parameterization; if an RSM is provided, supply it. The same grammar must also be instantiated as at least one query directory with `results.mtx` in a contributed archive.
+3. **New category** — provide the canonical grammar(s) below plus the category name and description; a new category page will be created with them (parameterization and RSM as in case 2).
 
 Every query you provide must ship inside an archive (a full archive ships all queries of the graph; a partial archive ships the new ones): one directory per query in `queries/cfpq/`, `queries/rpq/`, or `queries/mcfpq/`, holding every representation of the query plus one `results.mtx`. Each query directory is described in a `## <class>/<query>` section of `queries/README.md`. A query may only use labels of its graph.
 
 <LaTeX format of grammar (only for cases 2 and 3)>
 
 <File-format text of the grammar — .cnf, .rsm, .re, or .mcfg (only for cases 2 and 3)>
+
+<Parameterization of the grammar, if parameterized (only for cases 2 and 3)>
 
 <Category name and description (only for case 3)>
 
