@@ -7,6 +7,58 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `utils/graph_queries.py`: renders the `Queries` section of every graph
+  page from the registry and the reachable-pairs CSV — one row per query
+  (name, class, description, representations, canonical-grammar link,
+  reachable-pair count) between `graph-queries` markers — with an offline
+  in-sync check that gates a commit (#203).
+- `utils/site_model.py`: the shared model of the docs site (class →
+  category → data page → graph, and the inverses, plus the reachable-pairs
+  CSV row loader and the marker-region replacement helper) that the
+  rendering tools build on (#203).
+- A per-query `description` field to the registry
+  (`flpq_data/dataset/registry.json`, exposed as `QueryInfo.description`):
+  the body of the query's section in the archive's `queries/README.md`,
+  parsed by `utils/generate_registry.py` (#203).
+
+### Changed
+
+- The Dataset section of the docs is grouped by query class — class →
+  category → graph (e.g. CFPQ → C alias analysis → crypto) — instead of a
+  top-level Graphs section: the category pages and the per-graph data pages
+  live under their class, and the class index pages carry a rendered
+  category summary. Storage is unchanged (one self-contained archive per
+  graph); the class partition is presentation-only, and a graph carrying
+  queries of several classes is listed under every class that has queries
+  for it (#203).
+- The graph pages gain a machine-rendered `Queries` section, so the
+  per-query reachable-pair counts are published on the graph page alongside
+  the query's description and representations (#203).
+- The registry's `representations` lists are deduplicated: the 41 query
+  entries that carried `["cnf", "cnf", "rsm"]` (the optimized
+  `_muravev2024.cnf` file counted twice) now carry `["cnf", "rsm"]`
+  (#203, #204).
+
+### Removed
+
+- The top-level Graphs and Reachable pairs sections of the docs: the
+  per-category pages move under their query class, the per-graph
+  reachable-pairs tables are superseded by the graph-page `Queries`
+  sections and the category-table count columns, and the format-conversion
+  content folds into `docs/file_structure.rst` (#203).
+- The CFPQ template pages (`docs/queries/cfpq/data/{nested_parentheses,
+  c_alias, java_points_to, dyck}.rst`): the template content (parameter
+  tables, template math, language description, concrete grammars, RSM,
+  optimized variants) is folded into the "Canonical grammars" section of
+  the corresponding category page; the `dyck` page is dropped outright (no
+  dataset data; the generator is in the API reference) (#203).
+- `utils/applicable_graphs.py` and `utils/reachable_pairs_tables.py`: the
+  per-class "Applicable graphs" lists are replaced by the class → category
+  → graph hierarchy itself, and the per-graph reachable-pairs tables by the
+  graph-page `Queries` sections (#203).
+
 ## [6.3.0] - 2026-12-05
 
 ### Added

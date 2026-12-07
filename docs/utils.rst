@@ -145,8 +145,8 @@ Graph tables
 ------------
 
 ``utils/graph_tables.py`` renders the per-category graph tables of
-``docs/graphs/*.rst`` from the machine sources, so no cell is maintained by
-hand::
+``docs/<class>/<category>.rst`` from the machine sources, so no cell is
+maintained by hand::
 
    python utils/graph_tables.py [--update]
 
