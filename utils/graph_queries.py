@@ -319,7 +319,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     print(f"error: {display_path(path)}: {error}")
                     return 1
             else:
-                text, _ = remove_handwritten_queries(text)
+                try:
+                    text, _ = remove_handwritten_queries(text)
+                except ValueError as error:
+                    print(f"error: {display_path(path)}: {error}")
+                    return 1
                 updated = (
                     text.rstrip("\n")
                     + f"\n\n{BEGIN_MARKER}\n\n{region}\n\n{END_MARKER}\n"

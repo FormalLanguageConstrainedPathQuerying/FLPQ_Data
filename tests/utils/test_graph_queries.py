@@ -225,6 +225,26 @@ def test_main_replaces_handwritten_queries(tmp_path, monkeypatch, capsys):
     assert graph_queries.main([]) == 0
 
 
+def test_main_handwritten_queries_not_last_section(tmp_path, monkeypatch, capsys):
+    docs = _make_docs(tmp_path)
+    # A hand-written Queries section followed by another section: the merge
+    # must be done by hand, and the tool reports it instead of crashing.
+    page = docs / "cfpq" / "data" / "g1.rst"
+    page.write_text(
+        ".. _g1:\n\nalpha\n====\n\n"
+        f"- `x.tar.gz <{DATASET_URL}alpha.tar.gz>`_\n\n"
+        "Queries\n-------\n\n.. list-table::\n\n   * - Query\n     - Language\n\n"
+        "Edges Statistics\n----------------\n\n.. list-table::\n\n   * - d\n     - 1\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(graph_queries, "DOCS_DIR", docs)
+    monkeypatch.setattr(graph_queries, "REACHABLE_PAIRS_CSV", _make_csv(tmp_path))
+    _patch_registry(monkeypatch)
+
+    assert graph_queries.main([]) == 1
+    assert "not the last section" in capsys.readouterr().out
+
+
 def test_main_page_without_registry_record(tmp_path, monkeypatch, capsys):
     docs = _make_docs(tmp_path)
 
