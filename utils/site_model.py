@@ -32,7 +32,6 @@ from flpq_data.tools.check_archive_structure import QUERY_CLASSES
 
 __all__ = [
     "CLASS_ORDER",
-    "CLASS_PAGES",
     "DOCS_DIR",
     "NOT_AVAILABLE",
     "REACHABLE_PAIRS_CSV",
@@ -48,7 +47,6 @@ __all__ = [
     "page_to_graph",
     "replace_marked_region",
     "toctree_entries",
-    "_section_title",
     "_validation_problems",
 ]
 
@@ -63,9 +61,6 @@ def class_pages(docs_dir: pathlib.Path) -> dict[str, pathlib.Path]:
     """Maps each query class to its index page under docs_dir."""
     return {cls: docs_dir / cls / "index.rst" for cls in CLASS_ORDER}
 
-
-#: Query class -> the class index page (of the repo's docs).
-CLASS_PAGES: dict[str, pathlib.Path] = class_pages(DOCS_DIR)
 
 #: The cell text for a (graph, grammar) pair that is in the CSV but has no
 #: computed value yet.
@@ -279,14 +274,6 @@ def load_rows(csv_path: pathlib.Path) -> list[dict]:
                 }
             )
     return rows
-
-
-def _section_title(docs_dir: pathlib.Path, category: str) -> str:
-    """Returns the title line of a category page."""
-    lines = (
-        category_page_path(docs_dir, category).read_text(encoding="utf-8").splitlines()
-    )
-    return lines[2].strip()
 
 
 def replace_marked_region(
