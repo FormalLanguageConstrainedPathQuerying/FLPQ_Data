@@ -232,6 +232,12 @@ rendered — between the ``graph-table`` markers — instead of edited:
   mapping is derived from the site, as in :ref:`reachable_pairs_tables`).
 - the ``Download`` link is the archive name plus the dataset URL.
 
+The class index pages (``docs/<class>/index.rst``) with at least one
+category also carry a rendered category summary — a ``Category | Graphs``
+table with one row per category of the class, between the
+``categories-summary`` markers; the counts come from the registry. A class
+without categories keeps its placeholder prose.
+
 Rows are sorted by (num_nodes, name). Before anything is written the
 registry, the CSV, and the site are cross-checked pairwise: a registry graph
 the docs do not list (or list in the wrong category), a registry graph

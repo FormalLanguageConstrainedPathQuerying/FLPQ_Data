@@ -23,6 +23,8 @@ without duplicating them.
 Categories
 ----------
 
+.. categories-summary:begin
+
 .. list-table::
    :header-rows: 1
 
@@ -44,8 +46,8 @@ Categories
      - 4
    * - :ref:`graphs_biological_uniprot`
      - 10
-   * - :ref:`graphs_social_networks`
-     - 3
+
+.. categories-summary:end
 
 The per-category tables are machine-rendered from the registry and the
 reachable-pairs CSV (:ref:`graph_tables`), so no cell is maintained by hand.
@@ -62,10 +64,6 @@ means the grammar does not apply to that graph. Each table also has a
 ``Size (MB)`` column: the download size of the graph's archive, in
 megabytes. ``Num Edges`` counts stored edges only — reversed edges are not
 stored in the archives and are not part of the count (:ref:`file_structure`).
-A category table omits the ``Reachable pairs`` column when no
-single canonical grammar applies to the whole category (e.g. per-graph RPQ
-queries); the per-query counts then live in the Queries section of the
-graph page.
 
 The canonical grammar behind each column is documented once on the
 respective category page, in its "Canonical grammars" section — a grammar

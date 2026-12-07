@@ -345,8 +345,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(f"FAILED: {len(problems)} problem(s).")
         return 1
     print(
-        f"OK: {len(updates)} Queries section(s) in sync "
-        "with the registry and the CSV."
+        f"OK: {len(updates)} Queries section(s) in sync with the registry and the CSV."
     )
     return 0
 

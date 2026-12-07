@@ -4,8 +4,11 @@ import graph_tables
 from graph_tables import (
     BEGIN_MARKER,
     END_MARKER,
+    SUMMARY_BEGIN_MARKER,
+    SUMMARY_END_MARKER,
     _grammar_column_problems,
     _registry_problems,
+    render_categories_summary,
     render_category_table,
 )
 
@@ -129,6 +132,23 @@ def test_render_category_table_orders_by_nodes_then_name(monkeypatch):
     ]
 
 
+def test_render_categories_summary_golden():
+    text = render_categories_summary(["c", "d"], {"c": 2, "d": 3})
+    assert text == "\n".join(
+        [
+            ".. list-table::",
+            "   :header-rows: 1",
+            "",
+            "   * - Category",
+            "     - Graphs",
+            "   * - :ref:`graphs_c`",
+            "     - 2",
+            "   * - :ref:`graphs_d`",
+            "     - 3",
+        ]
+    )
+
+
 def _patch_registry(monkeypatch, categories: dict, infos: dict) -> None:
     """Points graph_tables' registry lookups at synthetic data."""
     monkeypatch.setattr(graph_tables, "categories", lambda: categories)
@@ -200,7 +220,8 @@ def _make_docs(tmp_path: pathlib.Path) -> pathlib.Path:
     docs = tmp_path / "docs"
     (docs / "cfpq" / "data").mkdir(parents=True)
     (docs / "cfpq" / "index.rst").write_text(
-        ".. _cfpq_queries:\n\nCFPQ\n****\n\n.. toctree::\n\n   c_alias_analysis\n"
+        ".. _cfpq_queries:\n\nCFPQ\n****\n\n.. toctree::\n\n   c_alias_analysis\n\n"
+        f"{SUMMARY_BEGIN_MARKER}\nold\n{SUMMARY_END_MARKER}\n"
     )
     (docs / "cfpq" / "c_alias_analysis.rst").write_text(
         ".. _graphs_c_alias_analysis:\n\nC alias analysis\n****************\n\n"
@@ -262,6 +283,13 @@ def test_main_check_update_check(tmp_path, monkeypatch, capsys):
     # alpha (5 nodes) precedes beta (10 nodes); counts and sizes rendered.
     assert text.index(":ref:`g1`") < text.index(":ref:`g2`")
     assert "     - 3\n" in text and "     - 4\n" in text
+    # The class index page gains the rendered category summary (the
+    # monkeypatched registry counts two graphs in c_alias_analysis); the
+    # rpq/mcfpq pages list no categories and are left untouched.
+    index_text = (docs / "cfpq" / "index.rst").read_text(encoding="utf-8")
+    assert ":ref:`graphs_c_alias_analysis`" in index_text
+    assert "     - 2\n" in index_text
+    assert "old" not in index_text
     capsys.readouterr()
 
     # Now in sync.
@@ -276,6 +304,32 @@ def test_main_missing_marker(tmp_path, monkeypatch, capsys):
         ".. _graphs_c_alias_analysis:\n\nC alias analysis\n****************\n\n"
         ".. toctree::\n\n   data/g1\n   data/g2\n\n"
         "no markers here\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(graph_tables, "DOCS_DIR", docs)
+    monkeypatch.setattr(graph_tables, "REACHABLE_PAIRS_CSV", _make_csv(tmp_path))
+    monkeypatch.setattr(
+        graph_tables, "categories", lambda: {"c_alias_analysis": ["alpha", "beta"]}
+    )
+    monkeypatch.setattr(graph_tables, "graph_names", lambda: ["alpha", "beta"])
+    monkeypatch.setattr(
+        graph_tables,
+        "graph_info",
+        lambda name: {
+            "alpha": _info("alpha", "c_alias_analysis", 5, 7, 5_000),
+            "beta": _info("beta", "c_alias_analysis", 10, 20, 10_000),
+        }[name],
+    )
+
+    assert graph_tables.main([]) == 1
+    assert "not found" in capsys.readouterr().out
+
+
+def test_main_missing_summary_marker(tmp_path, monkeypatch, capsys):
+    docs = _make_docs(tmp_path)
+    # Drop the summary markers from the class index page.
+    (docs / "cfpq" / "index.rst").write_text(
+        ".. _cfpq_queries:\n\nCFPQ\n****\n\n.. toctree::\n\n   c_alias_analysis\n",
         encoding="utf-8",
     )
     monkeypatch.setattr(graph_tables, "DOCS_DIR", docs)

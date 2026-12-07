@@ -1,8 +1,7 @@
 import pathlib
 
-import pytest
-
 import graph_queries
+import pytest
 from graph_queries import (
     BEGIN_MARKER,
     END_MARKER,
@@ -15,9 +14,7 @@ from flpq_data.dataset.registry import GraphInfo, QueryInfo
 
 
 def _q(cls: str, name: str, reps: tuple, desc: str) -> QueryInfo:
-    return QueryInfo(
-        query_class=cls, name=name, representations=reps, description=desc
-    )
+    return QueryInfo(query_class=cls, name=name, representations=reps, description=desc)
 
 
 def _info(name: str, category: str, queries: tuple) -> GraphInfo:
@@ -137,8 +134,7 @@ def _make_docs(tmp_path: pathlib.Path) -> pathlib.Path:
     docs = tmp_path / "docs"
     (docs / "cfpq" / "data").mkdir(parents=True)
     (docs / "cfpq" / "index.rst").write_text(
-        ".. _cfpq_queries:\n\nCFPQ\n****\n\n"
-        ".. toctree::\n\n   c_alias_analysis\n"
+        ".. _cfpq_queries:\n\nCFPQ\n****\n\n.. toctree::\n\n   c_alias_analysis\n"
     )
     (docs / "cfpq" / "c_alias_analysis.rst").write_text(
         ".. _graphs_c_alias_analysis:\n\nC alias analysis\n****************\n\n"
@@ -247,8 +243,7 @@ def test_main_orphan_csv_row_is_reported(tmp_path, monkeypatch, capsys):
     docs = _make_docs(tmp_path)
     csv = _make_csv(tmp_path)
     csv.write_text(
-        csv.read_text(encoding="utf-8")
-        + "alpha,ghost.cnf,c_alias_analysis,cfpq,1\n",
+        csv.read_text(encoding="utf-8") + "alpha,ghost.cnf,c_alias_analysis,cfpq,1\n",
         encoding="utf-8",
     )
     monkeypatch.setattr(graph_queries, "DOCS_DIR", docs)

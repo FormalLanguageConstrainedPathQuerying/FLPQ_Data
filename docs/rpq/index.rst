@@ -17,6 +17,26 @@ per graph inside the self-contained graph archive under ``queries/rpq/`` (see
 graph catalog is shared across all query classes — the "Applicable graphs"
 list below cross-links the per-graph pages without duplicating them.
 
+Categories
+----------
+
+.. categories-summary:begin
+
+.. list-table::
+   :header-rows: 1
+
+   * - Category
+     - Graphs
+   * - :ref:`graphs_social_networks`
+     - 3
+
+.. categories-summary:end
+
+The category table has no ``Reachable pairs`` column: RPQ queries are per
+graph (each query is a regular expression over that graph's own labels), so
+no single grammar applies to the whole category. The per-query
+reachable-pair counts live in the Queries section of the graph pages.
+
 .. toctree::
 
    social_networks

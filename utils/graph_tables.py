@@ -1,4 +1,5 @@
-"""Render the per-category graph tables from the registry and the CSV.
+"""Render the per-category graph tables and the per-class category
+summaries from the registry and the CSV.
 
 Every category page (``docs/<class>/<category>.rst``) carries one
 list-table with a row per graph of the category. Every cell of the table
@@ -18,10 +19,15 @@ is machine-derivable, so the table is rendered — between the
 
 Rows are sorted by (num_nodes, name).
 
+Every class index page (``docs/<class>/index.rst``) with at least one
+category also carries a category summary table (``Category | Graphs``,
+one row per category of the class, between the ``categories-summary``
+markers); a class without categories keeps its placeholder prose.
+
 This tool keeps the rendering accurate:
 
-- check mode (default): report every table region that disagrees with
-  the registry and the CSV and exit non-zero, so it can gate a commit;
+- check mode (default): report every region that disagrees with the
+  registry and the CSV and exit non-zero, so it can gate a commit;
 - ``--update``: rewrite the drifted regions.
 
 The check is offline: it reads the bundled registry and the CSV only.
@@ -36,12 +42,15 @@ import pathlib
 from typing import Optional, Sequence
 
 from site_model import (
+    CLASS_ORDER,
     DOCS_DIR,
     NOT_AVAILABLE,
     REACHABLE_PAIRS_CSV,
     _validation_problems,
+    category_classes,
     category_order,
     category_page_path,
+    class_pages,
     display_path,
     graph_pages,
     graph_to_category,
@@ -57,7 +66,10 @@ __all__ = [
     "BEGIN_MARKER",
     "END_MARKER",
     "GRAMMAR_COLUMNS",
+    "SUMMARY_BEGIN_MARKER",
+    "SUMMARY_END_MARKER",
     "render_category_table",
+    "render_categories_summary",
     "_grammar_column_problems",
     "_registry_problems",
     "main",
@@ -67,6 +79,11 @@ __all__ = [
 #: page. Plain reST comments, so they do not render.
 BEGIN_MARKER = ".. graph-table:begin"
 END_MARKER = ".. graph-table:end"
+
+#: The marker lines delimiting the generated category summary table of a
+#: class index page.
+SUMMARY_BEGIN_MARKER = ".. categories-summary:begin"
+SUMMARY_END_MARKER = ".. categories-summary:end"
 
 #: Per category, the ordered (column header, grammar file) pairs of the
 #: count columns of its graph table; a None grammar file means the per-graph
@@ -177,6 +194,45 @@ def render_category_table(
     return "\n".join(lines)
 
 
+def render_categories_summary(category_names: list[str], counts: dict[str, int]) -> str:
+    """Renders the category summary table of one class index page.
+
+    One row per category of the class, in the given order: a ``:ref:`` to
+    the category page and the registry count of its graphs.
+
+    Parameters
+    ----------
+    category_names : list[str]
+        The class's category stems, in site order.
+    counts : dict[str, int]
+        Category -> number of registry graphs.
+
+    Examples
+    --------
+    >>> text = render_categories_summary(["c", "d"], {"c": 2, "d": 3})
+    >>> text.splitlines()[0]
+    '.. list-table::'
+    >>> text.splitlines()[-1]
+    '     - 3'
+
+    Returns
+    -------
+    region : str
+        The rendered ``list-table`` text without the marker lines.
+    """
+    lines = [
+        ".. list-table::",
+        "   :header-rows: 1",
+        "",
+        "   * - Category",
+        "     - Graphs",
+    ]
+    for category in category_names:
+        lines.append(f"   * - :ref:`graphs_{category}`")
+        lines.append(f"     - {counts[category]}")
+    return "\n".join(lines)
+
+
 def _grammar_has_column(
     columns: list[tuple[str, Optional[str]]], graph: str, grammar: str
 ) -> bool:
@@ -250,20 +306,21 @@ def _registry_problems(rows: list[dict], site_map: dict[str, str]) -> list[str]:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     """Command-line entry point.
 
-    Check mode (default) exits with code 1 when any table region disagrees
-    with the registry and the CSV; ``--update`` rewrites the regions
-    instead.
+    Check mode (default) exits with code 1 when any region disagrees with
+    the registry and the CSV; ``--update`` rewrites the regions instead.
 
     Returns
     -------
     status : int
-        0 when all graph tables are in sync (or were updated), 1 otherwise.
+        0 when all graph tables and category summaries are in sync (or
+        were updated), 1 otherwise.
     """
     parser = argparse.ArgumentParser(
         description=(
             "Check or update the per-category graph tables "
-            "(docs/<class>/<category>.rst) against the registry and the "
-            "reachable-pairs CSV."
+            "(docs/<class>/<category>.rst) and the per-class category "
+            "summaries (docs/<class>/index.rst) against the registry and "
+            "the reachable-pairs CSV."
         )
     )
     parser.add_argument(
@@ -296,8 +353,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 1
 
     registry = categories()
-    updates: list[tuple[pathlib.Path, str, str]] = []
-    for category in category_order(DOCS_DIR):
+    order = category_order(DOCS_DIR)
+    cat_cls = category_classes(DOCS_DIR)
+    counts = {category: len(names) for category, names in registry.items()}
+
+    table_updates: list[tuple[pathlib.Path, str, str]] = []
+    for category in order:
         path = category_page_path(DOCS_DIR, category)
         text = path.read_text(encoding="utf-8")
         graphs = {name: graph_info(name) for name in registry.get(category, [])}
@@ -307,27 +368,59 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         except ValueError as error:
             print(f"error: {display_path(path)}: {error}")
             return 1
-        updates.append((path, text, updated))
+        table_updates.append((path, text, updated))
+
+    summary_updates: list[tuple[pathlib.Path, str, str]] = []
+    for cls in CLASS_ORDER:
+        cats = [c for c in order if cat_cls[c] == cls]
+        if not cats:
+            continue  # no categories: the page keeps its placeholder prose
+        path = class_pages(DOCS_DIR)[cls]
+        text = path.read_text(encoding="utf-8")
+        region = render_categories_summary(cats, counts)
+        try:
+            updated, _ = replace_marked_region(
+                text, region, SUMMARY_BEGIN_MARKER, SUMMARY_END_MARKER
+            )
+        except ValueError as error:
+            print(f"error: {display_path(path)}: {error}")
+            return 1
+        summary_updates.append((path, text, updated))
 
     if args.update:
-        for path, text, updated in updates:
+        for path, text, updated in table_updates:
             if updated != text:
                 path.write_text(updated, encoding="utf-8")
                 print(f"{display_path(path)}: table updated")
-        print("OK: graph tables are in sync with the registry and the CSV.")
+        for path, text, updated in summary_updates:
+            if updated != text:
+                path.write_text(updated, encoding="utf-8")
+                print(f"{display_path(path)}: category summary updated")
+        print(
+            "OK: graph tables and category summaries are in sync "
+            "with the registry and the CSV."
+        )
         return 0
 
     problems = [
         f"{display_path(path)}: the graph table is out of sync "
         "with the registry and the CSV"
-        for path, text, updated in updates
+        for path, text, updated in table_updates
+        if updated != text
+    ] + [
+        f"{display_path(path)}: the category summary is out of sync with the registry"
+        for path, text, updated in summary_updates
         if updated != text
     ]
     if problems:
         print("\n".join(problems))
         print(f"FAILED: {len(problems)} problem(s).")
         return 1
-    print(f"OK: {len(updates)} graph table(s) in sync with the registry and the CSV.")
+    print(
+        f"OK: {len(table_updates)} graph table(s) and "
+        f"{len(summary_updates)} category summary(ies) in sync "
+        "with the registry and the CSV."
+    )
     return 0
 
 
