@@ -536,15 +536,17 @@ published to object storage as ``<version>/registry.json``::
                            "sha256": "...",
                            "queries": [ {"class": "cfpq",
                                          "name": "nested_parentheses_subClassOf",
-                                         "representations": ["cnf", "rsm"]} ] } } }
+                                         "representations": ["cnf", "rsm"],
+                                         "description": "..."} ] } } }
 
 Field sources: the graph list and ``category`` from
 ``reachable_pairs.csv``; ``num_nodes``/``num_edges`` from the MTX headers of
 the archive's ``graph/`` dir; ``size_bytes`` the exact stored object size in
 bytes and ``size_mb`` (three decimals) derived from it; ``sha256`` of the
-``.tar.gz``; ``queries`` from the archive's ``queries/`` tree. The repo-only
-``utils/generate_registry.py`` regenerates the file; it runs locally, never
-in CI (no-network policy).
+``.tar.gz``; ``queries`` from the archive's ``queries/`` tree, each
+``description`` the body of the query's section in the archive's
+``queries/README.md``. The repo-only ``utils/generate_registry.py``
+regenerates the file; it runs locally, never in CI (no-network policy).
 
 The metadata API never touches the network: ``graph_names() ->
 list[str]`` (named to avoid clashing with the ``flpq_data.graphs``

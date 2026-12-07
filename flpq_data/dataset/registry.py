@@ -37,11 +37,15 @@ class QueryInfo:
     representations : tuple[str, ...]
         The representation formats present for the query (e.g.
         ``("cnf", "rsm")``), sorted.
+    description : str
+        The query description (the body of the query's section in the
+        archive's ``queries/README.md``).
     """
 
     query_class: str
     name: str
     representations: tuple[str, ...]
+    description: str
 
 
 @dataclass(frozen=True)
@@ -94,6 +98,7 @@ def _to_graph_info(name: str, record: dict) -> GraphInfo:
                 query_class=query["class"],
                 name=query["name"],
                 representations=tuple(query["representations"]),
+                description=query["description"],
             )
             for query in record["queries"]
         ),

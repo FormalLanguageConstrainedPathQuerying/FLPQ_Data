@@ -35,6 +35,8 @@ def test_registry_file_shape():
             "sha256",
             "queries",
         }
+        for query in record["queries"]:
+            assert set(query) == {"class", "name", "representations", "description"}
 
 
 def test_graph_names_count_and_sorted():
@@ -95,6 +97,10 @@ def test_queries_structure():
             assert query.query_class in {"cfpq", "rpq", "mcfpq"}
             assert query.name
             assert query.representations == tuple(sorted(query.representations))
+            # Unique formats (the optimized-variant .cnf of the
+            # c_alias/java_points_to archives must not duplicate "cnf").
+            assert len(query.representations) == len(set(query.representations))
+            assert query.description
     skos = graph_info("skos")
     cfpq = [query for query in skos.queries if query.query_class == "cfpq"]
     assert any({"cnf", "rsm"} <= set(query.representations) for query in cfpq)

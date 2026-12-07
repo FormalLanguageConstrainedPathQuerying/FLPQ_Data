@@ -10,7 +10,9 @@ the query list of every graph (see the "Graph registry" section of
   ``graph/`` dir (the declared dimension and nnz — read streaming, without
   building the networkx graph);
 - ``size_mb`` and ``sha256`` of the downloaded ``.tar.gz``;
-- ``queries`` from the archive's ``queries/`` tree.
+- ``queries`` from the archive's ``queries/`` tree, each with the
+  ``description`` from the body of the query's section in the archive's
+  ``queries/README.md``.
 
 The tool downloads every archive, so it runs locally only — never in CI
 (no-network policy). Re-run it whenever the dataset changes (a new graph or
@@ -41,6 +43,7 @@ from flpq_data.graphs.readwrite.mtx import mtx_file_header
 from flpq_data.tools.check_archive_structure import (
     QUERY_CLASSES,
     _graph_dimensions,
+    parse_readme_sections,
 )
 
 __all__ = [
@@ -113,25 +116,31 @@ def archive_record(graph_dir: pathlib.Path) -> dict:
     ... )
     >>> _ = (root / "queries" / "cfpq" / "q").mkdir(parents=True)
     >>> _ = (root / "queries" / "cfpq" / "q" / "q.cnf").write_text("S <- a S | eps\\n")
+    >>> _ = (root / "queries" / "README.md").write_text(
+    ...     "# Queries\\n\\n## cfpq/q\\n\\n- The query.\\n"
+    ... )
     >>> record = archive_record(root)
     >>> record["num_nodes"], record["num_edges"]
     (2, 1)
-    >>> record["queries"]
-    [{'class': 'cfpq', 'name': 'q', 'representations': ['cnf']}]
+    >>> record["queries"][0]["representations"]
+    ['cnf']
+    >>> record["queries"][0]["description"]
+    'The query.'
 
     Returns
     -------
     record : dict
         ``{"num_nodes": int, "num_edges": int, "queries": list[dict]}`` with
         one query entry per query dir: ``{"class", "name",
-        "representations"}``, sorted by (class, name) and with sorted
-        representation names.
+        "representations", "description"}``, sorted by (class, name) and
+        with sorted, unique representation names.
 
     Raises
     ------
     ValueError
-        If the label matrices do not share one declared dimension or a MTX
-        file does not follow the dataset format.
+        If the label matrices do not share one declared dimension, a MTX
+        file does not follow the dataset format, or the queries README has
+        no non-empty section for a query dir.
     """
     mtx_dir = graph_dir / "graph"
     dimensions = _graph_dimensions(mtx_dir)
@@ -148,30 +157,90 @@ def archive_record(graph_dir: pathlib.Path) -> dict:
             raise ValueError(f"{mtx_file} does not follow the dataset MTX format")
         num_edges += header[2]
 
-    queries: list[dict] = []
     queries_root = graph_dir / "queries"
+    query_dirs: list[tuple[str, pathlib.Path]] = []
     for class_name in sorted(QUERY_CLASSES):
         class_dir = queries_root / class_name
         if not class_dir.is_dir():
             continue
-        representations = {ext.lstrip(".") for ext in QUERY_CLASSES[class_name]}
         for query_dir in sorted(class_dir.iterdir()):
-            if not query_dir.is_dir():
-                continue
-            reps = sorted(
+            if query_dir.is_dir():
+                query_dirs.append((class_name, query_dir))
+
+    readme_text = ""
+    if query_dirs:
+        readme_path = queries_root / "README.md"
+        if not readme_path.is_file():
+            raise ValueError(f"{readme_path}: missing queries README")
+        readme_text = readme_path.read_text(encoding="utf-8")
+
+    queries: list[dict] = []
+    for class_name, query_dir in query_dirs:
+        representations = {ext.lstrip(".") for ext in QUERY_CLASSES[class_name]}
+        reps = sorted(
+            {
                 p.suffix.lstrip(".")
                 for p in query_dir.iterdir()
                 if p.suffix.lstrip(".") in representations
-            )
-            queries.append(
-                {"class": class_name, "name": query_dir.name, "representations": reps}
-            )
+            }
+        )
+        queries.append(
+            {
+                "class": class_name,
+                "name": query_dir.name,
+                "representations": reps,
+                "description": _query_description(
+                    readme_text, class_name, query_dir.name
+                ),
+            }
+        )
 
     return {
         "num_nodes": rows,
         "num_edges": num_edges,
         "queries": queries,
     }
+
+
+def _query_description(readme_text: str, class_name: str, name: str) -> str:
+    """Returns the description of one query from the queries README.
+
+    The description is the body of the ``## <class>/<name>`` section: the
+    non-empty lines, a leading bullet stripped from each, joined with a
+    single space. Bullet and plain body lines are both accepted (the
+    published archives use both styles).
+
+    Parameters
+    ----------
+    readme_text : str
+        The text of the archive's ``queries/README.md``.
+    class_name : str
+        The query class (``cfpq``, ``rpq``, or ``mcfpq``).
+    name : str
+        The query name (the query dir name).
+
+    Returns
+    -------
+    description : str
+        The query description.
+
+    Raises
+    ------
+    ValueError
+        If the section is missing or its body is empty.
+    """
+    key = f"{class_name}/{name}"
+    sections = parse_readme_sections(readme_text)
+    if key not in sections:
+        raise ValueError(f"queries/README.md has no section for {key}")
+    description = " ".join(
+        line.strip().removeprefix("- ").strip()
+        for line in sections[key]
+        if line.strip()
+    )
+    if not description:
+        raise ValueError(f"queries/README.md section {key} has no description")
+    return description
 
 
 def _download(url: str, archive: pathlib.Path) -> None:

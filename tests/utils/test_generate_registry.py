@@ -30,6 +30,23 @@ class _FakeResponse:
 MTX = "%%MatrixMarket matrix coordinate pattern general\n%%GraphBLAS type bool\n"
 
 
+README = (
+    "# Queries\n"
+    "\n"
+    "## cfpq/q1\n"
+    "\n"
+    "- The first query.\n"
+    "\n"
+    "## cfpq/q2\n"
+    "\n"
+    "The second query.\n"
+    "\n"
+    "## rpq/r1\n"
+    "\n"
+    "- The third query.\n"
+)
+
+
 def _make_archive(root: pathlib.Path) -> None:
     """Builds a synthetic unpacked archive under root."""
     (root / "graph").mkdir(parents=True)
@@ -43,6 +60,7 @@ def _make_archive(root: pathlib.Path) -> None:
         (root / "queries" / query).mkdir(parents=True)
         for name in files:
             (root / "queries" / query / name).write_text("")
+    (root / "queries" / "README.md").write_text(README)
 
 
 def test_sha256(tmp_path):
@@ -60,10 +78,73 @@ def test_archive_record(tmp_path):
     assert record["num_nodes"] == 3
     assert record["num_edges"] == 3
     assert record["queries"] == [
-        {"class": "cfpq", "name": "q1", "representations": ["cnf", "rsm"]},
-        {"class": "cfpq", "name": "q2", "representations": ["cnf"]},
-        {"class": "rpq", "name": "r1", "representations": ["re"]},
+        {
+            "class": "cfpq",
+            "name": "q1",
+            "representations": ["cnf", "rsm"],
+            "description": "The first query.",
+        },
+        {
+            "class": "cfpq",
+            "name": "q2",
+            "representations": ["cnf"],
+            "description": "The second query.",
+        },
+        {
+            "class": "rpq",
+            "name": "r1",
+            "representations": ["re"],
+            "description": "The third query.",
+        },
     ]
+
+
+def test_archive_record_dedupes_representations(tmp_path):
+    root = tmp_path / "g"
+    _make_archive(root)
+    # A second .cnf in the query dir (the optimized-variant grammar of the
+    # c_alias/java_points_to archives) must not duplicate the format.
+    (root / "queries" / "cfpq" / "q1" / "q_optimized.cnf").write_text("")
+    record = archive_record(root)
+    q1 = next(q for q in record["queries"] if q["name"] == "q1")
+    assert q1["representations"] == ["cnf", "rsm"]
+
+
+def test_archive_record_description_joins_lines(tmp_path):
+    root = tmp_path / "g"
+    _make_archive(root)
+    (root / "queries" / "README.md").write_text(
+        "# Queries\n\n## cfpq/q1\n\n- First part.\n- Second part.\n\n"
+        "## cfpq/q2\n\nPlain line.\n\n## rpq/r1\n\n- The third query.\n"
+    )
+    record = archive_record(root)
+    q1 = next(q for q in record["queries"] if q["name"] == "q1")
+    assert q1["description"] == "First part. Second part."
+
+
+@pytest.mark.parametrize(
+    ("readme", "message"),
+    [
+        (None, "missing queries README"),
+        (
+            "# Queries\n\n## cfpq/q2\n\n- x.\n\n## rpq/r1\n\n- x.\n",
+            "no section for cfpq/q1",
+        ),
+        (
+            "# Queries\n\n## cfpq/q1\n\n## cfpq/q2\n\n- x.\n\n## rpq/r1\n\n- x.\n",
+            "no description",
+        ),
+    ],
+)
+def test_archive_record_bad_readme(tmp_path, readme, message):
+    root = tmp_path / "g"
+    _make_archive(root)
+    if readme is not None:
+        (root / "queries" / "README.md").write_text(readme)
+    else:
+        (root / "queries" / "README.md").unlink()
+    with pytest.raises(ValueError, match=message):
+        archive_record(root)
 
 
 def test_archive_record_mixed_dimensions(tmp_path):
