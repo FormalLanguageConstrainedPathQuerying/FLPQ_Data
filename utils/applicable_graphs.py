@@ -3,13 +3,13 @@
 The registry ``flpq_data/dataset/reachable_pairs.csv`` has one row per
 applicable graph x query pair; its ``query_class`` column names the
 ``queries/<class>/`` directory in the graph archives. For each query class
-the class section page (``docs/queries/<class>/index.rst``) renders, between
-the ``applicable-graphs`` markers, the graphs that carry at least one query
-of that class — grouped by graph category and cross-linking the shared
+the class index page (``docs/<class>/index.rst``) renders, between the
+``applicable-graphs`` markers, the graphs that carry at least one query of
+that class — grouped by graph category and cross-linking the shared
 per-graph pages, so no graph page is duplicated.
 
-The tool follows the pattern of :mod:`reachable_pairs_tables` and reuses its
-helpers:
+The tool follows the pattern of :mod:`reachable_pairs_tables` and builds on
+the shared site model (:mod:`site_model`):
 
 - check mode (default): report every page whose region disagrees with the
   CSV and exit non-zero, so it can gate a commit;
@@ -24,8 +24,10 @@ import argparse
 import pathlib
 from typing import Optional, Sequence
 
-from config import MAIN_FOLDER
-from reachable_pairs_tables import (
+from site_model import (
+    CLASS_PAGES,
+    DOCS_DIR,
+    REACHABLE_PAIRS_CSV,
     _section_title,
     _validation_problems,
     category_order,
@@ -39,27 +41,14 @@ from reachable_pairs_tables import (
 __all__ = [
     "BEGIN_MARKER",
     "END_MARKER",
-    "REACHABLE_PAIRS_CSV",
-    "CLASS_PAGES",
-    "graph_pages",
     "render_class_region",
     "main",
 ]
-
-REACHABLE_PAIRS_CSV = MAIN_FOLDER / "flpq_data" / "dataset" / "reachable_pairs.csv"
-DOCS_DIR = MAIN_FOLDER / "docs"
 
 #: The marker lines delimiting the generated applicable-graphs region of a
 #: class page. Plain reST comments, so they do not render.
 BEGIN_MARKER = ".. applicable-graphs:begin"
 END_MARKER = ".. applicable-graphs:end"
-
-#: Query class -> the class section page that lists its applicable graphs.
-CLASS_PAGES: dict[str, pathlib.Path] = {
-    "cfpq": DOCS_DIR / "queries" / "cfpq" / "index.rst",
-    "rpq": DOCS_DIR / "queries" / "rpq" / "index.rst",
-    "mcfpq": DOCS_DIR / "queries" / "mcfpq" / "index.rst",
-}
 
 
 def render_class_region(
@@ -68,15 +57,15 @@ def render_class_region(
     """Renders one class's applicable-graphs region.
 
     The graphs that carry at least one query of ``query_class`` are grouped
-    by graph category (in :func:`reachable_pairs_tables.category_order`
-    order) and rendered as a ``^^^^`` subsection per category with a sorted
-    list of ``:ref:`` links to the shared per-graph pages. A class without
-    any registered graph renders a placeholder sentence.
+    by graph category (in :func:`site_model.category_order` order) and
+    rendered as a ``^^^^`` subsection per category with a sorted list of
+    ``:ref:`` links to the shared per-graph pages. A class without any
+    registered graph renders a placeholder sentence.
 
     Parameters
     ----------
     rows : list[dict]
-        The CSV rows (see :func:`reachable_pairs_tables.load_rows`).
+        The CSV rows (see :func:`site_model.load_rows`).
     docs_dir : pathlib.Path
         The docs directory (for category order, titles, and page mapping).
     query_class : str
@@ -132,7 +121,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Check or update the per-class applicable-graphs lists "
-            "(the regions of docs/queries/*/index.rst) against the CSV."
+            "(the regions of docs/<class>/index.rst) against the CSV."
         )
     )
     parser.add_argument(

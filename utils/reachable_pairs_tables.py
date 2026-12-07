@@ -8,7 +8,7 @@ in the graph archives). This tool renders the per-graph tables of
 ``docs/reachable_pairs.rst`` (one section per graph category, one table
 per graph, every query class rendered, between the
 ``reachable-pairs-tables`` markers); the count columns of the per-category
-graph tables in ``docs/graphs/*.rst`` are rendered by
+graph tables in ``docs/<class>/<category>.rst`` are rendered by
 ``utils/graph_tables.py`` (CFPQ rows only).
 
 This tool keeps the rendering accurate:
@@ -17,9 +17,10 @@ This tool keeps the rendering accurate:
   CSV and exit non-zero, so it can gate a commit;
 - ``--update``: rewrite the region.
 
-The graph-to-category mapping is derived from the site itself: each
-category page's toctree lists its data pages, and the archive name in a
-data page's download URL is the graph name (page titles are not reliable).
+The graph-to-category mapping is derived from the site itself (see
+:mod:`site_model`): each category page's toctree lists its data pages, and
+the archive name in a data page's download URL is the graph name (page
+titles are not reliable).
 
 Usage (from any directory)::
 
@@ -27,36 +28,32 @@ Usage (from any directory)::
 """
 
 import argparse
-import csv
 import pathlib
-import re
 from typing import Optional, Sequence
 
 from config import MAIN_FOLDER
-
-from flpq_data.tools.check_archive_structure import QUERY_CLASSES
+from graph_tables import _grammar_column_problems
+from site_model import (
+    DOCS_DIR,
+    NOT_AVAILABLE,
+    REACHABLE_PAIRS_CSV,
+    _section_title,
+    _validation_problems,
+    category_order,
+    graph_to_category,
+    load_rows,
+    page_to_graph,
+    replace_marked_region,
+)
 
 __all__ = [
     "BEGIN_MARKER",
     "END_MARKER",
-    "NOT_AVAILABLE",
-    "GRAMMAR_COLUMNS",
-    "toctree_entries",
-    "category_order",
-    "category_pages",
-    "display_path",
-    "page_to_graph",
-    "graph_pages",
-    "graph_to_category",
-    "load_rows",
     "render_tables_region",
-    "replace_marked_region",
     "update_reachable_pairs_page",
     "main",
 ]
 
-REACHABLE_PAIRS_CSV = MAIN_FOLDER / "flpq_data" / "dataset" / "reachable_pairs.csv"
-DOCS_DIR = MAIN_FOLDER / "docs"
 REACHABLE_PAIRS_PAGE = DOCS_DIR / "reachable_pairs.rst"
 
 #: The marker lines delimiting the generated region of reachable_pairs.rst.
@@ -64,243 +61,24 @@ REACHABLE_PAIRS_PAGE = DOCS_DIR / "reachable_pairs.rst"
 BEGIN_MARKER = ".. reachable-pairs-tables:begin"
 END_MARKER = ".. reachable-pairs-tables:end"
 
-#: The cell text for a (graph, grammar) pair that is in the CSV but has no
-#: computed value yet.
-NOT_AVAILABLE = "not available"
-
-#: Per category, the ordered (column header, grammar file) pairs of the
-#: count columns of its graph table; a None grammar file means the per-graph
-#: ``<graph>.cnf``.
-GRAMMAR_COLUMNS: dict[str, list[tuple[str, Optional[str]]]] = {
-    "biological_uniprot": [("Reachable pairs", None)],
-    "c_alias_analysis": [("Reachable pairs", "c_alias.cnf")],
-    "context_sensitive_data_flow": [("Reachable pairs", "aa.cnf")],
-    "data_provenance": [("Reachable pairs", "prov_derivation.cnf")],
-    "field_sensitive_alias": [("Reachable pairs", "vf.cnf")],
-    "java_points_to": [("Reachable pairs", "java_points_to.cnf")],
-    "name_resolution": [("Reachable pairs", "name_resolution.cnf")],
-    "rdf": [
-        ("Reachable pairs / subClassOf", "nested_parentheses_subClassOf.cnf"),
-        ("Reachable pairs / subClassOf_type", "nested_parentheses_subClassOf_type.cnf"),
-        ("Reachable pairs / type", "nested_parentheses_type.cnf"),
-        (
-            "Reachable pairs / broaderTransitive",
-            "nested_parentheses_broaderTransitive.cnf",
-        ),
-    ],
-}
-
-_URL_RE = re.compile(
-    r"https://cfpq-data\.storage\.yandexcloud\.net/"
-    r"\d+\.\d+\.\d+/graph/([^.]+)\.tar\.gz"
-)
-_REF_RE = re.compile(r"^:ref:`([^`]+)`")
-
-
-def display_path(path: pathlib.Path) -> str:
-    """A short display path when possible, the full path otherwise.
-
-    Paths under the repo root are shown relative to it; anything else
-    (e.g. a test fixture in a temp dir) is shown as-is.
-    """
-    try:
-        return str(path.relative_to(MAIN_FOLDER))
-    except ValueError:
-        return str(path)
-
-
-def toctree_entries(path: pathlib.Path) -> list[str]:
-    """Returns the entries of the first toctree in path, in order.
-
-    Options (``:maxdepth:``, ``:hidden:``) are skipped; the toctree ends at
-    the first non-blank line at column 0 or at end of file.
-
-    Parameters
-    ----------
-    path : pathlib.Path
-        A reStructuredText docs page.
-
-    Examples
-    --------
-    >>> import pathlib, tempfile
-    >>> with tempfile.TemporaryDirectory() as tmp:
-    ...     p = pathlib.Path(tmp) / "t.rst"
-    ...     n = p.write_text(
-    ...         ".. toctree::\\n   :hidden:\\n\\n"
-    ...         "   data/a\\n   data/b\\n\\nNext section\\n"
-    ...     )
-    ...     toctree_entries(p)
-    ['data/a', 'data/b']
-    """
-    lines = path.read_text(encoding="utf-8").splitlines()
-    entries: list[str] = []
-    in_toc = False
-    for line in lines:
-        if line.strip() == ".. toctree::":
-            in_toc = True
-            continue
-        if in_toc:
-            if line.strip() and line[0] not in " \t":
-                break
-            entry = line.strip()
-            if entry and not entry.startswith(":"):
-                entries.append(entry)
-    return entries
-
-
-def category_order(docs_dir: pathlib.Path) -> list[str]:
-    """Returns the ordered category stems from ``docs/graphs/index.rst``."""
-    return toctree_entries(docs_dir / "graphs" / "index.rst")
-
-
-def category_pages(docs_dir: pathlib.Path) -> dict[str, list[str]]:
-    """Maps each category to the ordered data-page stems of its toctree."""
-    pages: dict[str, list[str]] = {}
-    for category in category_order(docs_dir):
-        entries = toctree_entries(docs_dir / "graphs" / f"{category}.rst")
-        pages[category] = [e[len("data/") :] for e in entries if e.startswith("data/")]
-    return pages
-
-
-def page_to_graph(docs_dir: pathlib.Path) -> dict[str, str]:
-    """Maps every data-page stem to its graph name.
-
-    The graph name is the archive name in the page's Yandex download URL;
-    page titles are not reliable (e.g. ``xz_field_sensitive_alias.rst`` is
-    titled "xz").
-
-    Raises
-    ------
-    ValueError
-        If a data page has no Yandex download link.
-    """
-    mapping: dict[str, str] = {}
-    for pages in category_pages(docs_dir).values():
-        for page in pages:
-            text = (docs_dir / "graphs" / "data" / f"{page}.rst").read_text(
-                encoding="utf-8"
-            )
-            match = _URL_RE.search(text)
-            if match is None:
-                raise ValueError(f"no Yandex download link in data/{page}.rst")
-            mapping[page] = match.group(1)
-    return mapping
-
-
-def graph_pages(docs_dir: pathlib.Path) -> dict[str, str]:
-    """Maps every graph name to its shared docs page stem.
-
-    The inverse of :func:`page_to_graph`.
-
-    Parameters
-    ----------
-    docs_dir : pathlib.Path
-        The docs directory.
-
-    Returns
-    -------
-    mapping : dict[str, str]
-        Graph name -> data-page stem.
-    """
-    return {graph: page for page, graph in page_to_graph(docs_dir).items()}
-
-
-def graph_to_category(docs_dir: pathlib.Path) -> dict[str, str]:
-    """Maps every graph name to its category (derived from the site).
-
-    Raises
-    ------
-    ValueError
-        If a graph is listed in two categories.
-    """
-    page_graph = page_to_graph(docs_dir)
-    mapping: dict[str, str] = {}
-    for category, pages in category_pages(docs_dir).items():
-        for page in pages:
-            name = page_graph[page]
-            if name in mapping:
-                raise ValueError(
-                    f"graph {name} is listed in both {mapping[name]} and {category}"
-                )
-            mapping[name] = category
-    return mapping
-
-
-def load_rows(csv_path: pathlib.Path) -> list[dict]:
-    """Returns the CSV rows with ``num_reachable_pairs`` as int or None.
-
-    Parameters
-    ----------
-    csv_path : pathlib.Path
-        The reachable_pairs.csv file.
-
-    Examples
-    --------
-    >>> import pathlib, tempfile
-    >>> with tempfile.TemporaryDirectory() as tmp:
-    ...     p = pathlib.Path(tmp) / "r.csv"
-    ...     n = p.write_text(
-    ...         "graph,grammar,category,query_class,num_reachable_pairs\\n"
-    ...         "g1,c_alias.cnf,c_alias_analysis,cfpq,42\\n"
-    ...         "g2,c_alias.cnf,c_alias_analysis,cfpq,\\n"
-    ...     )
-    ...     rows = load_rows(p)
-    ...     [r["num_reachable_pairs"] for r in rows]
-    [42, None]
-    """
-    rows: list[dict] = []
-    with csv_path.open(newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            val = row["num_reachable_pairs"]
-            rows.append(
-                {
-                    "graph": row["graph"],
-                    "grammar": row["grammar"],
-                    "category": row["category"],
-                    "query_class": row["query_class"],
-                    "num_reachable_pairs": int(val) if val else None,
-                }
-            )
-    return rows
-
-
-def _cfpq_rows(rows: list[dict]) -> list[dict]:
-    """Returns the CFPQ rows.
-
-    The graph tables render CFPQ counts only; rows of other query classes
-    are validated but not rendered there (their counts live in the
-    per-graph tables of ``docs/reachable_pairs.rst``).
-    """
-    return [r for r in rows if r["query_class"] == "cfpq"]
-
-
-def _section_title(docs_dir: pathlib.Path, category: str) -> str:
-    """Returns the title line of a category page."""
-    lines = (
-        (docs_dir / "graphs" / f"{category}.rst")
-        .read_text(encoding="utf-8")
-        .splitlines()
-    )
-    return lines[2].strip()
-
 
 def render_tables_region(rows: list[dict], docs_dir: pathlib.Path) -> str:
     """Renders the per-category, per-graph table sections of reachable_pairs.rst.
 
-    One section per category in :func:`category_order` order, titled like
-    the category page; within a section, one subheading per graph (a
-    ``:ref:`` targeting the graph's data page) followed by a list-table
-    with the header Query | Reachable pairs and that graph's rows sorted
-    by grammar file name (the extension makes the query class
+    One section per category in :func:`site_model.category_order` order,
+    titled like the category page; within a section, one subheading per
+    graph (a ``:ref:`` targeting the graph's data page) followed by a
+    list-table with the header Query | Reachable pairs and that graph's
+    rows sorted by grammar file name (the extension makes the query class
     self-describing). A row without a computed value renders as
     ``not available``.
 
     Parameters
     ----------
     rows : list[dict]
-        The CSV rows (see :func:`load_rows`); every row's graph must be
-        listed in the docs (guaranteed by :func:`_validation_problems` in
-        the CLI flow).
+        The CSV rows (see :func:`site_model.load_rows`); every row's graph
+        must be listed in the docs (guaranteed by
+        :func:`site_model._validation_problems` in the CLI flow).
     docs_dir : pathlib.Path
         The docs directory (for the category order and titles).
 
@@ -349,64 +127,6 @@ def render_tables_region(rows: list[dict], docs_dir: pathlib.Path) -> str:
     return "\n\n".join(sections)
 
 
-def replace_marked_region(
-    text: str, region: str, begin_marker: str, end_marker: str
-) -> tuple[str, bool]:
-    """Returns text with the region between two marker lines replaced.
-
-    The content strictly between the BEGIN and END marker lines is
-    replaced; the markers themselves stay in place, separated from the
-    region by blank lines. This is the generic helper behind
-    :func:`update_reachable_pairs_page` and the applicable-graphs generator.
-
-    Parameters
-    ----------
-    text : str
-        The current source text.
-    region : str
-        The rendered region.
-    begin_marker : str
-        The line that opens the replaced region.
-    end_marker : str
-        The line that closes the replaced region.
-
-    Returns
-    -------
-    updated : str
-        The new text.
-    changed : bool
-        Whether anything was replaced.
-
-    Raises
-    ------
-    ValueError
-        If either marker is missing or out of order.
-
-    Examples
-    --------
-    >>> text = "intro\\n<!--b-->\\nold\\n<!--e-->\\noutro\\n"
-    >>> replace_marked_region(text, "new", "<!--b-->", "<!--e-->")[0].splitlines()
-    ['intro', '<!--b-->', '', 'new', '', '<!--e-->', 'outro']
-    """
-    lines = text.splitlines()
-
-    def marker_index(marker: str) -> int:
-        for i, line in enumerate(lines):
-            if line.strip() == marker:
-                return i
-        raise ValueError(f"markers {begin_marker!r}/{end_marker!r} not found")
-
-    begin = marker_index(begin_marker)
-    end = marker_index(end_marker)
-    if begin > end:
-        raise ValueError("markers are out of order")
-    new_lines = lines[: begin + 1] + [""] + region.splitlines() + [""] + lines[end:]
-    updated = "\n".join(new_lines)
-    if text.endswith("\n"):
-        updated += "\n"
-    return updated, updated != text
-
-
 def update_reachable_pairs_page(text: str, region: str) -> tuple[str, bool]:
     """Returns text with the reachable-pairs marker region replaced.
 
@@ -434,60 +154,6 @@ def update_reachable_pairs_page(text: str, region: str) -> tuple[str, bool]:
         If either marker is missing or out of order.
     """
     return replace_marked_region(text, region, BEGIN_MARKER, END_MARKER)
-
-
-def _grammar_has_column(
-    columns: list[tuple[str, Optional[str]]], graph: str, grammar: str
-) -> bool:
-    """Returns whether a (column header, grammar file) pair covers grammar.
-
-    A None grammar file means the per-graph ``<graph>.cnf``.
-    """
-    return any(
-        (g is None and grammar == f"{graph}.cnf") or g == grammar for _, g in columns
-    )
-
-
-def _validation_problems(rows: list[dict], site_map: dict[str, str]) -> list[str]:
-    """Returns the CSV rows the site cannot account for.
-
-    Every row must have a known ``query_class`` and a graph that the docs
-    list in the row's category. The count-column check applies to the CFPQ
-    rows only (the graph tables render CFPQ counts only); the other classes
-    are rendered in the per-graph tables of ``docs/reachable_pairs.rst``,
-    which need no per-category registration.
-    """
-    problems: list[str] = []
-    for row in rows:
-        if row["query_class"] not in QUERY_CLASSES:
-            problems.append(
-                f"CSV row {row['graph']}/{row['grammar']} has unknown "
-                f"query_class {row['query_class']!r} "
-                f"(expected one of {sorted(QUERY_CLASSES)})"
-            )
-        expected = site_map.get(row["graph"])
-        if expected is None:
-            problems.append(
-                f"CSV graph {row['graph']} is not listed in any docs category"
-            )
-        elif expected != row["category"]:
-            problems.append(
-                f"CSV says {row['graph']} is in {row['category']}, "
-                f"the docs say {expected}"
-            )
-    for row in _cfpq_rows(rows):
-        columns = GRAMMAR_COLUMNS.get(row["category"])
-        if columns is None:
-            problems.append(
-                f"CSV category {row['category']} has no count columns "
-                "in GRAMMAR_COLUMNS"
-            )
-        elif not _grammar_has_column(columns, row["graph"], row["grammar"]):
-            problems.append(
-                f"CSV row {row['graph']}/{row['grammar']} has no count column "
-                f"in category {row['category']}"
-            )
-    return problems
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -525,7 +191,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     # Validation problems block any update (all-or-nothing): a CSV row the
     # site cannot account for must be fixed in the CSV before anything is
     # rewritten.
-    problems = _validation_problems(rows, site_map)
+    problems = _validation_problems(rows, site_map) + _grammar_column_problems(rows)
     if problems:
         print("\n".join(problems))
         print(f"FAILED: {len(problems)} problem(s).")

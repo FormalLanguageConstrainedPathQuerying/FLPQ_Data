@@ -13,9 +13,9 @@ Reference counts of reachable vertex pairs for every graph x grammar pair
 in the dataset. A pair :math:`(u, v)` is reachable if there exists a path
 from :math:`u` to :math:`v` labeled by a string in the language of the
 grammar's start symbol. The sections below follow the graph categories of
-the :ref:`Graphs <graphs>` catalog; within a category, each graph gets its
-own table with one row per query (the grammar file name makes the query
-class self-describing).
+the :ref:`Dataset <dataset_catalog>` section; within a category, each graph
+gets its own table with one row per query (the grammar file name makes the
+query class self-describing).
 
 .. note::
 

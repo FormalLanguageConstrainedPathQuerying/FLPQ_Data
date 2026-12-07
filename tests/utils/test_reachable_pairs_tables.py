@@ -5,31 +5,40 @@ import reachable_pairs_tables
 from reachable_pairs_tables import (
     BEGIN_MARKER,
     END_MARKER,
+    render_tables_region,
+    update_reachable_pairs_page,
+)
+from site_model import (
+    _validation_problems,
     category_order,
     graph_to_category,
     load_rows,
     page_to_graph,
-    render_tables_region,
-    update_reachable_pairs_page,
 )
 
 
 def make_docs(tmp_path: pathlib.Path) -> pathlib.Path:
+    # The category stems must be registry category names: the site model
+    # filters the class-index toctree entries to the registry's categories.
     docs = tmp_path / "docs"
-    (docs / "graphs" / "data").mkdir(parents=True)
-    (docs / "graphs" / "index.rst").write_text(
-        ".. _graphs:\n\nGraphs\n******\n\n"
-        ".. toctree::\n   :maxdepth: 1\n\n   cat_a\n   cat_b\n"
+    (docs / "cfpq" / "data").mkdir(parents=True)
+    (docs / "cfpq" / "index.rst").write_text(
+        ".. _cfpq_queries:\n\nCFPQ\n****\n\n"
+        ".. toctree::\n\n   c_alias_analysis\n   rdf\n"
     )
-    (docs / "graphs" / "cat_a.rst").write_text(
-        ".. _graphs_cat_a:\n\nCat A\n*****\n\n"
-        ".. toctree::\n   :hidden:\n\n   data/g1\n   data/g2\n"
+    (docs / "cfpq" / "c_alias_analysis.rst").write_text(
+        ".. _graphs_c_alias_analysis:\n\nCat A\n*****\n\n"
+        ".. toctree::\n\n   data/g1\n   data/g2\n"
     )
-    (docs / "graphs" / "cat_b.rst").write_text(
-        ".. _graphs_cat_b:\n\nCat B\n*****\n\n.. toctree::\n   :hidden:\n\n   data/g3\n"
+    (docs / "cfpq" / "rdf.rst").write_text(
+        ".. _graphs_rdf:\n\nCat B\n*****\n\n.. toctree::\n\n   data/g3\n"
     )
+    # The other class index pages exist but list no categories.
+    for cls in ("rpq", "mcfpq"):
+        (docs / cls).mkdir()
+        (docs / cls / "index.rst").write_text(f".. _{cls}_queries:\n\n")
     for page, name in [("g1", "alpha"), ("g2", "beta"), ("g3", "gamma")]:
-        (docs / "graphs" / "data" / f"{page}.rst").write_text(
+        (docs / "cfpq" / "data" / f"{page}.rst").write_text(
             f".. _{page}:\n\n{name}\n====\n\n"
             f"- `x.tar.gz <https://cfpq-data.storage.yandexcloud.net/"
             f"5.0.0/graph/{name}.tar.gz>`_\n"
@@ -38,22 +47,22 @@ def make_docs(tmp_path: pathlib.Path) -> pathlib.Path:
 
 
 def test_category_order(tmp_path):
-    assert category_order(make_docs(tmp_path)) == ["cat_a", "cat_b"]
+    assert category_order(make_docs(tmp_path)) == ["c_alias_analysis", "rdf"]
 
 
 def test_page_to_graph_and_graph_to_category(tmp_path):
     docs = make_docs(tmp_path)
     assert page_to_graph(docs) == {"g1": "alpha", "g2": "beta", "g3": "gamma"}
     assert graph_to_category(docs) == {
-        "alpha": "cat_a",
-        "beta": "cat_a",
-        "gamma": "cat_b",
+        "alpha": "c_alias_analysis",
+        "beta": "c_alias_analysis",
+        "gamma": "rdf",
     }
 
 
 def test_graph_to_category_duplicate_raises(tmp_path):
     docs = make_docs(tmp_path)
-    (docs / "graphs" / "data" / "g3.rst").write_text(
+    (docs / "cfpq" / "data" / "g3.rst").write_text(
         ".. _g3:\n\ngamma\n=====\n\n"
         "- `x.tar.gz <https://cfpq-data.storage.yandexcloud.net/"
         "5.0.0/graph/alpha.tar.gz>`_\n"
@@ -64,7 +73,7 @@ def test_graph_to_category_duplicate_raises(tmp_path):
 
 def test_page_to_graph_missing_link_raises(tmp_path):
     docs = make_docs(tmp_path)
-    (docs / "graphs" / "data" / "g3.rst").write_text(".. _g3:\n\ngamma\n=====\n")
+    (docs / "cfpq" / "data" / "g3.rst").write_text(".. _g3:\n\ngamma\n=====\n")
     with pytest.raises(ValueError, match="no Yandex download link"):
         page_to_graph(docs)
 
@@ -73,35 +82,35 @@ ROWS = [
     {
         "graph": "alpha",
         "grammar": "a.cnf",
-        "category": "cat_a",
+        "category": "c_alias_analysis",
         "query_class": "cfpq",
         "num_reachable_pairs": 3,
     },
     {
         "graph": "alpha",
         "grammar": "b.cnf",
-        "category": "cat_a",
+        "category": "c_alias_analysis",
         "query_class": "cfpq",
         "num_reachable_pairs": None,
     },
     {
         "graph": "beta",
         "grammar": "a.cnf",
-        "category": "cat_a",
+        "category": "c_alias_analysis",
         "query_class": "cfpq",
         "num_reachable_pairs": 5,
     },
     {
         "graph": "beta",
         "grammar": "b.cnf",
-        "category": "cat_a",
+        "category": "c_alias_analysis",
         "query_class": "cfpq",
         "num_reachable_pairs": 9,
     },
     {
         "graph": "gamma",
         "grammar": "g.cnf",
-        "category": "cat_b",
+        "category": "rdf",
         "query_class": "cfpq",
         "num_reachable_pairs": 7,
     },
@@ -156,7 +165,7 @@ def test_render_tables_region_empty_category(tmp_path):
 RPQ_ROW = {
     "graph": "alpha",
     "grammar": "r.re",
-    "category": "cat_a",
+    "category": "c_alias_analysis",
     "query_class": "rpq",
     "num_reachable_pairs": 100,
 }
@@ -213,30 +222,23 @@ def test_update_reachable_pairs_page_missing_markers():
 
 def test_validation_problems_unknown_query_class():
     row = {**RPQ_ROW, "query_class": "x"}
-    problems = reachable_pairs_tables._validation_problems([row], {"alpha": "cat_a"})
+    problems = _validation_problems([row], {"alpha": "c_alias_analysis"})
     assert any("unknown query_class" in p for p in problems)
 
 
-def test_validation_problems_non_cfpq_row_needs_no_count_column(monkeypatch):
-    site_map = {"gamma": "cat_b"}
+def test_validation_problems_are_structural_only():
+    # The site-model validation does not check count columns (that is
+    # graph_tables._grammar_column_problems): even a cfpq row without a
+    # count column passes here.
+    site_map = {"gamma": "rdf"}
     row = {
         "graph": "gamma",
         "grammar": "reachability.re",
-        "category": "cat_b",
-        "query_class": "rpq",
+        "category": "rdf",
+        "query_class": "cfpq",
         "num_reachable_pairs": 1,
     }
-    # An rpq row has no count column yet — that is not a problem.
-    assert reachable_pairs_tables._validation_problems([row], site_map) == []
-    # The same row as cfpq must have a count column in its category.
-    monkeypatch.setitem(
-        reachable_pairs_tables.GRAMMAR_COLUMNS, "cat_b", [("g_col", "g.cnf")]
-    )
-    problems = reachable_pairs_tables._validation_problems(
-        [{**row, "query_class": "cfpq"}], site_map
-    )
-    assert len(problems) == 1
-    assert "no count column" in problems[0]
+    assert _validation_problems([row], site_map) == []
 
 
 def test_check_mode_on_the_real_repo_is_in_sync():

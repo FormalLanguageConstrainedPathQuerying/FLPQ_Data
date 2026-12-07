@@ -35,7 +35,7 @@ from typing import Optional, Sequence
 
 import requests
 from config import MAIN_FOLDER
-from reachable_pairs_tables import load_rows
+from site_model import load_rows
 
 from flpq_data.config import DATASET_VERSION
 from flpq_data.dataset.data import DATASET_URL

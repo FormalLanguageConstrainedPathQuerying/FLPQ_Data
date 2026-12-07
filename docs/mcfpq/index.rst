@@ -26,8 +26,7 @@ this section has no template pages.
 Applicable graphs
 -----------------
 
-Graphs from the shared :ref:`catalog <graphs>` that carry at least one MCFPQ
-query.
+Graphs that carry at least one MCFPQ query, grouped by category.
 
 .. applicable-graphs:begin
 

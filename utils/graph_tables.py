@@ -1,12 +1,12 @@
 """Render the per-category graph tables from the registry and the CSV.
 
-Every per-category page (``docs/graphs/<category>.rst``) carries one
+Every category page (``docs/<class>/<category>.rst``) carries one
 list-table with a row per graph of the category. Every cell of the table
 is machine-derivable, so the table is rendered — between the
 ``graph-table`` markers — instead of maintained by hand:
 
 - ``Graph`` — a ``:ref:`` to the graph's data page (the page mapping is
-  derived from the site, as in :mod:`reachable_pairs_tables`);
+  derived from the site, as in :mod:`site_model`);
 - ``Num Nodes``/``Num Edges``/``Size (MB)`` — from the registry
   (``flpq_data/dataset/registry.json``; the size is rendered from the
   exact ``size_bytes`` with the shared MB formatting of
@@ -35,13 +35,13 @@ import argparse
 import pathlib
 from typing import Optional, Sequence
 
-from reachable_pairs_tables import (
+from site_model import (
     DOCS_DIR,
-    GRAMMAR_COLUMNS,
     NOT_AVAILABLE,
     REACHABLE_PAIRS_CSV,
     _validation_problems,
     category_order,
+    category_page_path,
     display_path,
     graph_pages,
     graph_to_category,
@@ -56,7 +56,9 @@ from flpq_data.dataset.registry import GraphInfo, categories, graph_info, graph_
 __all__ = [
     "BEGIN_MARKER",
     "END_MARKER",
+    "GRAMMAR_COLUMNS",
     "render_category_table",
+    "_grammar_column_problems",
     "_registry_problems",
     "main",
 ]
@@ -65,6 +67,28 @@ __all__ = [
 #: page. Plain reST comments, so they do not render.
 BEGIN_MARKER = ".. graph-table:begin"
 END_MARKER = ".. graph-table:end"
+
+#: Per category, the ordered (column header, grammar file) pairs of the
+#: count columns of its graph table; a None grammar file means the per-graph
+#: ``<graph>.cnf``.
+GRAMMAR_COLUMNS: dict[str, list[tuple[str, Optional[str]]]] = {
+    "biological_uniprot": [("Reachable pairs", None)],
+    "c_alias_analysis": [("Reachable pairs", "c_alias.cnf")],
+    "context_sensitive_data_flow": [("Reachable pairs", "aa.cnf")],
+    "data_provenance": [("Reachable pairs", "prov_derivation.cnf")],
+    "field_sensitive_alias": [("Reachable pairs", "vf.cnf")],
+    "java_points_to": [("Reachable pairs", "java_points_to.cnf")],
+    "name_resolution": [("Reachable pairs", "name_resolution.cnf")],
+    "rdf": [
+        ("Reachable pairs / subClassOf", "nested_parentheses_subClassOf.cnf"),
+        ("Reachable pairs / subClassOf_type", "nested_parentheses_subClassOf_type.cnf"),
+        ("Reachable pairs / type", "nested_parentheses_type.cnf"),
+        (
+            "Reachable pairs / broaderTransitive",
+            "nested_parentheses_broaderTransitive.cnf",
+        ),
+    ],
+}
 
 #: Sentinel for a (graph, grammar) pair absent from the CSV (the grammar
 #: does not apply to the graph) — distinct from a present-but-None count.
@@ -93,11 +117,9 @@ def render_category_table(
     graphs : dict[str, GraphInfo]
         The category's registry records, graph name -> record.
     rows : list[dict]
-        The reachable-pairs CSV rows (see
-        :func:`reachable_pairs_tables.load_rows`).
+        The reachable-pairs CSV rows (see :func:`site_model.load_rows`).
     pages : dict[str, str]
-        Graph name -> data-page stem (see
-        :func:`reachable_pairs_tables.graph_pages`).
+        Graph name -> data-page stem (see :func:`site_model.graph_pages`).
 
     Examples
     --------
@@ -155,6 +177,42 @@ def render_category_table(
     return "\n".join(lines)
 
 
+def _grammar_has_column(
+    columns: list[tuple[str, Optional[str]]], graph: str, grammar: str
+) -> bool:
+    """Returns whether a (column header, grammar file) pair covers grammar.
+
+    A None grammar file means the per-graph ``<graph>.cnf``.
+    """
+    return any(
+        (g is None and grammar == f"{graph}.cnf") or g == grammar for _, g in columns
+    )
+
+
+def _grammar_column_problems(rows: list[dict]) -> list[str]:
+    """Returns the CFPQ rows with no count column in their category table.
+
+    The graph tables render CFPQ counts only, and every CFPQ row must be
+    covered by a ``GRAMMAR_COLUMNS`` entry of its category.
+    """
+    problems: list[str] = []
+    for row in rows:
+        if row["query_class"] != "cfpq":
+            continue
+        columns = GRAMMAR_COLUMNS.get(row["category"])
+        if columns is None:
+            problems.append(
+                f"CSV category {row['category']} has no count columns "
+                "in GRAMMAR_COLUMNS"
+            )
+        elif not _grammar_has_column(columns, row["graph"], row["grammar"]):
+            problems.append(
+                f"CSV row {row['graph']}/{row['grammar']} has no count column "
+                f"in category {row['category']}"
+            )
+    return problems
+
+
 def _registry_problems(rows: list[dict], site_map: dict[str, str]) -> list[str]:
     """Returns the registry/CSV/docs disagreements the renderer cannot account for.
 
@@ -162,8 +220,8 @@ def _registry_problems(rows: list[dict], site_map: dict[str, str]) -> list[str]:
     category) and carry at least one reachable-pairs row; every CSV row
     must name a registry graph; every docs category must have at least
     one registry graph. Together with
-    :func:`reachable_pairs_tables._validation_problems` (CSV vs docs),
-    the three sources are cross-checked pairwise.
+    :func:`site_model._validation_problems` (CSV vs docs), the three
+    sources are cross-checked pairwise.
     """
     problems: list[str] = []
     registry = categories()
@@ -204,7 +262,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Check or update the per-category graph tables "
-            "(docs/graphs/*.rst) against the registry and the "
+            "(docs/<class>/<category>.rst) against the registry and the "
             "reachable-pairs CSV."
         )
     )
@@ -227,7 +285,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     # Validation problems block any update (all-or-nothing, like
     # reachable_pairs_tables.py): a record the other sources cannot
     # account for must be fixed before anything is rewritten.
-    problems = _validation_problems(rows, site_map) + _registry_problems(rows, site_map)
+    problems = (
+        _validation_problems(rows, site_map)
+        + _grammar_column_problems(rows)
+        + _registry_problems(rows, site_map)
+    )
     if problems:
         print("\n".join(problems))
         print(f"FAILED: {len(problems)} problem(s).")
@@ -236,7 +298,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     registry = categories()
     updates: list[tuple[pathlib.Path, str, str]] = []
     for category in category_order(DOCS_DIR):
-        path = DOCS_DIR / "graphs" / f"{category}.rst"
+        path = category_page_path(DOCS_DIR, category)
         text = path.read_text(encoding="utf-8")
         graphs = {name: graph_info(name) for name in registry.get(category, [])}
         region = render_category_table(category, graphs, rows, pages)

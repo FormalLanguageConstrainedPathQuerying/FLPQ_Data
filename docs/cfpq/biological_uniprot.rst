@@ -14,7 +14,6 @@ nodes are biological entities and edges are the relations between them (e.g.
 as in `"Subgraph queries by context-free grammars" <https://researchportal.helsinki.fi/en/publications/subgraph-queries-by-context-free-grammars/>`_.
 
 .. toctree::
-   :hidden:
 
    data/unigraph_1
    data/unigraph_2

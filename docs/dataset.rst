@@ -19,10 +19,9 @@ data (:doc:`contributing_data`) and the archive file layout
 .. toctree::
    :maxdepth: 1
 
-   graphs/index
-   queries/cfpq/index
-   queries/rpq/index
-   queries/mcfpq/index
+   cfpq/index
+   rpq/index
+   mcfpq/index
    reachable_pairs
    contributing_data
    file_structure

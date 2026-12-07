@@ -6,23 +6,26 @@ from applicable_graphs import (
     END_MARKER,
     render_class_region,
 )
-from reachable_pairs_tables import load_rows, replace_marked_region
+from site_model import load_rows, replace_marked_region
 
 
 def make_docs(tmp_path: pathlib.Path) -> pathlib.Path:
     """A minimal docs tree: one real category with two graphs."""
     docs = tmp_path / "docs"
-    (docs / "graphs" / "data").mkdir(parents=True)
-    (docs / "graphs" / "index.rst").write_text(
-        ".. _graphs:\n\nGraphs\n******\n\n"
-        ".. toctree::\n   :maxdepth: 1\n\n   c_alias_analysis\n"
+    (docs / "cfpq" / "data").mkdir(parents=True)
+    (docs / "cfpq" / "index.rst").write_text(
+        ".. _cfpq_queries:\n\nCFPQ\n****\n\n.. toctree::\n\n   c_alias_analysis\n"
     )
-    (docs / "graphs" / "c_alias_analysis.rst").write_text(
+    (docs / "cfpq" / "c_alias_analysis.rst").write_text(
         ".. _graphs_c_alias_analysis:\n\nC alias analysis\n****************\n\n"
-        ".. toctree::\n   :hidden:\n\n   data/g1\n   data/g2\n"
+        ".. toctree::\n\n   data/g1\n   data/g2\n"
     )
+    # The other class index pages exist but list no categories.
+    for cls in ("rpq", "mcfpq"):
+        (docs / cls).mkdir()
+        (docs / cls / "index.rst").write_text(f".. _{cls}_queries:\n\n")
     for page, name in [("g1", "alpha"), ("g2", "beta")]:
-        (docs / "graphs" / "data" / f"{page}.rst").write_text(
+        (docs / "cfpq" / "data" / f"{page}.rst").write_text(
             f".. _{page}:\n\n{name}\n====\n\n"
             f"- `x.tar.gz <https://cfpq-data.storage.yandexcloud.net/"
             f"6.0.0/graph/{name}.tar.gz>`_\n"
@@ -33,12 +36,21 @@ def make_docs(tmp_path: pathlib.Path) -> pathlib.Path:
 def make_class_pages(docs: pathlib.Path) -> dict[str, pathlib.Path]:
     pages: dict[str, pathlib.Path] = {}
     for cls in ("cfpq", "rpq", "mcfpq"):
-        page = docs / "queries" / cls / "index.rst"
-        page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(
-            f".. _{cls}_queries:\n\n{cls.upper()}\n\n"
-            f"{BEGIN_MARKER}\nold\n{END_MARKER}\n"
-        )
+        page = docs / cls / "index.rst"
+        if cls == "cfpq":
+            # The cfpq index already exists (it lists the category); append
+            # the applicable-graphs region to it.
+            page.write_text(
+                page.read_text(encoding="utf-8")
+                + f"\n{BEGIN_MARKER}\nold\n{END_MARKER}\n",
+                encoding="utf-8",
+            )
+        else:
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(
+                f".. _{cls}_queries:\n\n{cls.upper()}\n\n"
+                f"{BEGIN_MARKER}\nold\n{END_MARKER}\n"
+            )
         pages[cls] = page
     return pages
 

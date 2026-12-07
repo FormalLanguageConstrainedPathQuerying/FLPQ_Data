@@ -14,7 +14,6 @@ relationships (friendship, marriage, parenthood, citizenship, location).
 Queries are regular path queries over those relations.
 
 .. toctree::
-   :hidden:
 
    data/pokec
    data/wikidata

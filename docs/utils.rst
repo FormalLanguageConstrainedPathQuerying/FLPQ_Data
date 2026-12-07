@@ -117,6 +117,28 @@ preserved; a row that already exists, or a category that disagrees with the
 graph's existing rows, is reported and nothing is written. ``--dry-run``
 prints the rows instead of writing them.
 
+.. _site_model:
+
+Site model
+----------
+
+``utils/site_model.py`` is the shared model of the docs site that the
+rendering tools (:ref:`reachable_pairs_tables`, :ref:`applicable_graphs`,
+:ref:`graph_tables`) build on: the query classes (``docs/<class>/index.rst``),
+their categories (``docs/<class>/<category>.rst``), and the per-graph data
+pages (``docs/<class>/data/<page>.rst``). Storage is one self-contained
+archive per graph; the class partition is presentation-only.
+
+The model is derived from the site itself rather than maintained: a toctree
+entry of a class index page is a category iff the registry knows it (this
+excludes non-category pages such as ``indexed_grammars``); a category page's
+toctree lists its data pages; and the archive name in a data page's download
+URL is the graph name (page titles are not reliable).
+
+The module provides the mappings (class → categories → data pages → graphs,
+and the inverses), the reachable-pairs CSV row loader, and the generic
+marker-region replacement helper behind every rendering tool.
+
 .. _reachable_pairs_tables:
 
 Reachable pair counts
@@ -204,7 +226,7 @@ rendered — between the ``graph-table`` markers — instead of edited:
   :ref:`reachable_pairs_tables`). A cell is a number (the count),
   ``not available`` (a pair without a computed value yet), or empty (the
   grammar does not apply to that graph) — the convention explained on the
-  :ref:`graphs` page.
+  :ref:`cfpq_queries` page.
 - the ``Graph`` cell is a ``:ref:`` to the graph's data page (the page
   mapping is derived from the site, as in :ref:`reachable_pairs_tables`).
 - the ``Download`` link is the archive name plus the dataset URL.

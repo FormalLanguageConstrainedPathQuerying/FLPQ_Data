@@ -13,7 +13,6 @@ distinguished by the struct field they occupy, so aliasing is tracked per
 field (the ``f_i`` family), as in `"Taming Transitive Redundancy for Context-Free Language Reachability" <https://dl.acm.org/doi/10.1145/3563343>`_.
 
 .. toctree::
-   :hidden:
 
    data/xz_field_sensitive_alias
    data/nab_field_sensitive_alias

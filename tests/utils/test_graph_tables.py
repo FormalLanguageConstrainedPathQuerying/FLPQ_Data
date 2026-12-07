@@ -4,6 +4,7 @@ import graph_tables
 from graph_tables import (
     BEGIN_MARKER,
     END_MARKER,
+    _grammar_column_problems,
     _registry_problems,
     render_category_table,
 )
@@ -176,20 +177,42 @@ def test_registry_problem_docs_category_without_registry_graphs(monkeypatch):
     assert any("docs category empty_cat has no registry graphs" in p for p in problems)
 
 
+def test_grammar_column_problem_cfpq_row_without_column(monkeypatch):
+    monkeypatch.setitem(graph_tables.GRAMMAR_COLUMNS, "c", [("col", "other.cnf")])
+    problems = _grammar_column_problems([_row("a", "g.cnf", "c", "cfpq", 1)])
+    assert len(problems) == 1
+    assert "no count column" in problems[0]
+
+
+def test_grammar_column_problem_category_without_columns():
+    # "c" is not a GRAMMAR_COLUMNS key: every cfpq row of the category is a
+    # problem.
+    problems = _grammar_column_problems([_row("a", "g.cnf", "c", "cfpq", 1)])
+    assert any("no count columns in GRAMMAR_COLUMNS" in p for p in problems)
+
+
+def test_grammar_column_problems_non_cfpq_row_needs_no_column(monkeypatch):
+    monkeypatch.setitem(graph_tables.GRAMMAR_COLUMNS, "c", [("col", "other.cnf")])
+    assert _grammar_column_problems([_row("a", "g.cnf", "c", "rpq", 1)]) == []
+
+
 def _make_docs(tmp_path: pathlib.Path) -> pathlib.Path:
     docs = tmp_path / "docs"
-    (docs / "graphs" / "data").mkdir(parents=True)
-    (docs / "graphs" / "index.rst").write_text(
-        ".. _graphs:\n\nGraphs\n******\n\n"
-        ".. toctree::\n   :maxdepth: 1\n\n   c_alias_analysis\n"
+    (docs / "cfpq" / "data").mkdir(parents=True)
+    (docs / "cfpq" / "index.rst").write_text(
+        ".. _cfpq_queries:\n\nCFPQ\n****\n\n.. toctree::\n\n   c_alias_analysis\n"
     )
-    (docs / "graphs" / "c_alias_analysis.rst").write_text(
+    (docs / "cfpq" / "c_alias_analysis.rst").write_text(
         ".. _graphs_c_alias_analysis:\n\nC alias analysis\n****************\n\n"
-        ".. toctree::\n   :hidden:\n\n   data/g1\n   data/g2\n\n"
+        ".. toctree::\n\n   data/g1\n   data/g2\n\n"
         f"{BEGIN_MARKER}\nold\n{END_MARKER}\n"
     )
+    # The other class index pages exist but list no categories.
+    for cls in ("rpq", "mcfpq"):
+        (docs / cls).mkdir()
+        (docs / cls / "index.rst").write_text(f".. _{cls}_queries:\n\n")
     for page, name in [("g1", "alpha"), ("g2", "beta")]:
-        (docs / "graphs" / "data" / f"{page}.rst").write_text(
+        (docs / "cfpq" / "data" / f"{page}.rst").write_text(
             f".. _{page}:\n\n{name}\n====\n\n"
             f"- `x.tar.gz <{DATASET_URL}{name}.tar.gz>`_\n"
         )
@@ -225,7 +248,7 @@ def test_main_check_update_check(tmp_path, monkeypatch, capsys):
         }[name],
     )
 
-    page = docs / "graphs" / "c_alias_analysis.rst"
+    page = docs / "cfpq" / "c_alias_analysis.rst"
 
     # Out of sync (the region still says "old") -> exit 1.
     assert graph_tables.main([]) == 1
@@ -249,9 +272,9 @@ def test_main_check_update_check(tmp_path, monkeypatch, capsys):
 def test_main_missing_marker(tmp_path, monkeypatch, capsys):
     docs = _make_docs(tmp_path)
     # Keep the toctree (so the site maps resolve) but drop the markers.
-    (docs / "graphs" / "c_alias_analysis.rst").write_text(
+    (docs / "cfpq" / "c_alias_analysis.rst").write_text(
         ".. _graphs_c_alias_analysis:\n\nC alias analysis\n****************\n\n"
-        ".. toctree::\n   :hidden:\n\n   data/g1\n   data/g2\n\n"
+        ".. toctree::\n\n   data/g1\n   data/g2\n\n"
         "no markers here\n",
         encoding="utf-8",
     )

@@ -32,7 +32,7 @@ from migrate_gdrive_to_s3 import (
     DriveDownloadError,
     download_from_drive,
 )
-from reachable_pairs_tables import load_rows
+from site_model import load_rows
 
 from flpq_data.tools.check_archive_structure import (
     QUERY_CLASSES,

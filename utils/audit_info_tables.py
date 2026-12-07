@@ -1,13 +1,13 @@
 """Audit the per-graph docs pages for Info-table field consistency.
 
-Each page under ``docs/graphs/data/`` has an ``Info`` list-table whose rows
-are ``(field, value)`` pairs. This tool reports which field labels appear and
-groups the pages by their exact set of fields, so that inconsistent tables can
-be normalized.
+Each page under the per-class data dirs (``docs/<class>/data/``) has an
+``Info`` list-table whose rows are ``(field, value)`` pairs. This tool
+reports which field labels appear and groups the pages by their exact set of
+fields, so that inconsistent tables can be normalized.
 
 Usage::
 
-    python utils/audit_info_tables.py [--dir docs/graphs/data]
+    python utils/audit_info_tables.py [--dir DIR [DIR ...]]
 """
 
 import argparse
@@ -85,7 +85,10 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         description="Report the Info-table field labels of the per-graph docs pages."
     )
     parser.add_argument(
-        "--dir", default="docs/graphs/data", help="directory of per-graph .rst pages"
+        "--dir",
+        nargs="+",
+        default=["docs/cfpq/data", "docs/rpq/data"],
+        help="directories of per-graph .rst pages",
     )
     args = parser.parse_args(argv)
 
@@ -93,15 +96,16 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     by_shape: dict = defaultdict(list)
     field_counts: Counter = Counter()
 
-    for path in sorted(pathlib.Path(args.dir).glob("*.rst")):
-        fields = info_fields(path.read_text(encoding="utf-8"))
-        shape = tuple(fields)
-        shapes[shape] += 1
-        by_shape[shape].append(path.name)
-        field_counts.update(fields)
+    for directory in args.dir:
+        for path in sorted(pathlib.Path(directory).glob("*.rst")):
+            fields = info_fields(path.read_text(encoding="utf-8"))
+            shape = tuple(fields)
+            shapes[shape] += 1
+            by_shape[shape].append(path.name)
+            field_counts.update(fields)
 
     total = sum(shapes.values())
-    print(f"Audited {total} pages in {args.dir}\n")
+    print(f"Audited {total} pages in {', '.join(args.dir)}\n")
 
     print("Field label counts:")
     for field, count in field_counts.most_common():

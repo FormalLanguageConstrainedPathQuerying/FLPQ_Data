@@ -14,7 +14,6 @@ Nodes are program entities and edges are the aliasing and flow relations
 discovered for each program.
 
 .. toctree::
-   :hidden:
 
    data/wc
    data/bzip

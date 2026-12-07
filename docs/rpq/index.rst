@@ -17,11 +17,14 @@ per graph inside the self-contained graph archive under ``queries/rpq/`` (see
 graph catalog is shared across all query classes — the "Applicable graphs"
 list below cross-links the per-graph pages without duplicating them.
 
+.. toctree::
+
+   social_networks
+
 Applicable graphs
 -----------------
 
-Graphs from the shared :ref:`catalog <graphs>` that carry at least one RPQ
-query.
+Graphs that carry at least one RPQ query, grouped by category.
 
 .. applicable-graphs:begin
 

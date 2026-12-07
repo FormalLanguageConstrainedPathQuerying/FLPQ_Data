@@ -13,7 +13,6 @@ through the program under a calling context (the ``call_i`` / ``ret_i``
 families), as in `"Taming Transitive Redundancy for Context-Free Language Reachability" <https://dl.acm.org/doi/10.1145/3563343>`_.
 
 .. toctree::
-   :hidden:
 
    data/xz
    data/nab

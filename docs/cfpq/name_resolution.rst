@@ -14,7 +14,6 @@ stack-graph transitions (push, pop, branch, epsilon) that carry names through
 scopes.
 
 .. toctree::
-   :hidden:
 
    data/name_resolution_jiaozi
    data/name_resolution_jsonpath

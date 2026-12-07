@@ -202,10 +202,10 @@ html_theme = "pydata_sphinx_theme"
 #
 html_theme_options = {
     "collapse_navigation": True,
-    # 3 levels: section (Dataset) -> category (C alias analysis) -> graph page.
-    # With the Dataset wrapper section, graph pages sit one level deeper than
-    # before; depth 3 keeps them directly reachable in the sidebar.
-    "navigation_depth": 3,
+    # 4 levels: section (Dataset) -> class (CFPQ) -> category (C alias
+    # analysis) -> graph page; depth 4 keeps the graph pages directly
+    # reachable in the sidebar.
+    "navigation_depth": 4,
     "show_prev_next": False,
     "icon_links": [
         {

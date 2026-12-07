@@ -15,7 +15,6 @@ calls, returns); reversed edges are auto-generated from the forward edges and
 are not stored (see :ref:`file_structure`).
 
 .. toctree::
-   :hidden:
 
    data/gson
    data/sunflow

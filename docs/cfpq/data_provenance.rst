@@ -13,7 +13,6 @@ Python projects, following the W3C PROV model (``Entity``, ``Activity``,
 ``wasDerivedFrom``) as studied in `"Understanding Data Science Lifecycle Provenance via Graph Segmentation and Summarization" <https://ieeexplore.ieee.org/document/8731467>`_.
 
 .. toctree::
-   :hidden:
 
    data/provenance_sampleproject
    data/provenance_wikipedia_provenance

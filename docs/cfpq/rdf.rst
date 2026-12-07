@@ -13,7 +13,6 @@ resources and edges are predicates; they support studying context-free path
 queries over RDF as in `"Context-Free Path Queries on RDF Graphs" <https://arxiv.org/abs/1506.00743>`_.
 
 .. toctree::
-   :hidden:
 
    data/generations
    data/travel
