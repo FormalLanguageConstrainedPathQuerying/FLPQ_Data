@@ -95,9 +95,14 @@ def test_page_to_graph_missing_link_raises(tmp_path):
         page_to_graph(docs)
 
 
-def test_display_path():
-    assert display_path(MAIN_FOLDER / "docs" / "x.rst") == "docs/x.rst"
-    assert display_path(pathlib.Path("/tmp/x.rst")) == "/tmp/x.rst"
+def test_display_path(tmp_path):
+    # A path under the repo root is shown relative to it (separator-agnostic
+    # comparison: str(Path) is platform-native).
+    rel = display_path(MAIN_FOLDER / "docs" / "x.rst")
+    assert pathlib.PurePath(rel) == pathlib.PurePath("docs") / "x.rst"
+    # A path outside the repo is shown as-is.
+    outside = tmp_path / "x.rst"
+    assert display_path(outside) == str(outside)
 
 
 def test_load_rows_parses_query_class(tmp_path):
