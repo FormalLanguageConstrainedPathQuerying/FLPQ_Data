@@ -14,4 +14,5 @@ Multiple context-free queries
 .. toctree::
    :maxdepth: 1
 
+   mcfpq_generators
    mcfpq_readwrite
