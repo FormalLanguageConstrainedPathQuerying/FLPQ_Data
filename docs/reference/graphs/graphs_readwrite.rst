@@ -17,5 +17,6 @@ Reading and writing graphs
 
     graph
     txt
+    dot
     rdf
     mtx

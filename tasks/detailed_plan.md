@@ -13,13 +13,13 @@
 
 ## Subtasks
 
-- [done] **S1. MCFG generator (unify with CFL generators)** (commit: pending)
+- [done] **S1. MCFG generator (unify with CFL generators)** (commit: 33ce322)
   - Add `flpq_data/queries/mcfpq/generators/interleaved_dyck_grammar.py` with `g_d_plus_mcfg(d, paren_types, bracket_types, *, start_symbol="S") -> MCFG` producing the `G_d^+` grammar (d in {1,2}) matching the artifact/paper rules; labels passed as typed pairs like `dyck_grammar`.
   - Export via `mcfpq/generators/__init__.py` and `mcfpq/__init__.py`.
   - Tests: `tests/queries/mcfpq/generators/test_interleaved_dyck_grammar.py` (dimension/rank/start, terminals match input, round-trip via `mcfg_to_text/from_text`, validates, deterministic). Doctest example.
   - DoD: new tests pass; generator covers d=1,2.
 
-- [ ] **S2. Dot->MTX conversion helper**
+- [done] **S2. Dot->MTX conversion helper**
   - Add a small reusable utility (prefer `utils/` script or `flpq_data/graphs/readwrite` helper consistent with existing layout) that parses the taint `.dot` (`SRC->DST[label="op--N"]`), remaps node ids to contiguous 0-based ids in first-seen order (deterministic), renames labels `op--N->op_N` (`cp/ob/cb` likewise), writes `graph/<label>.mtx` (Boolean pattern, common dims).
   - Tests for parsing/remap/rename/dedup.
   - DoD: reproduces node/edge/label counts for sample graphs (e.g. loozfon 152/323).
