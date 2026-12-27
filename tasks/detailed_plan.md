@@ -19,7 +19,7 @@
   - Tests: `tests/queries/mcfpq/generators/test_interleaved_dyck_grammar.py` (dimension/rank/start, terminals match input, round-trip via `mcfg_to_text/from_text`, validates, deterministic). Doctest example.
   - DoD: new tests pass; generator covers d=1,2.
 
-- [done] **S2. Dot->MTX conversion helper**
+- [done] **S2. Dot->MTX conversion helper** (commit: f902b04)
   - Add a small reusable utility (prefer `utils/` script or `flpq_data/graphs/readwrite` helper consistent with existing layout) that parses the taint `.dot` (`SRC->DST[label="op--N"]`), remaps node ids to contiguous 0-based ids in first-seen order (deterministic), renames labels `op--N->op_N` (`cp/ob/cb` likewise), writes `graph/<label>.mtx` (Boolean pattern, common dims).
   - Tests for parsing/remap/rename/dedup.
   - DoD: reproduces node/edge/label counts for sample graphs (e.g. loozfon 152/323).

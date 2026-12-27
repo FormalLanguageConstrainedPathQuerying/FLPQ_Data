@@ -10,6 +10,7 @@ __all__ = [
     "iter_edges_from_dot",
     "normalize_taint_label",
     "iter_normalized_edges",
+    "mtx_dir_from_dot",
 ]
 
 _EDGE_LINE = re.compile(r'\s*(\d+)\s*->\s*(\d+)\s*\[label="([^"]+)"\]')
