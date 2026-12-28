@@ -6,7 +6,11 @@ atom,nested_parentheses_subClassOf.cnf,rdf,cfpq,2
 atom,nested_parentheses_subClassOf_type.cnf,rdf,cfpq,6
 atom,nested_parentheses_type.cnf,rdf,cfpq,4
 avrora,java_points_to.cnf,java_points_to,cfpq,21532
+backflash,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,2625
+backflash,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,2625
 batik,java_points_to.cnf,java_points_to,cfpq,45968
+batterydoc,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,2804
+batterydoc,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,2839
 biomedical,nested_parentheses_subClassOf.cnf,rdf,cfpq,43
 biomedical,nested_parentheses_subClassOf_type.cnf,rdf,cfpq,47
 biomedical,nested_parentheses_type.cnf,rdf,cfpq,4
@@ -24,6 +28,8 @@ core,nested_parentheses_type.cnf,rdf,cfpq,61
 crypto,c_alias.cnf,c_alias_analysis,cfpq,5428237
 django,prov_derivation.cnf,data_provenance,cfpq,615946
 drivers,c_alias.cnf,c_alias_analysis,cfpq,18825025
+droidkongfu,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,2906
+droidkongfu,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,3361
 eclass,nested_parentheses_subClassOf.cnf,rdf,cfpq,90988
 eclass,nested_parentheses_subClassOf_type.cnf,rdf,cfpq,90994
 eclass,nested_parentheses_type.cnf,rdf,cfpq,6
@@ -32,6 +38,12 @@ enzyme,nested_parentheses_broaderTransitive.cnf,rdf,cfpq,14267542
 enzyme,nested_parentheses_subClassOf.cnf,rdf,cfpq,394
 enzyme,nested_parentheses_subClassOf_type.cnf,rdf,cfpq,396
 enzyme,nested_parentheses_type.cnf,rdf,cfpq,3
+fakebanker,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,249
+fakebanker,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,251
+fakedaum,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,1132
+fakedaum,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,2276
+faketaobao,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,57
+faketaobao,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,59
 fastapi,prov_derivation.cnf,data_provenance,cfpq,8814
 flask,prov_derivation.cnf,data_provenance,cfpq,8062
 foaf,nested_parentheses_subClassOf.cnf,rdf,cfpq,7
@@ -68,6 +80,8 @@ itsdangerous,prov_derivation.cnf,data_provenance,cfpq,2912
 jackson,java_points_to.cnf,java_points_to,cfpq,3108775
 jiaozi,name_resolution.cnf,name_resolution,cfpq,14435
 jinja,prov_derivation.cnf,data_provenance,cfpq,7436
+jollyserv,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,155
+jollyserv,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,164
 jsonpath,name_resolution.cnf,name_resolution,cfpq,59764
 junit5,java_points_to.cnf,java_points_to,cfpq,129598
 jython,java_points_to.cnf,java_points_to,cfpq,561720
@@ -76,6 +90,8 @@ leela,aa.cnf,context_sensitive_data_flow,cfpq,662466
 leela_field_sensitive_alias,vf.cnf,field_sensitive_alias,cfpq,3968276
 lib,c_alias.cnf,c_alias_analysis,cfpq,5276303
 libgdx,name_resolution.cnf,name_resolution,cfpq,
+loozfon,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,76
+loozfon,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,93
 ls,c_alias.cnf,c_alias_analysis,cfpq,854
 luindex,java_points_to.cnf,java_points_to,cfpq,9677
 lusearch,java_points_to.cnf,java_points_to,cfpq,9242
@@ -108,8 +124,12 @@ povray,aa.cnf,context_sensitive_data_flow,cfpq,34599413
 povray_field_sensitive_alias,vf.cnf,field_sensitive_alias,cfpq,27219043
 pr,c_alias.cnf,c_alias_analysis,cfpq,385
 requests,prov_derivation.cnf,data_provenance,cfpq,2524
+roidsec,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,12284
+roidsec,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,13052
 sampleproject,prov_derivation.cnf,data_provenance,cfpq,342
 scikit-learn,prov_derivation.cnf,data_provenance,cfpq,217728
+scipiex,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,1699
+scipiex,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,2115
 security,c_alias.cnf,c_alias_analysis,cfpq,5593387
 shattered_pixel_dungeon,name_resolution.cnf,name_resolution,cfpq,971998
 skos,nested_parentheses_subClassOf.cnf,rdf,cfpq,1
@@ -144,6 +164,8 @@ unigraph_9,unigraph_9.cnf,biological_uniprot,cfpq,
 univ,nested_parentheses_subClassOf.cnf,rdf,cfpq,17
 univ,nested_parentheses_subClassOf_type.cnf,rdf,cfpq,25
 univ,nested_parentheses_type.cnf,rdf,cfpq,6
+uranai,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,143
+uranai,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,143
 wc,c_alias.cnf,c_alias_analysis,cfpq,156
 wikidata,1.re,social_networks,rpq,22842638
 wikidata,10.re,social_networks,rpq,10954697
@@ -305,4 +327,6 @@ yago2s,6.re,social_networks,rpq,0
 yago2s,7.re,social_networks,rpq,88062
 yago2s,8.re,social_networks,rpq,12249
 yago2s,9.re,social_networks,rpq,369903
+zertsecurity,g1_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,779
+zertsecurity,g2_plus.mcfg,taint_analysis_interleaved_dyck,mcfpq,794
 zulip,prov_derivation.cnf,data_provenance,cfpq,209908

@@ -111,6 +111,32 @@
         }
       ]
     },
+    "backflash": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 544,
+      "num_edges": 2048,
+      "size_mb": 0.029,
+      "size_bytes": 28687,
+      "sha256": "680f1c342f004377b86f8a3b08324b0d8516fee55619c78f9184b612a12aae65",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        }
+      ]
+    },
     "batik": {
       "category": "java_points_to",
       "num_nodes": 60175,
@@ -127,6 +153,32 @@
             "rsm"
           ],
           "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+        }
+      ]
+    },
+    "batterydoc": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 1674,
+      "num_edges": 4790,
+      "size_mb": 0.078,
+      "size_bytes": 78277,
+      "sha256": "765dd8c4c4d7b86fbb42b67bcafa976615d5670f97c8d59316920f7c44ec13e3",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -406,6 +458,32 @@
         }
       ]
     },
+    "droidkongfu": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 734,
+      "num_edges": 1983,
+      "size_mb": 0.042,
+      "size_bytes": 42488,
+      "sha256": "95025bc10493fa7684889fcae362c690899d2c4dc18612b3cb1a55fada25628a",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        }
+      ]
+    },
     "eclass": {
       "category": "rdf",
       "num_nodes": 239111,
@@ -500,6 +578,84 @@
             "cnf"
           ],
           "description": "Nested-parentheses paths over the `type` edge."
+        }
+      ]
+    },
+    "fakebanker": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 434,
+      "num_edges": 1103,
+      "size_mb": 0.015,
+      "size_bytes": 15207,
+      "sha256": "f11c2aede3f2a26e66498e48a470aed71521cc0dba7a32b7928867acc615b5a6",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        }
+      ]
+    },
+    "fakedaum": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 1144,
+      "num_edges": 2603,
+      "size_mb": 0.043,
+      "size_bytes": 43483,
+      "sha256": "6b1fed5bd39e98b1e0783cb5ad6f43cd29bdea1c56afc900a235c73f923cfbb8",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        }
+      ]
+    },
+    "faketaobao": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 222,
+      "num_edges": 450,
+      "size_mb": 0.008,
+      "size_bytes": 8303,
+      "sha256": "827bab1591b4b56009d59f7b63577a3de39c08f90fb2be6aa1b5c2ec1afbe96d",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -1038,6 +1194,32 @@
         }
       ]
     },
+    "jollyserv": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 488,
+      "num_edges": 998,
+      "size_mb": 0.017,
+      "size_bytes": 17443,
+      "sha256": "a98ca17d101efae82b3cee49ef23285599943ad59a80eb1d6d510e36cac450f9",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        }
+      ]
+    },
     "jsonpath": {
       "category": "name_resolution",
       "num_nodes": 185421,
@@ -1185,6 +1367,32 @@
             "cnf"
           ],
           "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions)."
+        }
+      ]
+    },
+    "loozfon": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 152,
+      "num_edges": 323,
+      "size_mb": 0.007,
+      "size_bytes": 6740,
+      "sha256": "a4840fa9193b307d958d49fea924ced5ac26a8d794ab5b5fe37b5db8399eca43",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -1727,6 +1935,32 @@
         }
       ]
     },
+    "roidsec": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 553,
+      "num_edges": 2026,
+      "size_mb": 0.086,
+      "size_bytes": 85762,
+      "sha256": "93f11802468a5b9051259e122fd7d14a4a6e508b5013fd421e982e7427597815",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        }
+      ]
+    },
     "sampleproject": {
       "category": "data_provenance",
       "num_nodes": 148,
@@ -1760,6 +1994,32 @@
             "cnf"
           ],
           "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
+        }
+      ]
+    },
+    "scipiex": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 1809,
+      "num_edges": 5820,
+      "size_mb": 0.09,
+      "size_bytes": 90313,
+      "sha256": "04e4b2409a2ea4f638cc4b75183ab5a4517028f6c3e7823f2cca693005dba65d",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -2283,6 +2543,32 @@
             "cnf"
           ],
           "description": "Nested-parentheses paths over the `type` edge."
+        }
+      ]
+    },
+    "uranai": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 568,
+      "num_edges": 1246,
+      "size_mb": 0.019,
+      "size_bytes": 18694,
+      "sha256": "786e46d21ea62205312b5d496dd5d0212430d1ff066587ac1553da968b077288",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -3829,6 +4115,32 @@
             "rsm"
           ],
           "description": "Language: `isCitizenOf \u00b7 dealsWith\u207a \u00b7 hasCapital\u207a`. Reference result: 369,903 pairs."
+        }
+      ]
+    },
+    "zertsecurity": {
+      "category": "taint_analysis_interleaved_dyck",
+      "num_nodes": 281,
+      "num_edges": 710,
+      "size_mb": 0.013,
+      "size_bytes": 13034,
+      "sha256": "0bd45b0c148b056674700c8239382ce47eb2d1dff620115d063eaf9c27b1640d",
+      "queries": [
+        {
+          "class": "mcfpq",
+          "name": "g1_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+        },
+        {
+          "class": "mcfpq",
+          "name": "g2_plus",
+          "representations": [
+            "mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },

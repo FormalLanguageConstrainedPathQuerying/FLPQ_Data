@@ -112,7 +112,7 @@ def graph_names() -> list[str]:
     --------
     >>> from flpq_data import *
     >>> len(graph_names())
-    116
+    128
     >>> graph_names()[0]
     'airflow'
 

@@ -75,7 +75,7 @@ def test_csv_exists():
 
 def test_total_count():
     rows = reachable_pairs()
-    assert len(rows) == 307
+    assert len(rows) == 331
 
 
 def test_all_rows_have_keys():
@@ -90,11 +90,12 @@ def test_all_rows_have_keys():
 
 
 def test_query_class_values():
-    assert {r["query_class"] for r in reachable_pairs()} == {"cfpq", "rpq"}
+    assert {r["query_class"] for r in reachable_pairs()} == {"cfpq", "mcfpq", "rpq"}
 
 
 def test_query_class_filter():
     assert len(reachable_pairs(query_class="cfpq")) == 155
+    assert len(reachable_pairs(query_class="mcfpq")) == 24
     rpq = reachable_pairs(query_class="rpq")
     assert len(rpq) == 152
     assert {r["graph"] for r in rpq} == {"pokec", "wikidata", "yago2s"}
@@ -115,6 +116,7 @@ CATEGORIES = {
     "name_resolution": 4,
     "rdf": 62,
     "social_networks": 152,
+    "taint_analysis_interleaved_dyck": 24,
 }
 
 
@@ -143,7 +145,7 @@ def test_available_and_unavailable():
     rows = reachable_pairs()
     available = [r for r in rows if r["num_reachable_pairs"] is not None]
     unavailable = [r for r in rows if r["num_reachable_pairs"] is None]
-    assert len(available) == 303
+    assert len(available) == 327
     assert len(unavailable) == 4
     # Spot checks: a computed pair and a stubbed one.
     by_pair = {(r["graph"], r["grammar"]): r for r in rows}
