@@ -216,6 +216,46 @@ def test_grammar_column_problems_non_cfpq_row_needs_no_column(monkeypatch):
     assert _grammar_column_problems([_row("a", "g.cnf", "c", "rpq", 1)]) == []
 
 
+def test_grammar_column_problem_mcfpq_row_without_column(monkeypatch):
+    monkeypatch.setitem(graph_tables.GRAMMAR_COLUMNS, "c", [("col", "other.cnf")])
+    problems = _grammar_column_problems([_row("a", "g.mcfg", "c", "mcfpq", 1)])
+    assert len(problems) == 1
+    assert "no count column" in problems[0]
+
+
+def test_render_category_table_mcfpq_columns(monkeypatch):
+    monkeypatch.setitem(
+        graph_tables.GRAMMAR_COLUMNS,
+        "c",
+        [
+            ("Reachable pairs / G_1^+", "g1_plus.mcfg"),
+            ("Reachable pairs / G_2^+", "g2_plus.mcfg"),
+        ],
+    )
+    graphs = {"a": _info("a", "c", 3, 4, 3_000)}
+    rows = [
+        _row("a", "g1_plus.mcfg", "c", "mcfpq", 10),
+        _row("a", "g2_plus.mcfg", "c", "mcfpq", 12),
+    ]
+    lines = render_category_table("c", graphs, rows, {"a": "page_a"}).splitlines()
+    assert lines[2:8] == [
+        "   * - Graph",
+        "     - Num Nodes",
+        "     - Num Edges",
+        "     - Reachable pairs / G_1^+",
+        "     - Reachable pairs / G_2^+",
+        "     - Size (MB)",
+    ]
+    assert lines[9:15] == [
+        "   * - :ref:`page_a`",
+        "     - 3",
+        "     - 4",
+        "     - 10",
+        "     - 12",
+        "     - 0.003",
+    ]
+
+
 def _make_docs(tmp_path: pathlib.Path) -> pathlib.Path:
     docs = tmp_path / "docs"
     (docs / "cfpq" / "data").mkdir(parents=True)

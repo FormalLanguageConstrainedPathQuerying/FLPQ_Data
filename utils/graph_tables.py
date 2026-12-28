@@ -13,8 +13,8 @@ is machine-derivable, so the table is rendered — between the
   exact ``size_bytes`` with the shared MB formatting of
   ``utils/sizes.py``);
 - the ``Reachable pairs`` count columns — from
-  ``flpq_data/dataset/reachable_pairs.csv`` (CFPQ rows only; the
-  (column, grammar) pairs per category are ``GRAMMAR_COLUMNS``);
+  ``flpq_data/dataset/reachable_pairs.csv`` (the (column, grammar) pairs per
+  category are ``GRAMMAR_COLUMNS``);
 - ``Download`` — the archive name plus the dataset URL.
 
 Rows are sorted by (num_nodes, name).
@@ -105,6 +105,10 @@ GRAMMAR_COLUMNS: dict[str, list[tuple[str, Optional[str]]]] = {
             "nested_parentheses_broaderTransitive.cnf",
         ),
     ],
+    "taint_analysis_interleaved_dyck": [
+        ("Reachable pairs / G_1^+", "g1_plus.mcfg"),
+        ("Reachable pairs / G_2^+", "g2_plus.mcfg"),
+    ],
 }
 
 #: Sentinel for a (graph, grammar) pair absent from the CSV (the grammar
@@ -123,9 +127,9 @@ def render_category_table(
     One row per graph of ``graphs`` (the category's registry records),
     sorted by (num_nodes, name). The count columns are
     ``GRAMMAR_COLUMNS[category]`` (none when the category is absent): a
-    cell is the CFPQ count of the (graph, grammar) pair,
-    ``not available`` when the pair exists with no computed value yet, or
-    empty when the grammar does not apply to the graph.
+    cell is the count of the (graph, grammar) pair, ``not available`` when
+    the pair exists with no computed value yet, or empty when the grammar
+    does not apply to the graph.
 
     Parameters
     ----------
@@ -163,9 +167,7 @@ def render_category_table(
     """
     columns = GRAMMAR_COLUMNS.get(category, [])
     by_pair: dict[tuple[str, str], Optional[int]] = {
-        (r["graph"], r["grammar"]): r["num_reachable_pairs"]
-        for r in rows
-        if r["query_class"] == "cfpq"
+        (r["graph"], r["grammar"]): r["num_reachable_pairs"] for r in rows
     }
     lines = [".. list-table::", ""]
     header = (
@@ -246,14 +248,14 @@ def _grammar_has_column(
 
 
 def _grammar_column_problems(rows: list[dict]) -> list[str]:
-    """Returns the CFPQ rows with no count column in their category table.
+    """Returns the CFPQ/MCFPQ rows with no count column in their category table.
 
-    The graph tables render CFPQ counts only, and every CFPQ row must be
+    The graph tables render CFPQ and MCFPQ counts, and every such row must be
     covered by a ``GRAMMAR_COLUMNS`` entry of its category.
     """
     problems: list[str] = []
     for row in rows:
-        if row["query_class"] != "cfpq":
+        if row["query_class"] not in {"cfpq", "mcfpq"}:
             continue
         columns = GRAMMAR_COLUMNS.get(row["category"])
         if columns is None:

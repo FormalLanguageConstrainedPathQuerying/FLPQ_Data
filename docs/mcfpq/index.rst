@@ -18,5 +18,36 @@ one, so reachable pairs are defined exactly as for CFPQ.
 MCFG templates are stored in the ``.mcfg`` Datalog-like format, documented in
 the :ref:`FLPQ design <flpq>` and read by
 :obj:`mcfg_from_text <flpq_data.queries.mcfpq.readwrite.mcfg.mcfg_from_text>`.
-No MCFG templates have been added yet; they arrive together with the data, so
-this section has no template pages.
+
+Categories
+----------
+
+.. categories-summary:begin
+
+.. list-table::
+   :header-rows: 1
+
+   * - Category
+     - Graphs
+   * - :ref:`graphs_taint_analysis_interleaved_dyck`
+     - 12
+
+.. categories-summary:end
+
+The per-category tables are machine-rendered from the registry and the
+reachable-pairs CSV (:ref:`graph_tables`), so no cell is maintained by hand.
+Each table includes one count column per grammar language applicable to that
+category, each headed ``Reachable pairs`` (or
+``Reachable pairs / <grammar>`` in categories with several languages). Each
+cell shows the number of vertex pairs reachable with respect to the
+respective language. A cell reading "not available" means the value has not
+been computed yet; an empty cell means the grammar does not apply to that
+graph. Each table also has a ``Size (MB)`` column: the download size of the
+graph's archive, in megabytes. ``Num Edges`` counts stored edges only.
+
+The canonical grammar behind each column is documented once on the
+respective category page, in its "Canonical grammars" section.
+
+.. toctree::
+
+   taint_analysis_interleaved_dyck

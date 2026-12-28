@@ -12,8 +12,8 @@ Statistics`` — instead of maintained by hand:
   recorded by :mod:`generate_registry`; Markdown inline-code spans in it
   are converted to reST literal text);
 - ``Canonical grammar`` — a ``:ref:`` to the category page (whose
-  "Canonical grammars" section documents the grammar) for CFPQ queries,
-  ``—`` otherwise;
+  "Canonical grammars" section documents the grammar) for CFPQ and MCFPQ
+  queries, ``—`` otherwise;
 - ``Reachable pairs`` — from
   ``flpq_data/dataset/reachable_pairs.csv`` (the row whose ``grammar``
   stem is the query name): the count, ``not available`` when the row
@@ -159,7 +159,7 @@ def render_queries_section(info: GraphInfo, by_query: dict) -> str:
             count = NOT_AVAILABLE
         else:
             count = str(value)
-        if query.query_class == "cfpq":
+        if query.query_class in {"cfpq", "mcfpq"}:
             canonical = f":ref:`graphs_{info.category}`"
         else:
             canonical = "—"

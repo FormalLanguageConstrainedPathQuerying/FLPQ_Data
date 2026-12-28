@@ -84,6 +84,23 @@ def test_render_queries_section():
     ]
 
 
+def test_render_queries_section_mcfpq_canonical_grammar():
+    info = _info(
+        "alpha",
+        "taint_analysis_interleaved_dyck",
+        (_q("mcfpq", "g1_plus", ("mcfg",), "Interleaved Dyck."),),
+    )
+    lines = render_queries_section(info, {("alpha", "g1_plus"): 42}).splitlines()
+    i = lines.index("   * - g1_plus")
+    assert lines[i + 1 : i + 6] == [
+        "     - mcfpq",
+        "     - Interleaved Dyck.",
+        "     - mcfg",
+        "     - :ref:`graphs_taint_analysis_interleaved_dyck`",
+        "     - 42",
+    ]
+
+
 def test_render_queries_section_escapes_markdown_code_spans():
     info = _info(
         "alpha",
