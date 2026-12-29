@@ -1,4 +1,4 @@
-.. _yago2s:
+.. _rpq_yago2s:
 
 yago2s
 ======

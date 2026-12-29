@@ -29,7 +29,7 @@ Info
        `MillenniumDB Path Query Challenge <https://ceur-ws.org/Vol-3409/paper13.pdf>`_
        (`repository <https://github.com/MillenniumDB/path-query-challenge>`_);
        `Time- and Space-Efficient Regular Path Queries <https://aidanhogan.com/docs/ring-graph-rpq.pdf>`_
-       (`repository <https://github.com/adriangbrandon/Ring-RPQ>`_)
+       (`repository <https://github.com/adriangbrandon/Ring-RPQ>`__)
    * - License
      - Source graph: CC BY 4.0 as displayed on Figshare; MillenniumDB queries
        (``rpq/1``-``rpq/23``): CC BY 4.0; Ring-RPQ queries (``rpq/24``-``rpq/112``):

@@ -146,7 +146,7 @@ linkcheck_retries = 5
 # 30 is below sphinx's initial 60-second delay, so such a link fails at the
 # first attempt; 120 gives two back-off rounds (~3 minutes) before a
 # persistent rate limit reports broken.
-linkcheck_rate_limit_timeout = 120
+linkcheck_rate_limit_timeout = 120.0
 
 # The suffix(es) of source filenames.
 # You can specify multiple suffix as a list of string:
