@@ -1,4 +1,4 @@
-.. _rpq_yago2s:
+.. _yago2s:
 
 yago2s
 ======
@@ -18,7 +18,7 @@ Info
    * - Direct download
      - `.tar.gz <https://cfpq-data.storage.yandexcloud.net/6.0.0/graph/yago2s.tar.gz>`_
    * - Source
-     - `YAGO2s <https://yago-knowledge.org/downloads/yago-2s>`_
+     - `YAGO2s <https://yago-knowledge.org/downloads/yago-2s>`__
 
 
 Graph Statistics

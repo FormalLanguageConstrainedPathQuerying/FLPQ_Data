@@ -33,7 +33,7 @@ Queries are regular path queries over those relations.
      - 30622564
      - 257.68
      - `pokec.tar.gz <https://cfpq-data.storage.yandexcloud.net/6.0.0/graph/pokec.tar.gz>`_ 📥
-   * - :ref:`rpq_yago2s`
+   * - :ref:`yago2s`
      - 25314540
      - 77869864
      - 405.98
