@@ -123,6 +123,7 @@ linkcheck_user_agent = (
 linkcheck_ignore = [
     r"https?://dl\.acm\.org/.*",
     r"https?://dacapobench\.sourceforge\.net.*",
+    r"https?://researchportal\.helsinki\.fi/.*",
     r"https?://web\.archive\.org/web/20160309143952/http://ebusiness-unibw\.org/.*",
 ]
 
