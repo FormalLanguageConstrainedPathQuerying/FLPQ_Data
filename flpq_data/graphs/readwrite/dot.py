@@ -5,6 +5,8 @@ import pathlib
 import re
 from typing import Dict, Iterable, Iterator, Tuple, Union
 
+from flpq_data.graphs.readwrite.mtx import mtx_dir_from_edges
+
 __all__ = [
     "iter_edges_from_dot_text",
     "iter_edges_from_dot",
@@ -205,8 +207,6 @@ def mtx_dir_from_dot(
     node_map : Dict[str, int]
         The original-node-id to 0-based-index mapping.
     """
-    from flpq_data.graphs.readwrite.mtx import mtx_dir_from_edges
-
     if node_map is None:
         node_map = {}
     edges = list(iter_normalized_edges(iter_edges_from_dot(path), node_map))
