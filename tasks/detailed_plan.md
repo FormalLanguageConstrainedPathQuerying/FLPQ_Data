@@ -18,7 +18,7 @@ Generalize the implicit "one file per form" model to "one query = many forms × 
   - Sweep the 13 cached graphs for any other same-extension variants; state explicitly that non-cached archives are undetectable from `registry.json` (set-valued `representations`).
   - Log all differences vs the decided model as a comment on #204; record findings here. DoD: every difference listed with graph/file evidence; republish decision deferred to discussion.
 
-- [ ] **S1. Model in docs** — define form/variant/canonical, variant charset, canonical-presence rule (pending S0), shared `results.mtx`. Update `docs/file_structure.rst`, `docs/flpq.rst`, `docs/reference/tools/`, `.github/ISSUE_TEMPLATE/new-data-template.md`, `add-grammar`/`add-graph` skills.
+- [done] **S1. Model in docs** (commit: 757cb8f) — define form/variant/canonical, variant charset, canonical-presence rule (pending S0), shared `results.mtx`. Update `docs/file_structure.rst`, `docs/flpq.rst`, `docs/reference/tools/`, `.github/ISSUE_TEMPLATE/new-data-template.md`, `add-grammar`/`add-graph` skills.
 
 - [ ] **S2. Checker** — allow `<dir>_<variant>`, reject non-prefixed typos, explicit duplicate detection; parse + terminal-set-check every variant; remove early-exit masking; strengthen `--partial`. Tests: `*_muravev2024.cnf`, second `.rsm`/`.re`/`.mcfg`, typo, cache-dir masking regression.
 
