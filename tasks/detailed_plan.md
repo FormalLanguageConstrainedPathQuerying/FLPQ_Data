@@ -20,7 +20,7 @@ Generalize the implicit "one file per form" model to "one query = many forms × 
 
 - [done] **S1. Model in docs** (commit: 757cb8f) — define form/variant/canonical, variant charset, canonical-presence rule (pending S0), shared `results.mtx`. Update `docs/file_structure.rst`, `docs/flpq.rst`, `docs/reference/tools/`, `.github/ISSUE_TEMPLATE/new-data-template.md`, `add-grammar`/`add-graph` skills.
 
-- [ ] **S2. Checker** — allow `<dir>_<variant>`, reject non-prefixed typos, explicit duplicate detection; parse + terminal-set-check every variant; remove early-exit masking; strengthen `--partial`. Tests: `*_muravev2024.cnf`, second `.rsm`/`.re`/`.mcfg`, typo, cache-dir masking regression.
+- [done] **S2. Checker** (commit: a6b4343) — allow `<dir>_<variant>`, reject non-prefixed typos, explicit duplicate detection; parse + terminal-set-check every variant; remove early-exit masking; strengthen `--partial`. Tests: `*_muravev2024.cnf`, second `.rsm`/`.re`/`.mcfg`, typo, cache-dir masking regression.
 
 - [ ] **S3. Registry** — add `files` to `QueryInfo`/`registry.json`; `generate_registry.py` records sorted filenames, `representations` derived; regenerate; update tests.
 
