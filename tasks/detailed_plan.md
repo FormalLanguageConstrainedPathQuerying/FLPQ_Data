@@ -22,7 +22,7 @@ Generalize the implicit "one file per form" model to "one query = many forms × 
 
 - [done] **S2. Checker** (commit: a6b4343) — allow `<dir>_<variant>`, reject non-prefixed typos, explicit duplicate detection; parse + terminal-set-check every variant; remove early-exit masking; strengthen `--partial`. Tests: `*_muravev2024.cnf`, second `.rsm`/`.re`/`.mcfg`, typo, cache-dir masking regression.
 
-- [ ] **S3. Registry** — add `files` to `QueryInfo`/`registry.json`; `generate_registry.py` records sorted filenames, `representations` derived; regenerate; update tests.
+- [done] **S3. Registry** (commit: 560f6a7) — add `files` to `QueryInfo`/`registry.json`; `generate_registry.py` records sorted filenames, `representations` derived; regenerate; update tests.
 
 - [ ] **S4. Helpers** — `add_reachable_pairs.py` (canonical pick, key by query dir), `merge_archive.py` (add files to existing query dirs), `graph_queries.py`/`graph_tables.py` (render variants, no stem overwrite), `audit_info_tables.py` (include `mcfpq`).
 
