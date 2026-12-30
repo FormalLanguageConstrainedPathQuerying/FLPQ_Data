@@ -26,7 +26,7 @@ Generalize the implicit "one file per form" model to "one query = many forms × 
 
 - [done] **S4. Helpers** (commit: ed3212f) — `add_reachable_pairs.py` (canonical pick, key by query dir), `merge_archive.py` (add files to existing query dirs), `graph_queries.py`/`graph_tables.py` (render variants, no stem overwrite), `audit_info_tables.py` (include `mcfpq`).
 
-- [ ] **S5. Shared enumeration helper** — one `forms → variants` listing utility in `flpq_data/`, reused by checker/registry/helpers.
+- [done] **S5. Shared enumeration helper** (commit: 891b084) — one `forms → variants` listing utility in `flpq_data/`, reused by checker/registry/helpers.
 
 - [ ] **S6. Data decision** — if S0 archives pass the relaxed checker on clean trees, no republish; differences → blocked, discuss separately.
 
