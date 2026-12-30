@@ -28,6 +28,9 @@ New queries for an existing graph ship as a **partial archive** instead —
 see the "Data format" section of the issue template; it is validated with
 `--partial` and merged into the existing archive with
 `python utils/merge_archive.py EXISTING.tar.gz PARTIAL.tar.gz -o <name>.tar.gz`.
+A partial archive may also add a representation file (a new form or a
+`<query>_<variant>.<ext>` variant) to a query directory the graph already
+has — the forms/variants naming rules live in `docs/file_structure.rst`.
 
 ## Accepting an external contribution
 

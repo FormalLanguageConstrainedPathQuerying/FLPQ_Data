@@ -55,6 +55,10 @@ Consistency invariants
 
 - No graph without at least one query.
 - No query without reference results (``results.mtx``).
+- No representation file without a canonical file of its form, and no
+  variant without equivalence evidence: every file in a query directory
+  must define the same language (the checker verifies parseability and
+  terminal-set agreement; the category page records the evidence).
 - No item without description and motivation: every graph is described in
   its archive ``README.md``, every query in ``queries/README.md``, and the
   issue states why each new graph, grammar, or category is useful to other
@@ -65,8 +69,9 @@ Not accepted via this flow
 
 The issue template's "Not accepted via this flow" section lists the declined
 cases: a grammar or query provided outside an archive (without reference
-results), updates to an existing graph, a new representation of an existing
-query, and more than one graph inside a single archive.
+results), updates to an existing graph, and more than one graph inside a
+single archive. A new representation of an existing query is accepted via
+contribution case 5 (partial archive, "Queries and grammars" case 4).
 
 Grammars
 --------

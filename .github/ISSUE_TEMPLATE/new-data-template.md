@@ -17,6 +17,7 @@ Pick the case that applies to this issue (an issue may combine several archives 
 2. **New graph(s), existing category, new grammar** — full archive(s) plus a grammar definition (see "Queries and grammars" below).
 3. **New graph(s), new category** — full archive(s) plus the category name/description and its canonical grammar(s).
 4. **New queries for existing graph(s)** — partial archive(s); sub-case 4b if a query uses a new grammar.
+5. **New representation of an existing query** — partial archive(s) adding a new form or a new variant (e.g. an `.rsm` next to a `.cnf`-only query, or an optimized `.cnf` next to the canonical one); see "Queries and grammars" case 4.
 
 ## Info
 | | |
@@ -61,8 +62,8 @@ Every query directory ships one `results.mtx` with the constrained reachability 
 
 Two kinds of archives exist (both documented on the [File structure page](https://formallanguageconstrainedpathquerying.github.io/FLPQ_Data/file_structure.html)):
 
-- **Full archive** — a new graph: `<name>.tar.gz` unpacks to a self-contained directory with `README.md`, `graph/` (one Boolean MatrixMarket pattern file per stored edge label), and `queries/` (one directory per query in `cfpq/`, `rpq/`, or `mcfpq/`; each query directory holds every representation of the query — `.cnf`/`.rsm`, `.re`/`.rsm` (regular only), or `.mcfg`, each named after the query directory (e.g. `queries/rpq/1/1.re`) — plus one `results.mtx`).
-- **Partial archive** — new queries for an existing graph: `<name>.tar.gz` unpacks to a directory named after that graph containing only `queries/` — the new query directories (same layout) plus a `README.md` fragment with one `## <class>/<query>` section per new query. Partial archives are merged into the existing graph archive by the maintainers.
+- **Full archive** — a new graph: `<name>.tar.gz` unpacks to a self-contained directory with `README.md`, `graph/` (one Boolean MatrixMarket pattern file per stored edge label), and `queries/` (one directory per query in `cfpq/`, `rpq/`, or `mcfpq/`; each query directory holds every representation of the query — `.cnf`/`.rsm`, `.re`/`.rsm` (regular only), or `.mcfg` — plus one `results.mtx`). A representation file is either the canonical `<query>.<ext>` or a variant `<query>_<variant>.<ext>` (e.g. `c_alias_muravev2024.cnf`); every form present must have its canonical file. See the File structure page for the forms/variants model.
+- **Partial archive** — new queries for an existing graph, or new representation files for a query the graph already has: `<name>.tar.gz` unpacks to a directory named after that graph containing only `queries/` — the new query directories, or the affected query directories carrying the added files (same layout) — plus a `README.md` fragment with one `## <class>/<query>` section per new query. Partial archives are merged into the existing graph archive by the maintainers.
 
 The query file formats — including the recursive state machine (`.rsm`) format — are documented on the [FLPQ design page](https://formallanguageconstrainedpathquerying.github.io/FLPQ_Data/flpq.html).
 
@@ -110,9 +111,13 @@ Canonical grammars are documented on the category page, not on the per-graph pag
 
 Every query you provide must ship inside an archive (a full archive ships all queries of the graph; a partial archive ships the new ones): one directory per query in `queries/cfpq/`, `queries/rpq/`, or `queries/mcfpq/`, holding every representation of the query plus one `results.mtx`. Each query directory is described in a `## <class>/<query>` section of `queries/README.md`. A query may only use labels of its graph.
 
+4. **New representation of an existing query** (case 5) — a partial archive adding one file to an existing query directory: either a new form (canonical `<query>.<ext>` for a form not yet present) or a new variant (`<query>_<variant>.<ext>`). State the form, the variant id, the provenance (source/citation), and the equivalence evidence (e.g. identical reachable-pair counts on small graphs, verified with a named tool). The added file must define the same language as the query's canonical files; the structure checker verifies parseability and terminal-set agreement. No new `results.mtx` is needed — the query's existing one serves all its representations.
+
 <LaTeX format of grammar (only for cases 2 and 3)>
 
 <File-format text of the grammar — .cnf, .rsm, .re, or .mcfg (only for cases 2 and 3)>
+
+<File-format text of the added representation file, its form, variant id, provenance, and equivalence evidence (only for case 4)>
 
 <Parameterization of the grammar, if parameterized (only for cases 2 and 3)>
 
@@ -122,5 +127,4 @@ Every query you provide must ship inside an archive (a full archive ships all qu
 
 - A grammar or query provided outside an archive — without reference results.
 - Updates to an existing graph (a new version of the source dataset).
-- A new representation of an existing query (e.g. adding `.rsm` next to a `.cnf`-only query).
 - More than one graph inside a single archive (use several archives in one issue instead).

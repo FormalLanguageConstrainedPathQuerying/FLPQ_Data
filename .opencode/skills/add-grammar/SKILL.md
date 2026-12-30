@@ -47,5 +47,16 @@ Each new module must:
 Templates are not downloadable on their own — the query files they generate
 ship inside each graph archive's `queries/<class>/<query>/` directory.
 
+## Forms and variants
+
+A query directory holds one query in several forms (by extension: `.cnf` /
+`.rsm` for CFPQ, `.re` / `.rsm` for RPQ, `.mcfg` for MCFPQ), each form with
+a canonical `<query>.<ext>` file and optional `<query>_<variant>.<ext>`
+variants — the naming, canonical-presence, and same-language rules are
+documented once in `docs/file_structure.rst`; do not duplicate them here.
+A new form or variant of an existing query arrives as contribution case 5
+(partial archive, "Queries and grammars" case 4 of the issue template) and
+must carry provenance plus equivalence evidence.
+
 Use `pyformlang` types (`CFG`, `CNF`, `RSA`, `Regex`) as the interchange
 format. See `.opencode/skills/run-tests` to verify.

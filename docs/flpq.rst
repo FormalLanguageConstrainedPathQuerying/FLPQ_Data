@@ -375,8 +375,9 @@ One home per fact
 
 - **Graph page = the query's home.** Every graph page carries a uniform,
   machine-rendered Queries section: one row per query — name, class,
-  description (from the archive's ``queries/README.md``), representations,
-  link to the canonical grammar, and the reachable-pair count.
+  description (from the archive's ``queries/README.md``), representations
+  (forms and their files, canonical and variant), link to the canonical
+  grammar, and the reachable-pair count.
 - **Category page = the canonical-grammar home.** The category page's
   "Canonical grammars" section documents the category's canonical
   grammar(s): parameterization, the concrete grammar, the RSM (if any), and
@@ -537,15 +538,19 @@ published to object storage as ``<version>/registry.json``::
                            "queries": [ {"class": "cfpq",
                                          "name": "nested_parentheses_subClassOf",
                                          "representations": ["cnf", "rsm"],
+                                         "files": ["nested_parentheses_subClassOf.cnf",
+                                                   "nested_parentheses_subClassOf.rsm"],
                                          "description": "..."} ] } } }
 
 Field sources: the graph list and ``category`` from
 ``reachable_pairs.csv``; ``num_nodes``/``num_edges`` from the MTX headers of
 the archive's ``graph/`` dir; ``size_bytes`` the exact stored object size in
 bytes and ``size_mb`` (three decimals) derived from it; ``sha256`` of the
-``.tar.gz``; ``queries`` from the archive's ``queries/`` tree, each
-``description`` the body of the query's section in the archive's
-``queries/README.md``. The repo-only ``utils/generate_registry.py``
+``.tar.gz``; ``queries`` from the archive's ``queries/`` tree — each
+``representations`` the sorted, unique forms present and ``files`` the
+sorted representation filenames (canonical and variant files, excluding
+``results.mtx``), each ``description`` the body of the query's section in the
+archive's ``queries/README.md``. The repo-only ``utils/generate_registry.py``
 regenerates the file; it runs locally, never in CI (no-network policy).
 
 The metadata API never touches the network: ``graph_names() ->

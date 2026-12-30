@@ -250,7 +250,8 @@ from the current dataset prefix and records: the category (from the CSV),
 the node and edge counts (loaded with the package's own MTX reader), the
 exact archive size in bytes, the archive size in MB, and its sha256, and the
 query list from the archive's ``queries/`` tree (class, name,
-representations — the class-to-representation mapping is reused from
+representations and their files — canonical and variant filenames — the
+class-to-representation mapping is reused from
 :ref:`archive_structure`). The result is written as deterministic JSON.
 
 Behavior:

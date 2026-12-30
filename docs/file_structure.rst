@@ -26,37 +26,55 @@ fixed structure::
 - ``README.md`` answers the mandatory questions of the contribution
   templates — the templates are the source of truth for the fields, as with
   the statistics conventions.
-- ``graph/`` is never empty; ``queries/`` always carries the three class
-  directories (possibly empty) and its ``README.md``.
+- ``graph/`` is never empty; ``queries/`` carries at least one class
+  directory (a present class directory may be empty) and its
+  ``README.md``.
 - A query is a directory ``queries/<class>/<query>/`` holding every
-  representation of the language — at least one file with a class extension
-  (``.cnf`` / ``.rsm`` for CFPQ, ``.re`` / ``.rsm`` for RPQ, ``.mcfg`` for
-  MCFPQ), each named after the query directory (e.g. ``queries/rpq/1/1.re``)
-  — plus exactly one ``results.mtx`` and nothing else. The same query may be
-  represented in several ways (e.g. a CFG and an RSM); all representations
-  must define the same language.
+  representation of the language, plus exactly one ``results.mtx`` and
+  nothing else. A **form** is a representation formalism, identified by
+  file extension: ``.cnf`` (CNF template) and ``.rsm`` (recursive state
+  automaton) for CFPQ, ``.re`` (regular expression) and ``.rsm`` for
+  RPQ, ``.mcfg`` for MCFPQ. A query may use several forms, and each
+  form may have several **variants** — files of the same extension
+  defining the same language in different ways (e.g. an optimized
+  WCNF grammar next to the plain one). The file named after the query
+  directory, ``<query>.<ext>`` (e.g. ``queries/rpq/1/1.re``), is the
+  **canonical** file of its form and must exist for every form present;
+  each variant is named ``<query>_<variant>.<ext>`` (e.g.
+  ``c_alias_muravev2024.cnf``), where ``<variant>`` is a single
+  lowercase segment starting with a letter (``[a-z][a-z0-9]*``) that
+  identifies the variant (its source or construction). All files in
+  the directory — canonical files and variants of every form — must
+  define the same language; the checker verifies that every file
+  parses and that all files share one terminal set, and equivalence
+  evidence for a variant (e.g. identical reachable-pair counts on
+  small graphs) is recorded on the category page.
 - ``results.mtx`` is a Boolean pattern matrix with the same dimensions as
   the graph matrices: entry ``(i, j)`` is present iff some path from node
   ``i`` to node ``j`` satisfies the query. It depends on the language, not
-  on the representation.
+  on the representation or the variant, so one file serves all of them.
 - ``queries/README.md`` has one ``## <class>/<query>`` section per query
   directory (path relative to ``queries/``), each with a non-empty
-  description.
+  description. The section describes the query (its language), not
+  individual files; variant provenance and equivalence evidence live
+  on the category page.
 - A query's terminals resolve against its own graph's labels: a stored label
   or the reverse of one (see "Reversed edges" below). A terminal matching no
   stored label is legal but inert — materialization keeps it as-is and the
   query yields an empty result; the RDF category ships such non-applicable
-  variants (e.g. ``generations`` has no ``subClassOf`` edges, so its
+  queries (e.g. ``generations`` has no ``subClassOf`` edges, so its
   ``nested_parentheses_subClassOf`` query is trivially empty). An RPQ
   representation in ``.rsm`` must be regular — no box transition may be
   labelled by a nonterminal.
 
-A **partial archive** provides new queries for an existing graph: it unpacks
-to a directory named after that graph and contains only ``queries/`` — the
-new query directories (same layout) plus a ``README.md`` fragment with one
-section per new query. It is validated with
+A **partial archive** provides new queries for an existing graph, or new
+representation files (a new form or a new variant) for a query the graph
+already has: it unpacks to a directory named after that graph and contains
+only ``queries/`` — the new query directories, or the affected query
+directories carrying the added files (same layout) — plus a ``README.md``
+fragment with one section per new query. It is validated with
 ``flpq-check-archive <name>.tar.gz --partial`` and merged into the existing
-archive with :ref:`merge_archive`.
+archive file-wise with :ref:`merge_archive`.
 
 The pre-migration graphs on the :ref:`old_graphs` page use the old CSV
 format instead.

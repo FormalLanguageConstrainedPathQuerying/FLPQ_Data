@@ -37,23 +37,28 @@ archive has the fixed self-contained structure documented in
    flpq-check-archive --audit --prefix 6.0.0/graph/ \
        --access-key-id KEY_ID --secret-access-key SECRET
 
-A **partial archive** provides new queries for an existing graph: it contains
-only ``queries/`` — the new query directories plus a ``README.md`` fragment
-with their sections. With ``--partial`` the tool checks that skeleton, that
-every representation file parses (the label and dimension checks are skipped
-— there is no graph to check against), and that the fragment describes
-exactly the query directories it contains.
+A **partial archive** provides new queries for an existing graph, or new
+representation files for a query the graph already has: it contains only
+``queries/`` — the new (or affected) query directories plus a ``README.md``
+fragment with their sections. With ``--partial`` the tool checks that
+skeleton, that every representation file parses (the label and dimension
+checks are skipped — there is no graph to check against), and that the
+fragment describes exactly the query directories it contains.
 
 The checks:
 
 - **Skeleton.** A single top-level directory named after the archive,
   containing exactly ``README.md``, ``graph/`` (non-empty, only ``.mtx``
-  files), and ``queries/`` with its ``README.md`` and the three class
-  directories. Each class directory holds query directories only (flat query
+  files), and ``queries/`` with its ``README.md`` and at least one class
+  directory. Each class directory holds query directories only (flat query
   files are rejected); each query directory contains at least one
   representation file with a class extension (``.cnf``/``.rsm`` for CFPQ,
   ``.re``/``.rsm`` for RPQ, ``.mcfg`` for MCFPQ) and exactly one
-  ``results.mtx``.
+  ``results.mtx``. Representation files are named ``<query>.<ext>``
+  (canonical) or ``<query>_<variant>.<ext>`` (variant, ``<variant>`` a
+  single lowercase segment starting with a letter); every form present
+  must have its canonical file. See :ref:`file_structure` for the
+  forms/variants model.
 - **Graph.** Every MTX file parses as a Boolean pattern matrix, every edge
   endpoint fits the declared dimensions, and all label matrices declare the
   same dimensions.
@@ -64,17 +69,18 @@ The checks:
   <flpq_data.graphs.utils.add_reverse_edges>`).
 - **Results.** Every ``results.mtx`` parses as a Boolean pattern matrix with
   the graph's dimensions and in-range entries.
-- **Queries.** Every representation file parses with its class reader (an
-  ``.rsm`` via :obj:`rsa_from_text <flpq_data.queries.rpq.readwrite.rsa.rsa_from_text>`),
-  uses at least one terminal, and uses only labels of its own graph (stored
-  or reversed). An ``.rsm`` in ``rpq/`` must be regular — no box transition
+- **Queries.** Every representation file — canonical and variant — parses
+  with its class reader (an ``.rsm`` via :obj:`rsa_from_text <flpq_data.queries.rpq.readwrite.rsa.rsa_from_text>`),
+  uses at least one terminal, and all files in one query directory share
+  one terminal set. An ``.rsm`` in ``rpq/`` must be regular — no box transition
   labelled by a nonterminal.
 - **Description.** ``README.md`` answers all mandatory questions of the
   contribution templates; ``queries/README.md`` describes exactly the query
   directories that exist, each with a non-empty section.
 
 The tool collects every violation and exits non-zero if any is found, so it
-can gate a commit. With ``--audit`` it downloads and validates every
+can gate a commit. (The skeleton and query checks run together: a skeleton
+violation does not suppress the deeper checks.) With ``--audit`` it downloads and validates every
 ``.tar.gz`` object under the bucket prefix (credentials from the command
 line, like :ref:`upload_to_s3`; ``boto3`` must be installed — it is a
 development dependency of the repo, not of the package). :ref:`upload_to_s3`
