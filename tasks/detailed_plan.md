@@ -28,7 +28,7 @@ Generalize the implicit "one file per form" model to "one query = many forms × 
 
 - [done] **S5. Shared enumeration helper** (commit: 891b084) — one `forms → variants` listing utility in `flpq_data/`, reused by checker/registry/helpers.
 
-- [ ] **S6. Data decision** — if S0 archives pass the relaxed checker on clean trees, no republish; differences → blocked, discuss separately.
+- [done] **S6. Data decision** (no code change) — all 41 published archives pass the relaxed checker unchanged (37 re-downloaded and validated 2026-12-30, 4 cached verified in S2); the S3 regeneration diff-guard shows sha256/size/counts unchanged for all 128 graphs. **No repacking or re-uploading.**
 
 - [ ] **S7. Review + quality gate** — code review, `pytest`, `ruff`/`ty`, docs build; merge to `dev`. Last commit `Closes #204`.
 
