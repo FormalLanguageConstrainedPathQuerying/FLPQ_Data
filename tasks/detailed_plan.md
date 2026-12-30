@@ -30,7 +30,7 @@ Generalize the implicit "one file per form" model to "one query = many forms × 
 
 - [done] **S6. Data decision** (no code change) — all 41 published archives pass the relaxed checker unchanged (37 re-downloaded and validated 2026-12-30, 4 cached verified in S2); the S3 regeneration diff-guard shows sha256/size/counts unchanged for all 128 graphs. **No repacking or re-uploading.**
 
-- [ ] **S7. Review + quality gate** — code review, `pytest`, `ruff`/`ty`, docs build; merge to `dev`. Last commit `Closes #204`.
+- [done] **S7. Review + quality gate** — code review (one finding: registry.json key order from the cache round-trip, fixed in `0d83b7b`), `pytest` 849 passed, coverage 98.79% line / 95.95% branch, pre-commit clean, `ty` clean, fresh docs build clean; merge to `dev`. Last commit `Closes #204`.
 
 ## S0 findings (2026-12-30, branch `feature/204-query-forms-variants`)
 
