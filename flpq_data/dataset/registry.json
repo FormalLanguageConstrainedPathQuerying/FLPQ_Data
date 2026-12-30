@@ -11,11 +11,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ],
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
+          ]
         }
       ]
     },
@@ -29,12 +32,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -48,12 +56,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -67,28 +80,38 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -102,12 +125,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -121,19 +149,25 @@
       "queries": [
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         },
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g2_plus.mcfg"
+          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         }
       ]
     },
@@ -147,12 +181,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -166,19 +205,25 @@
       "queries": [
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         },
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g2_plus.mcfg"
+          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         }
       ]
     },
@@ -192,28 +237,38 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -227,12 +282,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -246,12 +306,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -265,12 +330,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
+          ]
         }
       ]
     },
@@ -284,12 +353,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
+          ]
         }
       ]
     },
@@ -303,11 +376,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ],
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
+          ]
         }
       ]
     },
@@ -321,11 +397,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ],
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
+          ]
         }
       ]
     },
@@ -339,12 +418,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -358,12 +442,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -377,28 +466,38 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -412,12 +511,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -431,11 +535,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ],
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
+          ]
         }
       ]
     },
@@ -449,12 +556,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -468,19 +580,25 @@
       "queries": [
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         },
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g2_plus.mcfg"
+          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         }
       ]
     },
@@ -494,28 +612,38 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -529,12 +657,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -548,36 +681,49 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `broaderTransitive` edge.",
+          "files": [
+            "nested_parentheses_broaderTransitive.cnf"
+          ],
           "name": "nested_parentheses_broaderTransitive",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `broaderTransitive` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -591,19 +737,25 @@
       "queries": [
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         },
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g2_plus.mcfg"
+          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         }
       ]
     },
@@ -617,19 +769,25 @@
       "queries": [
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         },
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g2_plus.mcfg"
+          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         }
       ]
     },
@@ -643,19 +801,25 @@
       "queries": [
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         },
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g2_plus.mcfg"
+          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         }
       ]
     },
@@ -669,11 +833,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ],
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
+          ]
         }
       ]
     },
@@ -687,11 +854,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ],
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
+          ]
         }
       ]
     },
@@ -705,28 +875,38 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -740,12 +920,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -759,12 +944,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -778,28 +968,38 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -813,28 +1013,38 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -848,36 +1058,49 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `broaderTransitive` edge.",
+          "files": [
+            "nested_parentheses_broaderTransitive.cnf"
+          ],
           "name": "nested_parentheses_broaderTransitive",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `broaderTransitive` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -891,28 +1114,38 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -926,28 +1159,38 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -961,12 +1204,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -980,12 +1228,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -999,12 +1252,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1018,12 +1276,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1037,11 +1300,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ],
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
+          ]
         }
       ]
     },
@@ -1055,12 +1321,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
+          ]
         }
       ]
     },
@@ -1074,12 +1344,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
+          ]
         }
       ]
     },
@@ -1093,12 +1367,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1112,12 +1391,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1131,11 +1415,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ],
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
+          ]
         }
       ]
     },
@@ -1149,12 +1436,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1168,11 +1460,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions).",
+          "files": [
+            "name_resolution.cnf"
+          ],
           "name": "name_resolution",
           "representations": [
             "cnf"
-          ],
-          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions)."
+          ]
         }
       ]
     },
@@ -1186,11 +1481,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ],
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
+          ]
         }
       ]
     },
@@ -1204,19 +1502,25 @@
       "queries": [
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         },
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g2_plus.mcfg"
+          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         }
       ]
     },
@@ -1230,11 +1534,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions).",
+          "files": [
+            "name_resolution.cnf"
+          ],
           "name": "name_resolution",
           "representations": [
             "cnf"
-          ],
-          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions)."
+          ]
         }
       ]
     },
@@ -1248,12 +1555,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1267,12 +1579,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1286,12 +1603,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1305,12 +1627,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
+          ]
         }
       ]
     },
@@ -1324,12 +1650,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
+          ]
         }
       ]
     },
@@ -1343,12 +1673,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1362,11 +1697,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions).",
+          "files": [
+            "name_resolution.cnf"
+          ],
           "name": "name_resolution",
           "representations": [
             "cnf"
-          ],
-          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions)."
+          ]
         }
       ]
     },
@@ -1380,19 +1718,25 @@
       "queries": [
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         },
         {
           "class": "mcfpq",
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
+          "files": [
+            "g2_plus.mcfg"
+          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ],
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
+          ]
         }
       ]
     },
@@ -1406,12 +1750,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1425,12 +1774,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1444,12 +1798,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1463,12 +1822,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1482,12 +1846,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "name": "java_points_to",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1501,12 +1870,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
+          ]
         }
       ]
     },
@@ -1520,12 +1893,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
+          ]
         }
       ]
     },
@@ -1539,12 +1916,17 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "name": "c_alias",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
+          ]
         }
       ]
     },
@@ -1558,12 +1940,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
+          ]
         }
       ]
     },
@@ -1577,12 +1963,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
+          ]
         }
       ]
     },
@@ -1596,11 +1986,14 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ],
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
+          ]
         }
       ]
     },
@@ -1614,12 +2007,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
+          ]
         }
       ]
     },
@@ -1633,12 +2030,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
+          ]
         }
       ]
     },
@@ -1652,28 +2053,38 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -1687,28 +2098,38 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` edge.",
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` edge."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
+          ]
         },
         {
           "class": "cfpq",
+          "description": "Nested-parentheses paths over the `type` edge.",
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ],
-          "description": "Nested-parentheses paths over the `type` edge."
+          ]
         }
       ]
     },
@@ -1722,12 +2143,16 @@
       "queries": [
         {
           "class": "cfpq",
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ],
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
+          ]
         }
       ]
     },
@@ -1745,6 +2170,10 @@
           "representations": [
             "cnf",
             "rsm"
+          ],
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
           ],
           "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
         }
@@ -1764,6 +2193,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
@@ -1773,6 +2205,10 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
@@ -1780,6 +2216,9 @@
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
           ],
           "description": "Nested-parentheses paths over the `type` edge."
         }
@@ -1798,6 +2237,9 @@
           "name": "prov_derivation",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "prov_derivation.cnf"
           ],
           "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
@@ -1818,6 +2260,11 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
@@ -1836,6 +2283,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "1.re",
+            "1.rsm"
           ],
           "description": "Language: `friend` \u2014 exactly one directed friendship edge. Every path of length one in the graph satisfies the query, so the reference `results.mtx` is the `friend` adjacency matrix: 30,622,564 pairs."
         }
@@ -1856,6 +2307,11 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
@@ -1874,6 +2330,10 @@
           "representations": [
             "cnf",
             "rsm"
+          ],
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
           ],
           "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
         }
@@ -1894,6 +2354,10 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
           "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
         }
       ]
@@ -1913,6 +2377,11 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
@@ -1930,6 +2399,9 @@
           "name": "prov_derivation",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "prov_derivation.cnf"
           ],
           "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
@@ -1949,6 +2421,9 @@
           "representations": [
             "mcfg"
           ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
@@ -1956,6 +2431,9 @@
           "name": "g2_plus",
           "representations": [
             "mcfg"
+          ],
+          "files": [
+            "g2_plus.mcfg"
           ],
           "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
@@ -1975,6 +2453,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
@@ -1992,6 +2473,9 @@
           "name": "prov_derivation",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "prov_derivation.cnf"
           ],
           "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
@@ -2011,6 +2495,9 @@
           "representations": [
             "mcfg"
           ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
@@ -2018,6 +2505,9 @@
           "name": "g2_plus",
           "representations": [
             "mcfg"
+          ],
+          "files": [
+            "g2_plus.mcfg"
           ],
           "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
@@ -2038,6 +2528,11 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
@@ -2055,6 +2550,9 @@
           "name": "name_resolution",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "name_resolution.cnf"
           ],
           "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions)."
         }
@@ -2074,6 +2572,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
@@ -2083,6 +2584,10 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
@@ -2090,6 +2595,9 @@
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
           ],
           "description": "Nested-parentheses paths over the `type` edge."
         }
@@ -2110,6 +2618,11 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
@@ -2127,6 +2640,9 @@
           "name": "prov_derivation",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "prov_derivation.cnf"
           ],
           "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
@@ -2147,6 +2663,11 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
@@ -2164,6 +2685,9 @@
           "name": "prov_derivation",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "prov_derivation.cnf"
           ],
           "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
@@ -2183,6 +2707,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
@@ -2192,6 +2719,10 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
@@ -2199,6 +2730,9 @@
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
           ],
           "description": "Nested-parentheses paths over the `type` edge."
         }
@@ -2218,6 +2752,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
@@ -2227,6 +2764,10 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
@@ -2234,6 +2775,9 @@
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
           ],
           "description": "Nested-parentheses paths over the `type` edge."
         }
@@ -2254,6 +2798,11 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
@@ -2272,6 +2821,11 @@
           "representations": [
             "cnf",
             "rsm"
+          ],
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
           ],
           "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
@@ -2292,6 +2846,11 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
@@ -2310,6 +2869,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
@@ -2319,6 +2881,10 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
@@ -2326,6 +2892,9 @@
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
           ],
           "description": "Nested-parentheses paths over the `type` edge."
         }
@@ -2345,6 +2914,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "unigraph_1.cnf"
+          ],
           "description": "Query `unigraph_1` of the unigraph_1 graph."
         }
       ]
@@ -2362,6 +2934,9 @@
           "name": "unigraph_10",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "unigraph_10.cnf"
           ],
           "description": "Query `unigraph_10` of the unigraph_10 graph."
         }
@@ -2381,6 +2956,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "unigraph_2.cnf"
+          ],
           "description": "Query `unigraph_2` of the unigraph_2 graph."
         }
       ]
@@ -2398,6 +2976,9 @@
           "name": "unigraph_3",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "unigraph_3.cnf"
           ],
           "description": "Query `unigraph_3` of the unigraph_3 graph."
         }
@@ -2417,6 +2998,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "unigraph_4.cnf"
+          ],
           "description": "Query `unigraph_4` of the unigraph_4 graph."
         }
       ]
@@ -2434,6 +3018,9 @@
           "name": "unigraph_5",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "unigraph_5.cnf"
           ],
           "description": "Query `unigraph_5` of the unigraph_5 graph."
         }
@@ -2453,6 +3040,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "unigraph_6.cnf"
+          ],
           "description": "Query `unigraph_6` of the unigraph_6 graph."
         }
       ]
@@ -2470,6 +3060,9 @@
           "name": "unigraph_7",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "unigraph_7.cnf"
           ],
           "description": "Query `unigraph_7` of the unigraph_7 graph."
         }
@@ -2489,6 +3082,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "unigraph_8.cnf"
+          ],
           "description": "Query `unigraph_8` of the unigraph_8 graph."
         }
       ]
@@ -2506,6 +3102,9 @@
           "name": "unigraph_9",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "unigraph_9.cnf"
           ],
           "description": "Query `unigraph_9` of the unigraph_9 graph."
         }
@@ -2525,6 +3124,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
@@ -2534,6 +3136,10 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
@@ -2541,6 +3147,9 @@
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
           ],
           "description": "Nested-parentheses paths over the `type` edge."
         }
@@ -2560,6 +3169,9 @@
           "representations": [
             "mcfg"
           ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
@@ -2567,6 +3179,9 @@
           "name": "g2_plus",
           "representations": [
             "mcfg"
+          ],
+          "files": [
+            "g2_plus.mcfg"
           ],
           "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
@@ -2587,6 +3202,11 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "c_alias.cnf",
+            "c_alias.rsm",
+            "c_alias_muravev2024.cnf"
+          ],
           "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
@@ -2606,6 +3226,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "1.re",
+            "1.rsm"
+          ],
           "description": "Regular language: `(((((P279 P279) P279) P279) P279) P279)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **22,842,638 ordered pairs**."
         },
         {
@@ -2614,6 +3238,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "10.re",
+            "10.rsm"
           ],
           "description": "Regular language: `((P50 (P279)*) P31)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,954,697 ordered pairs**."
         },
@@ -2624,6 +3252,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "100.re",
+            "100.rsm"
+          ],
           "description": "Regular language: `(P19 (P131)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **11,939,064 ordered pairs**."
         },
         {
@@ -2632,6 +3264,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "101.re",
+            "101.rsm"
           ],
           "description": "Regular language: `(P161 | P57)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,636,236 ordered pairs**."
         },
@@ -2642,6 +3278,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "102.re",
+            "102.rsm"
+          ],
           "description": "Regular language: `(P190 P17)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **41,757 ordered pairs**."
         },
         {
@@ -2650,6 +3290,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "103.re",
+            "103.rsm"
           ],
           "description": "Regular language: `(P910 | P301_r)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **667,516 ordered pairs**."
         },
@@ -2660,6 +3304,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "104.re",
+            "104.rsm"
+          ],
           "description": "Regular language: `(P421 ((P460 | P421))*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **13,474,519 ordered pairs**."
         },
         {
@@ -2668,6 +3316,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "105.re",
+            "105.rsm"
           ],
           "description": "Regular language: `(P26 P27)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **214,787 ordered pairs**."
         },
@@ -2678,6 +3330,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "106.re",
+            "106.rsm"
+          ],
           "description": "Regular language: `((P680 | P681) | P682)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,123,940 ordered pairs**."
         },
         {
@@ -2686,6 +3342,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "107.re",
+            "107.rsm"
           ],
           "description": "Regular language: `(P108 (P749)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,938,409 ordered pairs**."
         },
@@ -2696,6 +3356,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "108.re",
+            "108.rsm"
+          ],
           "description": "Regular language: `(P194 ($ | P527))`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **6,881 ordered pairs**."
         },
         {
@@ -2704,6 +3368,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "109.re",
+            "109.rsm"
           ],
           "description": "Regular language: `((P176 | P287) | P178)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **171,176 ordered pairs**."
         },
@@ -2714,6 +3382,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "11.re",
+            "11.rsm"
+          ],
           "description": "Regular language: `(P101 | P425)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **221,804 ordered pairs**."
         },
         {
@@ -2722,6 +3394,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "110.re",
+            "110.rsm"
           ],
           "description": "Regular language: `(P527 | P361_r)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **5,028,249 ordered pairs**."
         },
@@ -2732,6 +3408,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "111.re",
+            "111.rsm"
+          ],
           "description": "Regular language: `P2094_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **339,415 ordered pairs**."
         },
         {
@@ -2740,6 +3420,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "112.re",
+            "112.rsm"
           ],
           "description": "Regular language: `((P276 | P131) P17)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **11,382,512 ordered pairs**."
         },
@@ -2750,6 +3434,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "12.re",
+            "12.rsm"
+          ],
           "description": "Regular language: `(P131 (P131)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **39,845,931 ordered pairs**."
         },
         {
@@ -2758,6 +3446,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "13.re",
+            "13.rsm"
           ],
           "description": "Regular language: `(P131 | P17)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **24,493,160 ordered pairs**."
         },
@@ -2768,6 +3460,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "14.re",
+            "14.rsm"
+          ],
           "description": "Regular language: `(P155 | P156)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,061,518 ordered pairs**."
         },
         {
@@ -2776,6 +3472,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "15.re",
+            "15.rsm"
           ],
           "description": "Regular language: `(P159 (P159)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **403,869 ordered pairs**."
         },
@@ -2786,6 +3486,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "16.re",
+            "16.rsm"
+          ],
           "description": "Regular language: `(P171 P105)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,088,173 ordered pairs**."
         },
         {
@@ -2794,6 +3498,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "17.re",
+            "17.rsm"
           ],
           "description": "Regular language: `(P17 | P495)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **15,212,367 ordered pairs**."
         },
@@ -2804,6 +3512,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "18.re",
+            "18.rsm"
+          ],
           "description": "Regular language: `(P31 P31)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **51,182,202 ordered pairs**."
         },
         {
@@ -2812,6 +3524,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "19.re",
+            "19.rsm"
           ],
           "description": "Regular language: `(P361 (P361)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **7,510,010 ordered pairs**."
         },
@@ -2822,6 +3538,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "2.re",
+            "2.rsm"
+          ],
           "description": "Regular language: `((((P22 | P25) | P40) | P1038) | P3373)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,247,384 ordered pairs**."
         },
         {
@@ -2830,6 +3550,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "20.re",
+            "20.rsm"
           ],
           "description": "Regular language: `(P50 | P86)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **21,254,228 ordered pairs**."
         },
@@ -2840,6 +3564,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "21.re",
+            "21.rsm"
+          ],
           "description": "Regular language: `(P61 | P170)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **842,928 ordered pairs**."
         },
         {
@@ -2848,6 +3576,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "22.re",
+            "22.rsm"
           ],
           "description": "Regular language: `(P171_r P31)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **346,606 ordered pairs**."
         },
@@ -2858,6 +3590,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "23.re",
+            "23.rsm"
+          ],
           "description": "Regular language: `P50_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **21,081,509 ordered pairs**."
         },
         {
@@ -2866,6 +3602,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "24.re",
+            "24.rsm"
           ],
           "description": "Regular language: `(P150 (P150)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **8,545,965 ordered pairs**."
         },
@@ -2876,6 +3616,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "25.re",
+            "25.rsm"
+          ],
           "description": "Regular language: `((P138 P31) (P279)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **8,706,803 ordered pairs**."
         },
         {
@@ -2884,6 +3628,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "26.re",
+            "26.rsm"
           ],
           "description": "Regular language: `P361_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,901,598 ordered pairs**."
         },
@@ -2894,6 +3642,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "27.re",
+            "27.rsm"
+          ],
           "description": "Regular language: `P279_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,127,933 ordered pairs**."
         },
         {
@@ -2902,6 +3654,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "28.re",
+            "28.rsm"
           ],
           "description": "Regular language: `(P40 P40_r)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,198,378 ordered pairs**."
         },
@@ -2912,6 +3668,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "29.re",
+            "29.rsm"
+          ],
           "description": "Regular language: `((P131)* P17)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **15,215,551 ordered pairs**."
         },
         {
@@ -2920,6 +3680,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "3.re",
+            "3.rsm"
           ],
           "description": "Regular language: `((((P279 P279) P279) P279) P279)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **19,672,314 ordered pairs**."
         },
@@ -2930,6 +3694,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "30.re",
+            "30.rsm"
+          ],
           "description": "Regular language: `(P50 | P2093)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **21,081,509 ordered pairs**."
         },
         {
@@ -2938,6 +3706,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "31.re",
+            "31.rsm"
           ],
           "description": "Regular language: `(P460 | P2959)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **276,621 ordered pairs**."
         },
@@ -2948,6 +3720,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "32.re",
+            "32.rsm"
+          ],
           "description": "Regular language: `(P131 P131)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **11,668,183 ordered pairs**."
         },
         {
@@ -2956,6 +3732,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "33.re",
+            "33.rsm"
           ],
           "description": "Regular language: `((P131 P131) P131)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **9,589,108 ordered pairs**."
         },
@@ -2966,6 +3746,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "34.re",
+            "34.rsm"
+          ],
           "description": "Regular language: `(((P131 P131) P131) P131)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **7,010,521 ordered pairs**."
         },
         {
@@ -2974,6 +3758,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "35.re",
+            "35.rsm"
           ],
           "description": "Regular language: `((((P131 P131) P131) P131) P131)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **4,217,595 ordered pairs**."
         },
@@ -2984,6 +3772,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "36.re",
+            "36.rsm"
+          ],
           "description": "Regular language: `(P131 P17)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,099,443 ordered pairs**."
         },
         {
@@ -2992,6 +3784,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "37.re",
+            "37.rsm"
           ],
           "description": "Regular language: `P910_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **659,734 ordered pairs**."
         },
@@ -3002,6 +3798,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "38.re",
+            "38.rsm"
+          ],
           "description": "Regular language: `((P279)* P1709)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2 ordered pairs**."
         },
         {
@@ -3010,6 +3810,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "39.re",
+            "39.rsm"
           ],
           "description": "Regular language: `P69_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,098,794 ordered pairs**."
         },
@@ -3020,6 +3824,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "4.re",
+            "4.rsm"
+          ],
           "description": "Regular language: `(((P31 P31) P31) P31)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **28,464,753 ordered pairs**."
         },
         {
@@ -3028,6 +3836,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "40.re",
+            "40.rsm"
           ],
           "description": "Regular language: `((P127 (P127)*) (P156)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **686,553 ordered pairs**."
         },
@@ -3038,6 +3850,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "41.re",
+            "41.rsm"
+          ],
           "description": "Regular language: `((P749 (P749)*) (P156)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **152,299 ordered pairs**."
         },
         {
@@ -3046,6 +3862,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "42.re",
+            "42.rsm"
           ],
           "description": "Regular language: `((P131 (P279)*) P17)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,099,581 ordered pairs**."
         },
@@ -3056,6 +3876,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "43.re",
+            "43.rsm"
+          ],
           "description": "Regular language: `(P19 (P625)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,798,839 ordered pairs**."
         },
         {
@@ -3064,6 +3888,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "44.re",
+            "44.rsm"
           ],
           "description": "Regular language: `(P166 (P279)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **12,348,228 ordered pairs**."
         },
@@ -3074,6 +3902,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "45.re",
+            "45.rsm"
+          ],
           "description": "Regular language: `(P460 | P460_r)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **277,027 ordered pairs**."
         },
         {
@@ -3082,6 +3914,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "46.re",
+            "46.rsm"
           ],
           "description": "Regular language: `P460_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **264,235 ordered pairs**."
         },
@@ -3092,6 +3928,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "47.re",
+            "47.rsm"
+          ],
           "description": "Regular language: `(P279 P279)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **7,517,456 ordered pairs**."
         },
         {
@@ -3100,6 +3940,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "48.re",
+            "48.rsm"
           ],
           "description": "Regular language: `(((((P3356 | P3357) | P3358) | P3359) | P3354) | P3355)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,174 ordered pairs**."
         },
@@ -3110,6 +3954,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "49.re",
+            "49.rsm"
+          ],
           "description": "Regular language: `(P1629 ($ | P361))`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **21 ordered pairs**."
         },
         {
@@ -3118,6 +3966,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "5.re",
+            "5.rsm"
           ],
           "description": "Regular language: `((P101 | P425) | P641)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,026,975 ordered pairs**."
         },
@@ -3128,6 +3980,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "50.re",
+            "50.rsm"
+          ],
           "description": "Regular language: `P355_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **84,590 ordered pairs**."
         },
         {
@@ -3136,6 +3992,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "51.re",
+            "51.rsm"
           ],
           "description": "Regular language: `P1830_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **40,311 ordered pairs**."
         },
@@ -3146,6 +4006,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "52.re",
+            "52.rsm"
+          ],
           "description": "Regular language: `P749_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **111,177 ordered pairs**."
         },
         {
@@ -3154,6 +4018,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "53.re",
+            "53.rsm"
           ],
           "description": "Regular language: `(P425_r (P279)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **90,605 ordered pairs**."
         },
@@ -3164,6 +4032,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "54.re",
+            "54.rsm"
+          ],
           "description": "Regular language: `(((P131 ($ | P131)) ($ | P131)) ($ | P131))`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **36,319,597 ordered pairs**."
         },
         {
@@ -3172,6 +4044,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "55.re",
+            "55.rsm"
           ],
           "description": "Regular language: `P1533_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **18,109 ordered pairs**."
         },
@@ -3182,6 +4058,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "56.re",
+            "56.rsm"
+          ],
           "description": "Regular language: `(P106 | P39)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **9,642,979 ordered pairs**."
         },
         {
@@ -3190,6 +4070,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "57.re",
+            "57.rsm"
           ],
           "description": "Regular language: `(P195 P361)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **326,583 ordered pairs**."
         },
@@ -3200,6 +4084,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "58.re",
+            "58.rsm"
+          ],
           "description": "Regular language: `(P195 (P361)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,837,252 ordered pairs**."
         },
         {
@@ -3208,6 +4096,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "59.re",
+            "59.rsm"
           ],
           "description": "Regular language: `(P39_r (P279_r)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,118,372 ordered pairs**."
         },
@@ -3218,6 +4110,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "6.re",
+            "6.rsm"
+          ],
           "description": "Regular language: `((P1647)* P767)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **39,152 ordered pairs**."
         },
         {
@@ -3226,6 +4122,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "60.re",
+            "60.rsm"
           ],
           "description": "Regular language: `(P39 (P279)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **33,241,603 ordered pairs**."
         },
@@ -3236,6 +4136,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "61.re",
+            "61.rsm"
+          ],
           "description": "Regular language: `P144_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **45,583 ordered pairs**."
         },
         {
@@ -3244,6 +4148,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "62.re",
+            "62.rsm"
           ],
           "description": "Regular language: `(((P131 (P279)*) | (P276 (P279)*)) | (P361 (P279)*))`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **37,227,640 ordered pairs**."
         },
@@ -3254,6 +4162,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "63.re",
+            "63.rsm"
+          ],
           "description": "Regular language: `(P527 P688)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **45,141 ordered pairs**."
         },
         {
@@ -3262,6 +4174,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "64.re",
+            "64.rsm"
           ],
           "description": "Regular language: `(P3342 (P279)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,993 ordered pairs**."
         },
@@ -3272,6 +4188,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "65.re",
+            "65.rsm"
+          ],
           "description": "Regular language: `(P527 (P527)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,427,766 ordered pairs**."
         },
         {
@@ -3280,6 +4200,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "66.re",
+            "66.rsm"
           ],
           "description": "Regular language: `P1456_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **18,900 ordered pairs**."
         },
@@ -3290,6 +4214,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "67.re",
+            "67.rsm"
+          ],
           "description": "Regular language: `(P159 (P131)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,751,109 ordered pairs**."
         },
         {
@@ -3298,6 +4226,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "68.re",
+            "68.rsm"
           ],
           "description": "Regular language: `P3876_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **15,227 ordered pairs**."
         },
@@ -3308,6 +4240,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "69.re",
+            "69.rsm"
+          ],
           "description": "Regular language: `((P361)* P17)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **15,281,927 ordered pairs**."
         },
         {
@@ -3316,6 +4252,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "7.re",
+            "7.rsm"
           ],
           "description": "Regular language: `((P17)* P17)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **14,551,333 ordered pairs**."
         },
@@ -3326,6 +4266,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "70.re",
+            "70.rsm"
+          ],
           "description": "Regular language: `P57_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **312,966 ordered pairs**."
         },
         {
@@ -3334,6 +4278,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "71.re",
+            "71.rsm"
           ],
           "description": "Regular language: `(P361 | P749)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **4,010,352 ordered pairs**."
         },
@@ -3344,6 +4292,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "72.re",
+            "72.rsm"
+          ],
           "description": "Regular language: `(P2868 (P279)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **6,617,795 ordered pairs**."
         },
         {
@@ -3352,6 +4304,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "73.re",
+            "73.rsm"
           ],
           "description": "Regular language: `(P276 | P131)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **12,647,596 ordered pairs**."
         },
@@ -3362,6 +4318,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "74.re",
+            "74.rsm"
+          ],
           "description": "Regular language: `(P19 P17)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,846,313 ordered pairs**."
         },
         {
@@ -3370,6 +4330,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "75.re",
+            "75.rsm"
           ],
           "description": "Regular language: `((P108 | P463) | (P1416 (P361)*))`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,914,614 ordered pairs**."
         },
@@ -3380,6 +4344,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "76.re",
+            "76.rsm"
+          ],
           "description": "Regular language: `(((P22 | P25) | P40_r) ((P22 | P25) | P40_r))`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,639,414 ordered pairs**."
         },
         {
@@ -3388,6 +4356,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "77.re",
+            "77.rsm"
           ],
           "description": "Regular language: `P170_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **759,552 ordered pairs**."
         },
@@ -3398,6 +4370,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "78.re",
+            "78.rsm"
+          ],
           "description": "Regular language: `(((P279 P279) P279) P279)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **17,003,009 ordered pairs**."
         },
         {
@@ -3406,6 +4382,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "79.re",
+            "79.rsm"
           ],
           "description": "Regular language: `(P166 (P31)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **3,834,032 ordered pairs**."
         },
@@ -3416,6 +4396,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "8.re",
+            "8.rsm"
+          ],
           "description": "Regular language: `((P279)* P425)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **592,340 ordered pairs**."
         },
         {
@@ -3424,6 +4408,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "80.re",
+            "80.rsm"
           ],
           "description": "Regular language: `(P166 ($ | P31))`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,355,653 ordered pairs**."
         },
@@ -3434,6 +4422,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "81.re",
+            "81.rsm"
+          ],
           "description": "Regular language: `P17_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **13,993,590 ordered pairs**."
         },
         {
@@ -3442,6 +4434,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "82.re",
+            "82.rsm"
           ],
           "description": "Regular language: `P131_r`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,596,933 ordered pairs**."
         },
@@ -3452,6 +4448,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "83.re",
+            "83.rsm"
+          ],
           "description": "Regular language: `(P131_r (P131_r)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **39,845,931 ordered pairs**."
         },
         {
@@ -3460,6 +4460,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "84.re",
+            "84.rsm"
           ],
           "description": "Regular language: `(P170 (P279)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **769,765 ordered pairs**."
         },
@@ -3470,6 +4474,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "85.re",
+            "85.rsm"
+          ],
           "description": "Regular language: `(P170 (P1647)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **759,552 ordered pairs**."
         },
         {
@@ -3478,6 +4486,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "86.re",
+            "86.rsm"
           ],
           "description": "Regular language: `(P1066 (P1066)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **20,807,317 ordered pairs**."
         },
@@ -3488,6 +4500,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "87.re",
+            "87.rsm"
+          ],
           "description": "Regular language: `(P22 | P25)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,418,275 ordered pairs**."
         },
         {
@@ -3496,6 +4512,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "88.re",
+            "88.rsm"
           ],
           "description": "Regular language: `(P27 P31)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **13,451,055 ordered pairs**."
         },
@@ -3506,6 +4526,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "89.re",
+            "89.rsm"
+          ],
           "description": "Regular language: `(P1064 P31)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **27,181 ordered pairs**."
         },
         {
@@ -3514,6 +4538,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "9.re",
+            "9.rsm"
           ],
           "description": "Regular language: `((P460 | P2888) | P2959)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **276,636 ordered pairs**."
         },
@@ -3524,6 +4552,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "90.re",
+            "90.rsm"
+          ],
           "description": "Regular language: `(P195 (P527_r)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **2,049,402 ordered pairs**."
         },
         {
@@ -3532,6 +4564,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "91.re",
+            "91.rsm"
           ],
           "description": "Regular language: `(P279 | (P279 P279))`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **10,184,949 ordered pairs**."
         },
@@ -3542,6 +4578,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "92.re",
+            "92.rsm"
+          ],
           "description": "Regular language: `(((((((P373 | P18) | P2257) | P856) | P17) | P910) | P1346) | P646)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **14,871,403 ordered pairs**."
         },
         {
@@ -3550,6 +4590,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "93.re",
+            "93.rsm"
           ],
           "description": "Regular language: `(P1344 P31)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **375,833 ordered pairs**."
         },
@@ -3560,6 +4604,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "94.re",
+            "94.rsm"
+          ],
           "description": "Regular language: `((P19 ($ | P276)) (P131 (P131)*))`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **9,172,752 ordered pairs**."
         },
         {
@@ -3568,6 +4616,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "95.re",
+            "95.rsm"
           ],
           "description": "Regular language: `(P361 | P463)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **4,277,302 ordered pairs**."
         },
@@ -3578,6 +4630,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "96.re",
+            "96.rsm"
+          ],
           "description": "Regular language: `(P973 | P1343)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **854,389 ordered pairs**."
         },
         {
@@ -3586,6 +4642,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "97.re",
+            "97.rsm"
           ],
           "description": "Regular language: `(P150 (P131)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **1,406,927 ordered pairs**."
         },
@@ -3596,6 +4656,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "98.re",
+            "98.rsm"
+          ],
           "description": "Regular language: `((P279 P279) P279)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **12,330,811 ordered pairs**."
         },
         {
@@ -3604,6 +4668,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "99.re",
+            "99.rsm"
           ],
           "description": "Regular language: `(P527 (P150)*)`. It constrains the sequence of direct Wikidata properties and reversed properties along a walk. Reference result: **13,540,302 ordered pairs**."
         }
@@ -3623,6 +4691,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
           "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
@@ -3641,6 +4712,9 @@
           "representations": [
             "cnf"
           ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
@@ -3650,6 +4724,10 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
           "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
@@ -3657,6 +4735,9 @@
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
           ],
           "description": "Nested-parentheses paths over the `type` edge."
         }
@@ -3677,6 +4758,10 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
           "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
         }
       ]
@@ -3695,6 +4780,10 @@
           "representations": [
             "cnf",
             "rsm"
+          ],
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
           ],
           "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
         }
@@ -3715,6 +4804,11 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "java_points_to.cnf",
+            "java_points_to.rsm",
+            "java_points_to_muravev2024.cnf"
+          ],
           "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
@@ -3733,6 +4827,10 @@
           "representations": [
             "cnf",
             "rsm"
+          ],
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
           ],
           "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
         }
@@ -3753,6 +4851,10 @@
             "cnf",
             "rsm"
           ],
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
           "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
         }
       ]
@@ -3772,6 +4874,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "1.re",
+            "1.rsm"
+          ],
           "description": "Language: `isMarriedTo \u00b7 livesIn \u00b7 isLocatedIn\u207a \u00b7 dealsWith\u207a`. Reference result: 4,904 pairs."
         },
         {
@@ -3780,6 +4886,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "10.re",
+            "10.rsm"
           ],
           "description": "Language: `isLocatedIn \u00b7 hasCapital\u207a \u00b7 created\u207a`. Reference result: 1,719 pairs."
         },
@@ -3790,6 +4900,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "11.re",
+            "11.rsm"
+          ],
           "description": "Language: `isLocatedIn \u00b7 hasCapital\u207a \u00b7 owns\u207a`. Reference result: 681,074 pairs."
         },
         {
@@ -3798,6 +4912,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "12.re",
+            "12.rsm"
           ],
           "description": "Language: `isLocatedIn \u00b7 dealsWith\u207a \u00b7 hasCapital\u207a`. Reference result: 4,450,339 pairs."
         },
@@ -3808,6 +4926,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "13.re",
+            "13.rsm"
+          ],
           "description": "Language: `isPoliticianOf \u00b7 hasCapital\u207a \u00b7 created\u207a`. Reference result: 90 pairs."
         },
         {
@@ -3816,6 +4938,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "14.re",
+            "14.rsm"
           ],
           "description": "Language: `isPoliticianOf \u00b7 hasCapital\u207a \u00b7 owns\u207a`. Reference result: 2,794 pairs."
         },
@@ -3826,6 +4952,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "15.re",
+            "15.rsm"
+          ],
           "description": "Language: `isPoliticianOf \u00b7 hasCapital\u207a \u00b7 participatedIn\u207a`. Reference result: 0 pairs."
         },
         {
@@ -3834,6 +4964,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "16.re",
+            "16.rsm"
           ],
           "description": "Language: `wasBornIn \u00b7 hasCapital\u207a \u00b7 created\u207a`. Reference result: 0 pairs."
         },
@@ -3844,6 +4978,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "17.re",
+            "17.rsm"
+          ],
           "description": "Language: `wasBornIn \u00b7 hasCapital\u207a \u00b7 owns\u207a`. Reference result: 0 pairs."
         },
         {
@@ -3852,6 +4990,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "18.re",
+            "18.rsm"
           ],
           "description": "Language: `wasBornIn \u00b7 hasCapital\u207a \u00b7 participatedIn\u207a`. Reference result: 0 pairs."
         },
@@ -3862,6 +5004,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "19.re",
+            "19.rsm"
+          ],
           "description": "Language: `wasBornIn \u00b7 dealsWith\u207a \u00b7 hasCapital\u207a`. Reference result: 31,150 pairs."
         },
         {
@@ -3870,6 +5016,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "2.re",
+            "2.rsm"
           ],
           "description": "Language: `happenedIn \u00b7 hasCapital\u207a \u00b7 created\u207a`. Reference result: 11 pairs."
         },
@@ -3880,6 +5030,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "20.re",
+            "20.rsm"
+          ],
           "description": "Language: `created \u00b7 hasChild\u207a \u00b7 isMarriedTo\u207a`. Reference result: 3,451 pairs."
         },
         {
@@ -3888,6 +5042,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "21.re",
+            "21.rsm"
           ],
           "description": "Language: `created \u00b7 influences\u207a \u00b7 isMarriedTo\u207a`. Reference result: 3,027 pairs."
         },
@@ -3898,6 +5056,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "22.re",
+            "22.rsm"
+          ],
           "description": "Language: `created \u00b7 influences\u207a \u00b7 hasChild\u207a`. Reference result: 548 pairs."
         },
         {
@@ -3906,6 +5068,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "23.re",
+            "23.rsm"
           ],
           "description": "Language: `created \u00b7 isMarriedTo\u207a \u00b7 hasChild\u207a`. Reference result: 3,648 pairs."
         },
@@ -3916,6 +5082,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "24.re",
+            "24.rsm"
+          ],
           "description": "Language: `hasChild \u00b7 influences\u207a \u00b7 isMarriedTo\u207a`. Reference result: 20,908 pairs."
         },
         {
@@ -3924,6 +5094,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "25.re",
+            "25.rsm"
           ],
           "description": "Language: `hasChild \u00b7 influences\u207a \u00b7 hasChild\u207a`. Reference result: 6,716 pairs."
         },
@@ -3934,6 +5108,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "26.re",
+            "26.rsm"
+          ],
           "description": "Language: `hasChild \u00b7 isMarriedTo\u207a \u00b7 hasChild\u207a`. Reference result: 1,640,425 pairs."
         },
         {
@@ -3942,6 +5120,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "27.re",
+            "27.rsm"
           ],
           "description": "Language: `hasChild \u00b7 hasChild\u207a \u00b7 isMarriedTo\u207a`. Reference result: 1,539,124 pairs."
         },
@@ -3952,6 +5134,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "28.re",
+            "28.rsm"
+          ],
           "description": "Language: `influences \u00b7 hasChild\u207a \u00b7 isMarriedTo\u207a`. Reference result: 2,424 pairs."
         },
         {
@@ -3960,6 +5146,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "29.re",
+            "29.rsm"
           ],
           "description": "Language: `influences \u00b7 isMarriedTo\u207a \u00b7 hasChild\u207a`. Reference result: 3,064 pairs."
         },
@@ -3970,6 +5160,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "3.re",
+            "3.rsm"
+          ],
           "description": "Language: `happenedIn \u00b7 hasCapital\u207a \u00b7 owns\u207a`. Reference result: 4,448 pairs."
         },
         {
@@ -3978,6 +5172,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "30.re",
+            "30.rsm"
           ],
           "description": "Language: `influences \u00b7 influences\u207a \u00b7 isMarriedTo\u207a`. Reference result: 812,005 pairs."
         },
@@ -3988,6 +5186,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "31.re",
+            "31.rsm"
+          ],
           "description": "Language: `influences \u00b7 influences\u207a \u00b7 hasChild\u207a`. Reference result: 252,933 pairs."
         },
         {
@@ -3996,6 +5198,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "32.re",
+            "32.rsm"
           ],
           "description": "Language: `isKnownFor \u00b7 hasChild\u207a \u00b7 isMarriedTo\u207a`. Reference result: 14 pairs."
         },
@@ -4006,6 +5212,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "33.re",
+            "33.rsm"
+          ],
           "description": "Language: `isKnownFor \u00b7 isMarriedTo\u207a \u00b7 hasChild\u207a`. Reference result: 29 pairs."
         },
         {
@@ -4014,6 +5224,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "34.re",
+            "34.rsm"
           ],
           "description": "Language: `isKnownFor \u00b7 influences\u207a \u00b7 isMarriedTo\u207a`. Reference result: 8,224 pairs."
         },
@@ -4024,6 +5238,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "35.re",
+            "35.rsm"
+          ],
           "description": "Language: `isKnownFor \u00b7 influences\u207a \u00b7 hasChild\u207a`. Reference result: 3,917 pairs."
         },
         {
@@ -4032,6 +5250,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "36.re",
+            "36.rsm"
           ],
           "description": "Language: `isMarriedTo \u00b7 influences\u207a \u00b7 isMarriedTo\u207a`. Reference result: 59,204 pairs."
         },
@@ -4042,6 +5264,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "37.re",
+            "37.rsm"
+          ],
           "description": "Language: `isMarriedTo \u00b7 influences\u207a \u00b7 hasChild\u207a`. Reference result: 17,986 pairs."
         },
         {
@@ -4050,6 +5276,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "38.re",
+            "38.rsm"
           ],
           "description": "Language: `isMarriedTo \u00b7 hasChild\u207a \u00b7 isMarriedTo\u207a`. Reference result: 1,420,359 pairs."
         },
@@ -4060,6 +5290,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "39.re",
+            "39.rsm"
+          ],
           "description": "Language: `isMarriedTo \u00b7 isMarriedTo\u207a \u00b7 hasChild\u207a`. Reference result: 1,714,168 pairs."
         },
         {
@@ -4068,6 +5302,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "4.re",
+            "4.rsm"
           ],
           "description": "Language: `happenedIn \u00b7 hasCapital\u207a \u00b7 participatedIn\u207a`. Reference result: 2,902 pairs."
         },
@@ -4078,6 +5316,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "5.re",
+            "5.rsm"
+          ],
           "description": "Language: `happenedIn \u00b7 dealsWith\u207a \u00b7 hasCapital\u207a`. Reference result: 52,122 pairs."
         },
         {
@@ -4086,6 +5328,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "6.re",
+            "6.rsm"
           ],
           "description": "Language: `isCitizenOf \u00b7 hasCapital\u207a \u00b7 created\u207a`. Reference result: 0 pairs."
         },
@@ -4096,6 +5342,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "7.re",
+            "7.rsm"
+          ],
           "description": "Language: `isCitizenOf \u00b7 hasCapital\u207a \u00b7 owns\u207a`. Reference result: 88,062 pairs."
         },
         {
@@ -4105,6 +5355,10 @@
             "re",
             "rsm"
           ],
+          "files": [
+            "8.re",
+            "8.rsm"
+          ],
           "description": "Language: `isCitizenOf \u00b7 hasCapital\u207a \u00b7 participatedIn\u207a`. Reference result: 12,249 pairs."
         },
         {
@@ -4113,6 +5367,10 @@
           "representations": [
             "re",
             "rsm"
+          ],
+          "files": [
+            "9.re",
+            "9.rsm"
           ],
           "description": "Language: `isCitizenOf \u00b7 dealsWith\u207a \u00b7 hasCapital\u207a`. Reference result: 369,903 pairs."
         }
@@ -4132,6 +5390,9 @@
           "representations": [
             "mcfg"
           ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
           "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
@@ -4139,6 +5400,9 @@
           "name": "g2_plus",
           "representations": [
             "mcfg"
+          ],
+          "files": [
+            "g2_plus.mcfg"
           ],
           "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
@@ -4157,6 +5421,9 @@
           "name": "prov_derivation",
           "representations": [
             "cnf"
+          ],
+          "files": [
+            "prov_derivation.cnf"
           ],
           "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }

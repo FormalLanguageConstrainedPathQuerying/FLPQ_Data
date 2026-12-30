@@ -124,7 +124,7 @@ def render_queries_section(info: GraphInfo, by_query: dict) -> str:
     >>> from flpq_data.dataset.registry import GraphInfo, QueryInfo
     >>> info = GraphInfo(
     ...     "g", "c", 1, 1, 0.001, 1000, "0" * 64,
-    ...     (QueryInfo("cfpq", "q1", ("cnf",), "desc"),),
+    ...     (QueryInfo("cfpq", "q1", ("cnf",), ("q1.cnf",), "desc"),),
     ... )
     >>> text = render_queries_section(info, {("g", "q1"): 7})
     >>> text.splitlines()[0]

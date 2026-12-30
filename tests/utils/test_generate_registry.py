@@ -1,11 +1,12 @@
 import io
 import pathlib
+import tarfile
 
 import pytest
 from generate_registry import (
-    _download,
     _sha256,
     archive_record,
+    build_record,
     build_registry,
     write_registry,
 )
@@ -82,18 +83,21 @@ def test_archive_record(tmp_path):
             "class": "cfpq",
             "name": "q1",
             "representations": ["cnf", "rsm"],
+            "files": ["q.cnf", "q.rsm"],
             "description": "The first query.",
         },
         {
             "class": "cfpq",
             "name": "q2",
             "representations": ["cnf"],
+            "files": ["q.cnf"],
             "description": "The second query.",
         },
         {
             "class": "rpq",
             "name": "r1",
             "representations": ["re"],
+            "files": ["r.re"],
             "description": "The third query.",
         },
     ]
@@ -108,6 +112,7 @@ def test_archive_record_dedupes_representations(tmp_path):
     record = archive_record(root)
     q1 = next(q for q in record["queries"] if q["name"] == "q1")
     assert q1["representations"] == ["cnf", "rsm"]
+    assert q1["files"] == ["q.cnf", "q.rsm", "q_optimized.cnf"]
 
 
 def test_archive_record_description_joins_lines(tmp_path):
@@ -224,6 +229,38 @@ def test_build_registry_category_conflict(monkeypatch, tmp_path):
         build_registry(tmp_path)
 
 
+def test_build_registry_resumes_from_cache(monkeypatch, tmp_path):
+    import generate_registry
+
+    monkeypatch.setattr(
+        generate_registry, "load_rows", lambda path: _rows([("g1", "c1"), ("g2", "c2")])
+    )
+    cache = tmp_path / "cache.json"
+    calls = []
+
+    def fake_build_record(name, url, workdir):
+        calls.append(name)
+        return {
+            "num_nodes": 1,
+            "num_edges": 0,
+            "size_mb": 0.001,
+            "size_bytes": 1000,
+            "sha256": "x" * 64,
+            "queries": [],
+        }
+
+    monkeypatch.setattr(generate_registry, "build_record", fake_build_record)
+    build_registry(tmp_path, cache_path=cache)
+    assert calls == ["g1", "g2"]
+
+    def boom(name, url, workdir):
+        raise RuntimeError("must not be called")
+
+    monkeypatch.setattr(generate_registry, "build_record", boom)
+    registry = build_registry(tmp_path, cache_path=cache)
+    assert list(registry["graphs"]) == ["g1", "g2"]
+
+
 def test_build_registry_all_or_nothing(monkeypatch, tmp_path):
     import generate_registry
 
@@ -248,26 +285,84 @@ def test_build_registry_all_or_nothing(monkeypatch, tmp_path):
         build_registry(tmp_path)
 
 
-def test_download_retries_once(monkeypatch, tmp_path):
+def _tarball_bytes(root: pathlib.Path) -> bytes:
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w:gz") as tarball:
+        tarball.add(root, arcname=root.name)
+    return buffer.getvalue()
+
+
+def test_build_record_streams_queries_and_headers(monkeypatch, tmp_path):
     import generate_registry
 
+    root = tmp_path / "g"
+    _make_archive(root)
+    payload = _tarball_bytes(root)
+
+    def fake_get(url, stream=None, timeout=None):
+        assert timeout == (30.0, 60.0)
+        return _FakeResponse(payload)
+
+    monkeypatch.setattr(generate_registry.requests, "get", fake_get)
+    record = build_record("g", "https://example.com/g.tar.gz", tmp_path)
+    assert record["num_nodes"] == 3
+    assert record["num_edges"] == 3
+    assert record["size_bytes"] == len(payload)
+    assert record["sha256"] == _sha256_bytes(payload)
+    assert record["queries"][0]["files"] == ["q.cnf", "q.rsm"]
+    # The graph bodies are never materialized: only the workdir is left.
+    assert list(tmp_path.iterdir()) == [root]
+
+
+def _sha256_bytes(data: bytes) -> str:
+    import hashlib
+
+    return hashlib.sha256(data).hexdigest()
+
+
+def test_build_record_ignores_results_mtx_body(monkeypatch, tmp_path):
+    import generate_registry
+
+    root = tmp_path / "g"
+    _make_archive(root)
+    # A results.mtx body archive_record never reads: only its header
+    # matters, and the streaming extraction must not materialize it.
+    (root / "queries" / "cfpq" / "q1" / "results.mtx").write_text(
+        MTX + "3 3 2\n" + "0 1\n" * 100_000
+    )
+    payload = _tarball_bytes(root)
+
+    def fake_get(url, stream=None, timeout=None):
+        return _FakeResponse(payload)
+
+    monkeypatch.setattr(generate_registry.requests, "get", fake_get)
+    record = build_record("g", "https://example.com/g.tar.gz", tmp_path)
+    assert record["num_nodes"] == 3
+    assert record["num_edges"] == 3
+    assert record["queries"][0]["files"] == ["q.cnf", "q.rsm"]
+
+
+def test_build_record_retries_once(monkeypatch, tmp_path):
+    import generate_registry
+
+    root = tmp_path / "g"
+    _make_archive(root)
+    payload = _tarball_bytes(root)
     calls = []
 
     def fake_get(url, stream=None, timeout=None):
-        calls.append((url, timeout))
+        calls.append(url)
         if len(calls) == 1:
             raise ConnectionError("stalled")
-        return _FakeResponse(b"abc")
+        return _FakeResponse(payload)
 
     monkeypatch.setattr(generate_registry.requests, "get", fake_get)
-    archive = tmp_path / "a.tar.gz"
-    _download("https://example.com/a.tar.gz", archive)
-    assert archive.read_bytes() == b"abc"
+    record = build_record("g", "https://example.com/g.tar.gz", tmp_path)
+    assert record["num_nodes"] == 3
     assert len(calls) == 2
-    assert calls[0][1] == (30.0, 60.0)
 
 
-def test_download_failure_raises(monkeypatch, tmp_path):
+def test_build_record_failure_raises(monkeypatch, tmp_path):
     import generate_registry
 
     def fake_get(url, stream=None, timeout=None):
@@ -275,4 +370,4 @@ def test_download_failure_raises(monkeypatch, tmp_path):
 
     monkeypatch.setattr(generate_registry.requests, "get", fake_get)
     with pytest.raises(RuntimeError, match="download of .* failed"):
-        _download("https://example.com/a.tar.gz", tmp_path / "a.tar.gz")
+        build_record("g", "https://example.com/g.tar.gz", tmp_path)

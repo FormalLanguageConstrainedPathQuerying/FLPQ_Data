@@ -36,7 +36,19 @@ def test_registry_file_shape():
             "queries",
         }
         for query in record["queries"]:
-            assert set(query) == {"class", "name", "representations", "description"}
+            assert set(query) == {
+                "class",
+                "name",
+                "representations",
+                "files",
+                "description",
+            }
+            assert query["files"] == sorted(query["files"])
+            assert all(
+                pathlib.Path(name).suffix.lstrip(".") in query["representations"]
+                for name in query["files"]
+            )
+            assert "results.mtx" not in query["files"]
 
 
 def test_graph_names_count_and_sorted():
@@ -100,6 +112,11 @@ def test_queries_structure():
             # Unique formats (the optimized-variant .cnf of the
             # c_alias/java_points_to archives must not duplicate "cnf").
             assert len(query.representations) == len(set(query.representations))
+            assert query.files == tuple(sorted(query.files))
+            assert query.files
+            assert {
+                pathlib.Path(name).suffix.lstrip(".") for name in query.files
+            } == set(query.representations)
             assert query.description
     skos = graph_info("skos")
     cfpq = [query for query in skos.queries if query.query_class == "cfpq"]

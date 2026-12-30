@@ -36,7 +36,12 @@ class QueryInfo:
         The query name (the directory name under ``queries/<class>/``).
     representations : tuple[str, ...]
         The representation formats present for the query (e.g.
-        ``("cnf", "rsm")``), sorted.
+        ``("cnf", "rsm")``), sorted and unique.
+    files : tuple[str, ...]
+        The representation filenames in the query directory (canonical
+        and variant files, e.g. ``("c_alias.cnf",
+        "c_alias_muravev2024.cnf", "c_alias.rsm")``), sorted; excludes
+        ``results.mtx``.
     description : str
         The query description (the body of the query's section in the
         archive's ``queries/README.md``).
@@ -45,6 +50,7 @@ class QueryInfo:
     query_class: str
     name: str
     representations: tuple[str, ...]
+    files: tuple[str, ...]
     description: str
 
 
@@ -98,6 +104,7 @@ def _to_graph_info(name: str, record: dict) -> GraphInfo:
                 query_class=query["class"],
                 name=query["name"],
                 representations=tuple(query["representations"]),
+                files=tuple(query["files"]),
                 description=query["description"],
             )
             for query in record["queries"]

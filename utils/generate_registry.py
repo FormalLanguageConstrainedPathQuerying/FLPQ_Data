@@ -29,8 +29,8 @@ import hashlib
 import json
 import pathlib
 import shutil
+import tarfile
 import tempfile
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Optional, Sequence
 
 import requests
@@ -124,6 +124,8 @@ def archive_record(graph_dir: pathlib.Path) -> dict:
     (2, 1)
     >>> record["queries"][0]["representations"]
     ['cnf']
+    >>> record["queries"][0]["files"]
+    ['q.cnf']
     >>> record["queries"][0]["description"]
     'The query.'
 
@@ -132,8 +134,9 @@ def archive_record(graph_dir: pathlib.Path) -> dict:
     record : dict
         ``{"num_nodes": int, "num_edges": int, "queries": list[dict]}`` with
         one query entry per query dir: ``{"class", "name",
-        "representations", "description"}``, sorted by (class, name) and
-        with sorted, unique representation names.
+        "representations", "files", "description"}``, sorted by (class, name),
+        with sorted, unique representation names and sorted representation
+        filenames (canonical and variant files, excluding ``results.mtx``).
 
     Raises
     ------
@@ -177,18 +180,19 @@ def archive_record(graph_dir: pathlib.Path) -> dict:
     queries: list[dict] = []
     for class_name, query_dir in query_dirs:
         representations = {ext.lstrip(".") for ext in QUERY_CLASSES[class_name]}
-        reps = sorted(
-            {
-                p.suffix.lstrip(".")
-                for p in query_dir.iterdir()
-                if p.suffix.lstrip(".") in representations
-            }
+        files = sorted(
+            p.name
+            for p in query_dir.iterdir()
+            if p.is_file() and p.suffix.lstrip(".") in representations
         )
         queries.append(
             {
                 "class": class_name,
                 "name": query_dir.name,
-                "representations": reps,
+                "representations": sorted(
+                    {pathlib.Path(name).suffix.lstrip(".") for name in files}
+                ),
+                "files": files,
                 "description": _query_description(
                     readme_text, class_name, query_dir.name
                 ),
@@ -243,45 +247,99 @@ def _query_description(readme_text: str, class_name: str, name: str) -> str:
     return description
 
 
-def _download(url: str, archive: pathlib.Path) -> None:
-    """Downloads url to archive, streaming with a timeout and one retry.
+class _HashingReader:
+    """A read-only stream wrapper that hashes and counts the bytes read."""
 
-    A stalled connection must not hang the run: both the connect and the
-    read phases are bounded, and a failed attempt is retried once before
-    the error propagates (the partial file is overwritten on the retry).
+    def __init__(self, raw) -> None:
+        self._raw = raw
+        self.digest = hashlib.sha256()
+        self.size = 0
 
-    Parameters
-    ----------
-    url : str
-        The public URL of the archive.
-    archive : Path
-        The destination file (overwritten).
+    def read(self, size: int = -1) -> bytes:
+        # Never return more than one chunk: tarfile/gzip may ask for
+        # everything at once, and a multi-GB archive must not be
+        # materialized in memory. Short reads are legal for raw streams.
+        if size < 0:
+            size = 1 << 20
+        data = self._raw.read(size)
+        self.digest.update(data)
+        self.size += len(data)
+        return data
 
-    Raises
-    ------
-    RuntimeError
-        If the download fails twice.
+    def read1(self, size: int = -1) -> bytes:
+        return self.read(size)
+
+    def tell(self) -> int:
+        return self.size
+
+    def seek(self, *args: object) -> int:
+        raise OSError("the download stream is not seekable")
+
+    def write(self, data: bytes) -> int:
+        raise OSError("the download stream is read-only")
+
+    def close(self) -> None:
+        pass
+
+
+def _extract_streaming(tf, extract_dir: pathlib.Path) -> pathlib.Path:
+    """Extract only what :func:`archive_record` needs from a tar stream.
+
+    ``queries/`` is extracted in full except for ``.mtx`` files (the
+    per-query ``results.mtx``), which like ``graph/*.mtx`` are reduced
+    to a stub holding only their first three lines — the header
+    :func:`mtx_file_header` reads; ``archive_record`` never reads
+    ``results.mtx`` bodies. Every other member is skipped. The archive
+    must contain a single top-level directory.
     """
-    last_error: Optional[Exception] = None
-    for _ in range(2):
-        try:
-            with requests.get(url, stream=True, timeout=(30.0, 60.0)) as r:
-                r.raise_for_status()
-                with archive.open("wb") as f:
-                    shutil.copyfileobj(r.raw, f)
-            return
-        except Exception as error:
-            last_error = error
-    raise RuntimeError(f"download of {url} failed: {last_error}")
+    top: Optional[str] = None
+    for member in tf:
+        parts = member.name.split("/")
+        if top is None:
+            top = parts[0]
+        elif parts[0] != top:
+            raise ValueError(
+                "Archive must contain a single top-level directory, "
+                f"found {top!r} and {parts[0]!r}"
+            )
+        if len(parts) < 2 or ".." in parts or not member.isfile():
+            continue
+        assert top is not None
+        rel = parts[1:]
+        dest = extract_dir / top / pathlib.Path(*rel)
+        if rel[0] == "queries" and not rel[-1].endswith(".mtx"):
+            source = tf.extractfile(member)
+            if source is None:
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(source.read())
+        elif rel[-1].endswith(".mtx"):
+            source = tf.extractfile(member)
+            if source is None:
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with dest.open("wb") as out:
+                for _ in range(3):
+                    line = source.readline()
+                    if not line:
+                        break
+                    out.write(line)
+    if top is None:
+        raise ValueError(
+            "Archive must contain a single top-level directory, found none"
+        )
+    return extract_dir / top
 
 
 def build_record(name: str, url: str, workdir: pathlib.Path) -> dict:
     """Downloads one archive and returns its full registry record fields.
 
-    The archive is streamed to ``workdir`` (see :func:`_download`), hashed
-    and sized while on disk, then unpacked for :func:`archive_record`; the
-    temp files are removed again, so ``workdir`` may be shared between
-    concurrent calls (one per graph name).
+    The archive is streamed from ``url`` (bounded connect/read timeouts,
+    one retry) and hashed and sized as it passes through; only
+    ``queries/`` and the MTX headers are materialized (see
+    :func:`_extract_streaming`), so peak disk use is one archive's
+    query tree regardless of graph size. The temp files are removed
+    again, so ``workdir`` holds at most one graph at a time.
 
     Parameters
     ----------
@@ -290,7 +348,7 @@ def build_record(name: str, url: str, workdir: pathlib.Path) -> dict:
     url : str
         The public URL of the archive.
     workdir : Path
-        A writable directory for the temp archive and extraction.
+        A writable directory for the temp extraction.
 
     Returns
     -------
@@ -301,42 +359,48 @@ def build_record(name: str, url: str, workdir: pathlib.Path) -> dict:
 
     Raises
     ------
+    RuntimeError
+        If the download fails twice.
     ValueError
         If the archive does not contain a single top-level directory.
     """
-    archive = workdir / f"{name}.tar.gz"
-    _download(url, archive)
-
-    size = archive.stat().st_size
-    sha256 = _sha256(archive)
-
-    extract_dir = pathlib.Path(tempfile.mkdtemp(dir=workdir))
-    try:
-        shutil.unpack_archive(archive, extract_dir)
-        entries = list(extract_dir.iterdir())
-        if len(entries) != 1 or not entries[0].is_dir():
-            raise ValueError(
-                f"Archive {name} must contain a single top-level directory, "
-                f"found {entries=}"
-            )
-        record = archive_record(entries[0])
-    finally:
-        shutil.rmtree(extract_dir, ignore_errors=True)
-        archive.unlink()
-
-    record["size_mb"] = round(size / 1_000_000, 3)
-    record["size_bytes"] = size
-    record["sha256"] = sha256
-    return record
+    last_error: Optional[Exception] = None
+    for _ in range(2):
+        extract_dir = pathlib.Path(tempfile.mkdtemp(dir=workdir))
+        try:
+            with requests.get(url, stream=True, timeout=(30.0, 60.0)) as r:
+                r.raise_for_status()
+                reader = _HashingReader(r.raw)
+                with tarfile.open(fileobj=reader, mode="r|gz") as tf:
+                    root = _extract_streaming(tf, extract_dir)
+                record = archive_record(root)
+            record["size_mb"] = round(reader.size / 1_000_000, 3)
+            record["size_bytes"] = reader.size
+            record["sha256"] = reader.digest.hexdigest()
+            return record
+        except Exception as error:
+            last_error = error
+        finally:
+            shutil.rmtree(extract_dir, ignore_errors=True)
+    raise RuntimeError(f"download of {url} failed: {last_error}")
 
 
-def build_registry(workdir: pathlib.Path) -> dict:
+def build_registry(
+    workdir: pathlib.Path, cache_path: Optional[pathlib.Path] = None
+) -> dict:
     """Builds the full registry of the current dataset version.
 
     The graph list and categories come from :data:`REGISTRY_CSV` (one
     category per graph — a conflict is an error); every archive is fetched
-    concurrently from ``DATASET_URL``. All-or-nothing: if any archive fails,
+    sequentially from ``DATASET_URL`` (one at a time, so peak disk use is
+    a single archive's query tree). All-or-nothing: if any archive fails,
     nothing is returned and the failures are listed in the error.
+
+    When ``cache_path`` is given, successful per-graph records are
+    persisted there after each graph, so a long run interrupted by a
+    failure or a kill resumes from the last completed graph instead of
+    re-downloading the whole dataset. The cache is keyed by graph name
+    under the current (immutable) dataset version prefix.
 
     Parameters
     ----------
@@ -371,17 +435,23 @@ def build_registry(workdir: pathlib.Path) -> dict:
     names = sorted(category)
     records: dict[str, dict] = {}
     failures: list[str] = []
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        futures = {}
-        for name in names:
-            url = DATASET_URL + f"{name}.tar.gz"
-            futures[pool.submit(build_record, name, url, workdir)] = name
-        for future in as_completed(futures):
-            name = futures[future]
-            try:
-                records[name] = future.result()
-            except Exception as error:
-                failures.append(f"{name}: {error}")
+    cache: dict[str, dict] = {}
+    if cache_path is not None and cache_path.is_file():
+        cache = json.loads(cache_path.read_text(encoding="utf-8"))
+    for name in names:
+        if name in cache:
+            records[name] = cache[name]
+            continue
+        try:
+            records[name] = build_record(name, DATASET_URL + f"{name}.tar.gz", workdir)
+        except Exception as error:
+            failures.append(f"{name}: {error}")
+            continue
+        if cache_path is not None:
+            cache[name] = records[name]
+            cache_path.write_text(
+                json.dumps(cache, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
 
     if failures:
         raise RuntimeError(
@@ -446,7 +516,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     try:
         with tempfile.TemporaryDirectory() as workdir:
-            registry = build_registry(pathlib.Path(workdir))
+            cache_path = (
+                pathlib.Path(tempfile.gettempdir())
+                / f"flpq-registry-cache-{DATASET_VERSION}.json"
+            )
+            registry = build_registry(pathlib.Path(workdir), cache_path=cache_path)
     except RuntimeError as error:
         print(f"error: {error}")
         return 1

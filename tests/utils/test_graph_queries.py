@@ -14,7 +14,13 @@ from flpq_data.dataset.registry import GraphInfo, QueryInfo
 
 
 def _q(cls: str, name: str, reps: tuple, desc: str) -> QueryInfo:
-    return QueryInfo(query_class=cls, name=name, representations=reps, description=desc)
+    return QueryInfo(
+        query_class=cls,
+        name=name,
+        representations=reps,
+        files=tuple(f"{name}.{rep}" for rep in reps),
+        description=desc,
+    )
 
 
 def _info(name: str, category: str, queries: tuple) -> GraphInfo:
