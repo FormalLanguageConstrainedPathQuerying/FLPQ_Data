@@ -173,7 +173,137 @@ def test_representation_not_named_after_query_dir(tmp_path):
 
     problems = validate_archive(tree)
 
-    assert any("must be named after the query directory" in p for p in problems)
+    assert any("must be named" in p and "s.cnf" in p for p in problems)
+
+
+def test_cnf_variant_is_accepted(tmp_path):
+    tree = _valid_tree(tmp_path)
+    query = tree / "queries" / "cfpq" / "s"
+    (query / "s_muravev2024.cnf").write_text((query / "s.cnf").read_text())
+
+    assert validate_archive(tree) == []
+
+
+def test_second_rsm_variant_is_accepted(tmp_path):
+    tree = _valid_tree(tmp_path)
+    query = tree / "queries" / "cfpq" / "s"
+    (query / "s.rsm").write_text("S -> a*")
+    (query / "s_alt.rsm").write_text("S -> a*")
+
+    assert validate_archive(tree) == []
+
+
+def test_rpq_re_variant_and_second_rsm_are_accepted(tmp_path):
+    tree = _valid_tree(tmp_path)
+    query = tree / "queries" / "rpq" / "q"
+    query.mkdir(parents=True)
+    (query / "q.re").write_text("a*")
+    (query / "q_alt.re").write_text("a*")
+    (query / "q.rsm").write_text("S -> a*")
+    (query / "results.mtx").write_text(RESULTS)
+    (tree / "queries" / "README.md").write_text(
+        "# Queries for g\n\n## cfpq/s\n- Language: a*.\n\n## rpq/q\n- Language: a*.\n"
+    )
+
+    assert validate_archive(tree) == []
+
+
+def test_mcfpq_variant_is_accepted(tmp_path):
+    tree = _valid_tree(tmp_path)
+    query = tree / "queries" / "mcfpq" / "m"
+    query.mkdir(parents=True)
+    (query / "m.mcfg").write_text("A(a)\nS(x1) <- A(x1)")
+    (query / "m_alt.mcfg").write_text("A(a)\nS(x1) <- A(x1)")
+    (query / "results.mtx").write_text(RESULTS)
+    (tree / "queries" / "README.md").write_text(
+        "# Queries for g\n\n## cfpq/s\n- Language: a*.\n\n## mcfpq/m\n- Language: a.\n"
+    )
+
+    assert validate_archive(tree) == []
+
+
+def test_variant_without_canonical_is_rejected(tmp_path):
+    tree = _valid_tree(tmp_path)
+    query = tree / "queries" / "cfpq" / "s"
+    (query / "s.cnf").rename(query / "s_muravev2024.cnf")
+
+    problems = validate_archive(tree)
+
+    assert any("missing canonical file s.cnf" in p for p in problems)
+
+
+def test_bad_variant_name_is_rejected(tmp_path):
+    tree = _valid_tree(tmp_path)
+    query = tree / "queries" / "cfpq" / "s"
+    (query / "s_Muravev2024.cnf").write_text((query / "s.cnf").read_text())
+
+    problems = validate_archive(tree)
+
+    assert any("must be named" in p and "s_Muravev2024.cnf" in p for p in problems)
+
+
+def test_variant_terminal_mismatch_is_rejected(tmp_path):
+    tree = _valid_tree(tmp_path)
+    query = tree / "queries" / "cfpq" / "s"
+    (query / "s_muravev2024.cnf").write_text("S\tb\tN1\nN1\tb\n\nCount:\nS")
+
+    problems = validate_archive(tree)
+
+    assert any("use different terminal sets" in p for p in problems)
+
+
+def test_skeleton_problem_does_not_mask_query_problem(tmp_path):
+    tree = _valid_tree(tmp_path)
+    (tree / "notes.txt").write_text("extra")
+    (tree / "queries" / "cfpq" / "s" / "s.cnf").write_text("not a grammar")
+
+    problems = validate_archive(tree)
+
+    assert any("'notes.txt'" in p for p in problems)
+    assert any("cannot be parsed" in p for p in problems)
+
+
+def test_cache_sidecar_does_not_mask_naming_problem(tmp_path):
+    tree = _valid_tree(tmp_path)
+    (tree / "g.tar.gz").write_bytes(b"")
+    (tree / "g.tar.gz.sha256").write_text("deadbeef")
+    (tree / "queries" / "cfpq" / "s" / "s.cnf").rename(
+        tree / "queries" / "cfpq" / "s" / "other.cnf"
+    )
+
+    problems = validate_archive(tree)
+
+    assert any("'g.tar.gz'" in p for p in problems)
+    assert any("must be named" in p for p in problems)
+
+
+def test_partial_variant_is_accepted(tmp_path):
+    tree = _partial_tree(tmp_path)
+    query = tree / "queries" / "cfpq" / "s"
+    (query / "s_muravev2024.cnf").write_text((query / "s.cnf").read_text())
+
+    assert validate_archive(tree, partial=True) == []
+
+
+def test_partial_variant_terminal_mismatch_is_rejected(tmp_path):
+    tree = _partial_tree(tmp_path)
+    query = tree / "queries" / "cfpq" / "s"
+    (query / "s_muravev2024.cnf").write_text("S\tb\tN1\nN1\tb\n\nCount:\nS")
+
+    problems = validate_archive(tree, partial=True)
+
+    assert any("use different terminal sets" in p for p in problems)
+
+
+def test_partial_skeleton_problem_does_not_mask_parse(tmp_path):
+    tree = _partial_tree(tmp_path)
+    (tree / "notes.txt").write_text("extra")
+    (tree / "queries" / "cfpq" / "s" / "s.cnf").write_text("not a grammar")
+
+    problems = validate_archive(tree, partial=True)
+
+    assert any("'notes.txt'" in p for p in problems)
+    assert any("cannot be parsed" in p for p in problems)
 
 
 def test_results_mtx_wrong_dimensions(tmp_path):

@@ -8,9 +8,10 @@ directories grouped by class — each query directory holding every
 representation of the query plus one ``results.mtx`` with the constrained
 reachability facts — described in a common document.
 
-A partial archive provides new queries for an existing graph: it contains
-only ``queries/`` (the new query directories plus a ``README.md`` fragment
-with their sections) and is validated with ``--partial``.
+A partial archive provides new queries for an existing graph, or new
+representation files for a query the graph already has: it contains only
+``queries/`` (the new or affected query directories plus a ``README.md``
+fragment with their sections) and is validated with ``--partial``.
 
 The command-line entry point is installed with the package::
 
@@ -67,6 +68,9 @@ QUERY_CLASSES = {"cfpq": (".cnf", ".rsm"), "rpq": (".re", ".rsm"), "mcfpq": (".m
 
 _VARIABLE = re.compile(r"[a-z][0-9]+")
 
+#: A variant segment in a representation filename ``<query>_<variant>.<ext>``.
+_VARIANT = re.compile(r"[a-z][a-z0-9]*")
+
 
 def _query_terminals(path: pathlib.Path) -> set[str]:
     """Return the terminals used by one query representation file.
@@ -119,19 +123,27 @@ def _skeleton_problems(root: pathlib.Path) -> list[str]:
         problems.append(f"unexpected entry {name!r} (expected only {sorted(expected)})")
     for name in sorted(expected - entries):
         problems.append(f"missing entry {name!r}")
-    if problems:
-        return problems
 
     graph_dir = root / "graph"
-    if not any(
-        path.suffix == ".mtx" and path.is_file() for path in graph_dir.iterdir()
-    ):
-        problems.append("graph/ must contain at least one .mtx file")
-    for path in sorted(graph_dir.iterdir()):
-        if not path.is_file() or path.suffix != ".mtx":
-            problems.append(f"graph/{path.name}: only .mtx files are allowed in graph/")
+    if "graph" in entries and not graph_dir.is_dir():
+        problems.append("graph: must be a directory")
+    elif graph_dir.is_dir():
+        if not any(
+            path.suffix == ".mtx" and path.is_file() for path in graph_dir.iterdir()
+        ):
+            problems.append("graph/ must contain at least one .mtx file")
+        for path in sorted(graph_dir.iterdir()):
+            if not path.is_file() or path.suffix != ".mtx":
+                problems.append(
+                    f"graph/{path.name}: only .mtx files are allowed in graph/"
+                )
 
     queries_dir = root / "queries"
+    if "queries" in entries and not queries_dir.is_dir():
+        problems.append("queries: must be a directory")
+        return problems
+    if not queries_dir.is_dir():
+        return problems
     query_entries = {path.name for path in queries_dir.iterdir()}
     allowed = {"README.md", *QUERY_CLASSES}
     for name in sorted(query_entries - allowed):
@@ -172,10 +184,9 @@ def _partial_skeleton_problems(root: pathlib.Path) -> list[str]:
         )
     if "queries" not in entries:
         problems.append("missing entry 'queries'")
-    if problems:
-        return problems
-
     queries_dir = root / "queries"
+    if not queries_dir.is_dir():
+        return problems
     query_entries = {path.name for path in queries_dir.iterdir()}
     for name in sorted(query_entries - {"README.md", *QUERY_CLASSES}):
         problems.append(
@@ -186,6 +197,9 @@ def _partial_skeleton_problems(root: pathlib.Path) -> list[str]:
         problems.append("queries/README.md: missing")
     for cls in sorted(query_entries & set(QUERY_CLASSES)):
         cls_dir = queries_dir / cls
+        if not cls_dir.is_dir():
+            problems.append(f"queries/{cls}: must be a directory")
+            continue
         if not any(path.is_dir() for path in cls_dir.iterdir()):
             problems.append(
                 f"queries/{cls}/: a partial archive must add at least one query"
@@ -209,10 +223,16 @@ def _partial_skeleton_problems(root: pathlib.Path) -> list[str]:
 def _query_dir_problems(
     query_dir: pathlib.Path, cls: str, exts: tuple[str, ...]
 ) -> list[str]:
-    """Check one ``queries/<class>/<query>/`` directory."""
+    """Check one ``queries/<class>/<query>/`` directory.
+
+    Representation files are named ``<query>.<ext>`` (the canonical file
+    of a form) or ``<query>_<variant>.<ext>`` (a variant of that form);
+    every form present must have its canonical file.
+    """
     problems = []
     rel = f"queries/{cls}/{query_dir.name}"
-    has_representation = False
+    canonical: set[str] = set()
+    forms_present: set[str] = set()
     for path in sorted(query_dir.iterdir()):
         if not path.is_file():
             problems.append(f"{rel}/{path.name}: only files are allowed")
@@ -225,14 +245,26 @@ def _query_dir_problems(
                 "and results.mtx are allowed"
             )
             continue
-        has_representation = True
-        if path.stem != query_dir.name:
+        if path.stem == query_dir.name:
+            canonical.add(path.suffix)
+            forms_present.add(path.suffix)
+        elif path.stem.startswith(query_dir.name + "_") and _VARIANT.fullmatch(
+            path.stem[len(query_dir.name) + 1 :]
+        ):
+            forms_present.add(path.suffix)
+        else:
             problems.append(
-                f"{rel}/{path.name}: representation files must be named after "
-                f"the query directory (expected {query_dir.name}{path.suffix})"
+                f"{rel}/{path.name}: representation files must be named "
+                f"{query_dir.name}{path.suffix} (canonical) or "
+                f"{query_dir.name}_<variant>{path.suffix} (variant)"
             )
-    if not has_representation:
+    if not forms_present:
         problems.append(f"{rel}/: no {cls} representation file ({' or '.join(exts)})")
+    for suffix in sorted(forms_present - canonical):
+        problems.append(
+            f"{rel}/: missing canonical file {query_dir.name}{suffix} "
+            "(variants require a canonical file of the same form)"
+        )
     if not (query_dir / "results.mtx").is_file():
         problems.append(f"{rel}/: missing results.mtx")
     return problems
@@ -451,7 +483,10 @@ def _results_problems(root: pathlib.Path) -> list[str]:
 
 def _readme_problems(root: pathlib.Path) -> list[str]:
     """Check that README.md answers all the mandatory questions."""
-    text = (root / "README.md").read_text(encoding="utf-8")
+    readme = root / "README.md"
+    if not readme.is_file():
+        return []  # already reported by the skeleton check
+    text = readme.read_text(encoding="utf-8")
     headers = {line[3:].strip() for line in text.splitlines() if line.startswith("## ")}
     return [
         f"README.md: missing mandatory section '## {question}'"
@@ -531,7 +566,10 @@ def _query_problems(root: pathlib.Path) -> list[str]:
                         "transition may be labelled by a nonterminal)"
                     )
 
-    doc = (queries_dir / "README.md").read_text(encoding="utf-8")
+    doc_path = queries_dir / "README.md"
+    if not doc_path.is_file():
+        return problems  # already reported by the skeleton check
+    doc = doc_path.read_text(encoding="utf-8")
     sections = parse_readme_sections(doc)
 
     for name in sorted(set(sections) - set(existing)):
@@ -547,24 +585,28 @@ def _query_problems(root: pathlib.Path) -> list[str]:
 
 
 def _validate_root(root: pathlib.Path, partial: bool = False) -> list[str]:
-    """Validate the unpacked archive directory ``root``."""
+    """Validate the unpacked archive directory ``root``.
+
+    Skeleton problems do not suppress the deeper checks: each deeper
+    check is guarded on the parts of the tree it needs, so one bad
+    entry (e.g. a cache sidecar next to an unpacked tree) cannot hide
+    violations elsewhere.
+    """
     if partial:
         problems = _partial_skeleton_problems(root)
-        if problems:
-            return problems  # the deeper checks are meaningless without the skeleton
         problems.extend(_query_problems(root))
+        problems.extend(_same_dir_consistency_problems(root / "queries"))
         return problems
     problems = _skeleton_problems(root)
-    if problems:
-        return problems  # the deeper checks are meaningless without the skeleton
-    try:
-        # Fully consume the stream so the per-file nnz check fires; the
-        # edges themselves are discarded (only the parse errors matter).
-        for _ in iter_edges_from_mtx_dir(root / "graph"):
-            pass
-    except (ValueError, OSError) as error:
-        problems.append(f"graph/: {error}")
-    problems.extend(_mtx_range_problems(root / "graph"))
+    if (root / "graph").is_dir():
+        try:
+            # Fully consume the stream so the per-file nnz check fires; the
+            # edges themselves are discarded (only the parse errors matter).
+            for _ in iter_edges_from_mtx_dir(root / "graph"):
+                pass
+        except (ValueError, OSError) as error:
+            problems.append(f"graph/: {error}")
+        problems.extend(_mtx_range_problems(root / "graph"))
     problems.extend(_results_problems(root))
     problems.extend(_readme_problems(root))
     problems.extend(_query_problems(root))
