@@ -11,14 +11,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
-          "files": [
-            "prov_derivation.cnf"
-          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
     },
@@ -32,17 +32,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -56,17 +56,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -80,38 +80,38 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -125,17 +125,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -149,25 +149,25 @@
       "queries": [
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g1_plus.mcfg"
-          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g2_plus.mcfg"
-          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g2_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -181,17 +181,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -205,25 +205,25 @@
       "queries": [
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g1_plus.mcfg"
-          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g2_plus.mcfg"
-          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g2_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -237,38 +237,38 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -282,17 +282,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -306,17 +306,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -330,16 +330,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
-          "files": [
-            "aa.cnf",
-            "aa.rsm"
-          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
         }
       ]
     },
@@ -353,16 +353,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
-          "files": [
-            "vf.cnf",
-            "vf.rsm"
-          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
         }
       ]
     },
@@ -376,14 +376,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
-          "files": [
-            "prov_derivation.cnf"
-          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
     },
@@ -397,14 +397,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
-          "files": [
-            "prov_derivation.cnf"
-          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
     },
@@ -418,17 +418,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -442,17 +442,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -466,38 +466,38 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -511,17 +511,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -535,14 +535,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
-          "files": [
-            "prov_derivation.cnf"
-          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
     },
@@ -556,17 +556,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -580,25 +580,25 @@
       "queries": [
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g1_plus.mcfg"
-          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g2_plus.mcfg"
-          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g2_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -612,38 +612,38 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -657,17 +657,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -681,49 +681,49 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `broaderTransitive` edge.",
-          "files": [
-            "nested_parentheses_broaderTransitive.cnf"
-          ],
           "name": "nested_parentheses_broaderTransitive",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_broaderTransitive.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `broaderTransitive` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -737,25 +737,25 @@
       "queries": [
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g1_plus.mcfg"
-          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g2_plus.mcfg"
-          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g2_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -769,25 +769,25 @@
       "queries": [
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g1_plus.mcfg"
-          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g2_plus.mcfg"
-          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g2_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -801,25 +801,25 @@
       "queries": [
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g1_plus.mcfg"
-          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g2_plus.mcfg"
-          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g2_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -833,14 +833,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
-          "files": [
-            "prov_derivation.cnf"
-          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
     },
@@ -854,14 +854,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
-          "files": [
-            "prov_derivation.cnf"
-          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
     },
@@ -875,38 +875,38 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -920,17 +920,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -944,17 +944,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -968,38 +968,38 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -1013,38 +1013,38 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -1058,49 +1058,49 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `broaderTransitive` edge.",
-          "files": [
-            "nested_parentheses_broaderTransitive.cnf"
-          ],
           "name": "nested_parentheses_broaderTransitive",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_broaderTransitive.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `broaderTransitive` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -1114,38 +1114,38 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -1159,38 +1159,38 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -1204,17 +1204,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1228,17 +1228,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1252,17 +1252,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1276,17 +1276,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1300,14 +1300,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
-          "files": [
-            "prov_derivation.cnf"
-          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
     },
@@ -1321,16 +1321,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
-          "files": [
-            "aa.cnf",
-            "aa.rsm"
-          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
         }
       ]
     },
@@ -1344,16 +1344,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
-          "files": [
-            "vf.cnf",
-            "vf.rsm"
-          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
         }
       ]
     },
@@ -1367,17 +1367,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1391,17 +1391,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1415,14 +1415,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
-          "files": [
-            "prov_derivation.cnf"
-          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
     },
@@ -1436,17 +1436,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1460,14 +1460,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions).",
-          "files": [
-            "name_resolution.cnf"
-          ],
           "name": "name_resolution",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "name_resolution.cnf"
+          ],
+          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions)."
         }
       ]
     },
@@ -1481,14 +1481,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
-          "files": [
-            "prov_derivation.cnf"
-          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
     },
@@ -1502,25 +1502,25 @@
       "queries": [
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g1_plus.mcfg"
-          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g2_plus.mcfg"
-          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g2_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -1534,14 +1534,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions).",
-          "files": [
-            "name_resolution.cnf"
-          ],
           "name": "name_resolution",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "name_resolution.cnf"
+          ],
+          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions)."
         }
       ]
     },
@@ -1555,17 +1555,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1579,17 +1579,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1603,17 +1603,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1627,16 +1627,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
-          "files": [
-            "aa.cnf",
-            "aa.rsm"
-          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
         }
       ]
     },
@@ -1650,16 +1650,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
-          "files": [
-            "vf.cnf",
-            "vf.rsm"
-          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
         }
       ]
     },
@@ -1673,17 +1673,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1697,14 +1697,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions).",
-          "files": [
-            "name_resolution.cnf"
-          ],
           "name": "name_resolution",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "name_resolution.cnf"
+          ],
+          "description": "Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions)."
         }
       ]
     },
@@ -1718,25 +1718,25 @@
       "queries": [
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g1_plus.mcfg"
-          ],
           "name": "g1_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g1_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_1^+)` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         },
         {
           "class": "mcfpq",
-          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).",
-          "files": [
-            "g2_plus.mcfg"
-          ],
           "name": "g2_plus",
           "representations": [
             "mcfg"
-          ]
+          ],
+          "files": [
+            "g2_plus.mcfg"
+          ],
+          "description": "Language: interleaved-Dyck reachability underapproximation `L(G_2^+)` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference)."
         }
       ]
     },
@@ -1750,17 +1750,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1774,17 +1774,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1798,17 +1798,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1822,17 +1822,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1846,17 +1846,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).",
+          "name": "java_points_to",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "java_points_to.cnf",
             "java_points_to.rsm",
             "java_points_to_muravev2024.cnf"
           ],
-          "name": "java_points_to",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1870,16 +1870,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
-          "files": [
-            "aa.cnf",
-            "aa.rsm"
-          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
         }
       ]
     },
@@ -1893,16 +1893,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
-          "files": [
-            "vf.cnf",
-            "vf.rsm"
-          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
         }
       ]
     },
@@ -1916,17 +1916,17 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).",
+          "name": "c_alias",
+          "representations": [
+            "cnf",
+            "rsm"
+          ],
           "files": [
             "c_alias.cnf",
             "c_alias.rsm",
             "c_alias_muravev2024.cnf"
           ],
-          "name": "c_alias",
-          "representations": [
-            "cnf",
-            "rsm"
-          ]
+          "description": "Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page)."
         }
       ]
     },
@@ -1940,16 +1940,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
-          "files": [
-            "aa.cnf",
-            "aa.rsm"
-          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
         }
       ]
     },
@@ -1963,16 +1963,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
-          "files": [
-            "vf.cnf",
-            "vf.rsm"
-          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
         }
       ]
     },
@@ -1986,14 +1986,14 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`).",
-          "files": [
-            "prov_derivation.cnf"
-          ],
           "name": "prov_derivation",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "prov_derivation.cnf"
+          ],
+          "description": "Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (`wasDerivedFrom`, `specializationOf`, `wasGeneratedBy`, `used`)."
         }
       ]
     },
@@ -2007,16 +2007,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
-          "files": [
-            "aa.cnf",
-            "aa.rsm"
-          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
         }
       ]
     },
@@ -2030,16 +2030,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields).",
-          "files": [
-            "vf.cnf",
-            "vf.rsm"
-          ],
           "name": "vf",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "vf.cnf",
+            "vf.rsm"
+          ],
+          "description": "Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the `f_i` family distinguishes struct fields)."
         }
       ]
     },
@@ -2053,38 +2053,38 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -2098,38 +2098,38 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` edge.",
-          "files": [
-            "nested_parentheses_subClassOf.cnf"
-          ],
           "name": "nested_parentheses_subClassOf",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` edge."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges.",
-          "files": [
-            "nested_parentheses_subClassOf_type.cnf",
-            "nested_parentheses_subClassOf_type.rsm"
-          ],
           "name": "nested_parentheses_subClassOf_type",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_subClassOf_type.cnf",
+            "nested_parentheses_subClassOf_type.rsm"
+          ],
+          "description": "Nested-parentheses paths over the `subClassOf` and `type` edges."
         },
         {
           "class": "cfpq",
-          "description": "Nested-parentheses paths over the `type` edge.",
-          "files": [
-            "nested_parentheses_type.cnf"
-          ],
           "name": "nested_parentheses_type",
           "representations": [
             "cnf"
-          ]
+          ],
+          "files": [
+            "nested_parentheses_type.cnf"
+          ],
+          "description": "Nested-parentheses paths over the `type` edge."
         }
       ]
     },
@@ -2143,16 +2143,16 @@
       "queries": [
         {
           "class": "cfpq",
-          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts).",
-          "files": [
-            "aa.cnf",
-            "aa.rsm"
-          ],
           "name": "aa",
           "representations": [
             "cnf",
             "rsm"
-          ]
+          ],
+          "files": [
+            "aa.cnf",
+            "aa.rsm"
+          ],
+          "description": "Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the `call_i` / `ret_i` families track calling contexts)."
         }
       ]
     },

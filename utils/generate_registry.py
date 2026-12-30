@@ -460,7 +460,19 @@ def build_registry(
             "size_mb": records[name]["size_mb"],
             "size_bytes": records[name]["size_bytes"],
             "sha256": records[name]["sha256"],
-            "queries": records[name]["queries"],
+            # Rebuild each query in canonical key order: cached records
+            # round-trip through sort_keys JSON and would otherwise
+            # reorder the keys of registry.json.
+            "queries": [
+                {
+                    "class": query["class"],
+                    "name": query["name"],
+                    "representations": query["representations"],
+                    "files": query["files"],
+                    "description": query["description"],
+                }
+                for query in records[name]["queries"]
+            ],
         }
         for name in names
     }
