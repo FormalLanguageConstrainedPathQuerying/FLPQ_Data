@@ -54,9 +54,9 @@ def _make_archive(root: pathlib.Path) -> None:
     (root / "graph" / "a.mtx").write_text(MTX + "3 3 2\n0 1\n1 2\n")
     (root / "graph" / "b.mtx").write_text(MTX + "3 3 1\n2 0\n")
     for query, files in {
-        "cfpq/q1": ["q.cnf", "q.rsm", "results.mtx"],
-        "cfpq/q2": ["q.cnf", "results.mtx"],
-        "rpq/r1": ["r.re", "results.mtx"],
+        "cfpq/q1": ["q1.cnf", "q1.rsm", "results.mtx"],
+        "cfpq/q2": ["q2.cnf", "results.mtx"],
+        "rpq/r1": ["r1.re", "results.mtx"],
     }.items():
         (root / "queries" / query).mkdir(parents=True)
         for name in files:
@@ -83,21 +83,21 @@ def test_archive_record(tmp_path):
             "class": "cfpq",
             "name": "q1",
             "representations": ["cnf", "rsm"],
-            "files": ["q.cnf", "q.rsm"],
+            "files": ["q1.cnf", "q1.rsm"],
             "description": "The first query.",
         },
         {
             "class": "cfpq",
             "name": "q2",
             "representations": ["cnf"],
-            "files": ["q.cnf"],
+            "files": ["q2.cnf"],
             "description": "The second query.",
         },
         {
             "class": "rpq",
             "name": "r1",
             "representations": ["re"],
-            "files": ["r.re"],
+            "files": ["r1.re"],
             "description": "The third query.",
         },
     ]
@@ -108,11 +108,11 @@ def test_archive_record_dedupes_representations(tmp_path):
     _make_archive(root)
     # A second .cnf in the query dir (the optimized-variant grammar of the
     # c_alias/java_points_to archives) must not duplicate the format.
-    (root / "queries" / "cfpq" / "q1" / "q_optimized.cnf").write_text("")
+    (root / "queries" / "cfpq" / "q1" / "q1_optimized.cnf").write_text("")
     record = archive_record(root)
     q1 = next(q for q in record["queries"] if q["name"] == "q1")
     assert q1["representations"] == ["cnf", "rsm"]
-    assert q1["files"] == ["q.cnf", "q.rsm", "q_optimized.cnf"]
+    assert q1["files"] == ["q1.cnf", "q1.rsm", "q1_optimized.cnf"]
 
 
 def test_archive_record_description_joins_lines(tmp_path):
@@ -309,7 +309,7 @@ def test_build_record_streams_queries_and_headers(monkeypatch, tmp_path):
     assert record["num_edges"] == 3
     assert record["size_bytes"] == len(payload)
     assert record["sha256"] == _sha256_bytes(payload)
-    assert record["queries"][0]["files"] == ["q.cnf", "q.rsm"]
+    assert record["queries"][0]["files"] == ["q1.cnf", "q1.rsm"]
     # The graph bodies are never materialized: only the workdir is left.
     assert list(tmp_path.iterdir()) == [root]
 
@@ -339,7 +339,7 @@ def test_build_record_ignores_results_mtx_body(monkeypatch, tmp_path):
     record = build_record("g", "https://example.com/g.tar.gz", tmp_path)
     assert record["num_nodes"] == 3
     assert record["num_edges"] == 3
-    assert record["queries"][0]["files"] == ["q.cnf", "q.rsm"]
+    assert record["queries"][0]["files"] == ["q1.cnf", "q1.rsm"]
 
 
 def test_build_record_retries_once(monkeypatch, tmp_path):

@@ -44,6 +44,7 @@ from flpq_data.tools.check_archive_structure import (
     QUERY_CLASSES,
     _graph_dimensions,
     parse_readme_sections,
+    representation_files,
 )
 
 __all__ = [
@@ -179,20 +180,13 @@ def archive_record(graph_dir: pathlib.Path) -> dict:
 
     queries: list[dict] = []
     for class_name, query_dir in query_dirs:
-        representations = {ext.lstrip(".") for ext in QUERY_CLASSES[class_name]}
-        files = sorted(
-            p.name
-            for p in query_dir.iterdir()
-            if p.is_file() and p.suffix.lstrip(".") in representations
-        )
+        found = representation_files(query_dir, class_name)
         queries.append(
             {
                 "class": class_name,
                 "name": query_dir.name,
-                "representations": sorted(
-                    {pathlib.Path(name).suffix.lstrip(".") for name in files}
-                ),
-                "files": files,
+                "representations": sorted({f.form for f in found}),
+                "files": [f.path.name for f in found],
                 "description": _query_description(
                     readme_text, class_name, query_dir.name
                 ),

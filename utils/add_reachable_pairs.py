@@ -33,6 +33,7 @@ from config import MAIN_FOLDER
 from flpq_data.graphs.readwrite.mtx import mtx_file_header
 from flpq_data.tools.check_archive_structure import (
     QUERY_CLASSES,
+    classify_representation,
     unpack_single_dir,
     validate_archive,
 )
@@ -144,9 +145,7 @@ def derive_rows(root: pathlib.Path, graph: str, category: str) -> list[dict[str,
                 raise ValueError(
                     f"queries/{cls}/{query_dir.name}: no representation file"
                 )
-            if rep.stem != query_dir.name and not rep.stem.startswith(
-                query_dir.name + "_"
-            ):
+            if classify_representation(rep, query_dir.name) is None:
                 raise ValueError(
                     f"queries/{cls}/{query_dir.name}/{rep.name}: representation "
                     f"files must be named after the query directory "

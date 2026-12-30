@@ -17,10 +17,14 @@ Tools
 
    MANDATORY_README_SECTIONS
    QUERY_CLASSES
+   classify_representation
    parse_readme_sections
+   representation_files
    stored_reverse_forward
    unpack_single_dir
    validate_archive
+
+.. autoclass:: RepresentationFile
 
 .. _archive_structure:
 

@@ -13,7 +13,13 @@ from archive_helpers import (
     _valid_tree,
 )
 
-from flpq_data.tools.check_archive_structure import _audit, main, validate_archive
+from flpq_data.tools.check_archive_structure import (
+    _audit,
+    classify_representation,
+    main,
+    representation_files,
+    validate_archive,
+)
 
 
 def test_valid_directory_passes(tmp_path):
@@ -174,6 +180,40 @@ def test_representation_not_named_after_query_dir(tmp_path):
     problems = validate_archive(tree)
 
     assert any("must be named" in p and "s.cnf" in p for p in problems)
+
+
+def test_classify_representation():
+    assert classify_representation(pathlib.Path("q.cnf"), "q") == ("cnf", None)
+    assert classify_representation(pathlib.Path("q_muravev2024.cnf"), "q") == (
+        "cnf",
+        "muravev2024",
+    )
+    assert classify_representation(pathlib.Path("q_.cnf"), "q") is None
+    assert classify_representation(pathlib.Path("q_Alt.cnf"), "q") is None
+    assert classify_representation(pathlib.Path("q_alt_v2.cnf"), "q") is None
+    assert classify_representation(pathlib.Path("other.cnf"), "q") is None
+
+
+def test_representation_files_lists_forms_and_variants(tmp_path):
+    query = tmp_path / "q"
+    query.mkdir()
+    for name in ("q.cnf", "q_muravev2024.cnf", "q.rsm", "results.mtx", "other.cnf"):
+        (query / name).write_text("x")
+    found = representation_files(query, "cfpq")
+    assert [(f.form, f.variant, f.canonical) for f in found] == [
+        ("cnf", None, True),
+        ("rsm", None, True),
+        ("cnf", "muravev2024", False),
+    ]
+
+
+def test_representation_files_filters_by_class(tmp_path):
+    query = tmp_path / "q"
+    query.mkdir()
+    (query / "q.re").write_text("x")
+    (query / "q.rsm").write_text("x")
+    assert [f.form for f in representation_files(query, "rpq")] == ["re", "rsm"]
+    assert [f.form for f in representation_files(query, "cfpq")] == ["rsm"]
 
 
 def test_cnf_variant_is_accepted(tmp_path):

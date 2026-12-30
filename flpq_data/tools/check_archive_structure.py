@@ -26,6 +26,7 @@ import re
 import shutil
 import tarfile
 import tempfile
+from dataclasses import dataclass
 from typing import Optional, Sequence, Set, Union
 
 from pyformlang.rsa import RecursiveAutomaton as RSA
@@ -44,6 +45,9 @@ from flpq_data.queries.rpq.readwrite.rsa import rsa_from_text
 __all__ = [
     "MANDATORY_README_SECTIONS",
     "QUERY_CLASSES",
+    "RepresentationFile",
+    "classify_representation",
+    "representation_files",
     "stored_reverse_forward",
     "parse_readme_sections",
     "unpack_single_dir",
@@ -70,6 +74,94 @@ _VARIABLE = re.compile(r"[a-z][0-9]+")
 
 #: A variant segment in a representation filename ``<query>_<variant>.<ext>``.
 _VARIANT = re.compile(r"[a-z][a-z0-9]*")
+
+
+@dataclass(frozen=True)
+class RepresentationFile:
+    """One representation file of a query directory.
+
+    Attributes
+    ----------
+    path : Path
+        The file itself.
+    form : str
+        The representation form, identified by extension without the
+        dot (e.g. ``"cnf"``, ``"rsm"``, ``"re"``, ``"mcfg"``).
+    variant : str or None
+        The variant segment for a ``<query>_<variant>.<ext>`` file, or
+        None for the canonical ``<query>.<ext>`` file.
+    """
+
+    path: pathlib.Path
+    form: str
+    variant: Optional[str]
+
+    @property
+    def canonical(self) -> bool:
+        """Whether this is the canonical file of its form."""
+        return self.variant is None
+
+
+def classify_representation(
+    path: pathlib.Path, query_name: str
+) -> Optional[tuple[str, Optional[str]]]:
+    """Classify ``path`` as a representation file of query ``query_name``.
+
+    Returns ``(form, variant)`` — ``variant`` is None for the canonical
+    ``<query>.<ext>`` file — when the filename follows the
+    ``<query>.<ext>`` / ``<query>_<variant>.<ext>`` naming rule, and
+    None otherwise (a different stem, an empty or malformed variant
+    segment, or no extension).
+
+    Examples
+    --------
+    >>> import pathlib
+    >>> classify_representation(pathlib.Path("c_alias_muravev2024.cnf"), "c_alias")
+    ('cnf', 'muravev2024')
+    >>> classify_representation(pathlib.Path("c_alias.rsm"), "c_alias")
+    ('rsm', None)
+    >>> classify_representation(pathlib.Path("other.cnf"), "c_alias") is None
+    True
+    """
+    if path.stem == query_name:
+        return path.suffix.lstrip("."), None
+    prefix = query_name + "_"
+    if path.stem.startswith(prefix) and _VARIANT.fullmatch(path.stem[len(prefix) :]):
+        return path.suffix.lstrip("."), path.stem[len(prefix) :]
+    return None
+
+
+def representation_files(query_dir: pathlib.Path, cls: str) -> list[RepresentationFile]:
+    """Return the validly-named representation files of one query directory.
+
+    Only files whose extension belongs to ``cls`` (see
+    :data:`QUERY_CLASSES`) and whose name follows the
+    ``<query>.<ext>`` / ``<query>_<variant>.<ext>`` rule are included,
+    sorted by filename. ``results.mtx`` and misnamed files are excluded.
+
+    Examples
+    --------
+    >>> import pathlib, tempfile
+    >>> with tempfile.TemporaryDirectory() as tmp:
+    ...     d = pathlib.Path(tmp) / "q"
+    ...     d.mkdir()
+    ...     _ = (d / "q.cnf").write_text("x")
+    ...     _ = (d / "q_muravev2024.cnf").write_text("x")
+    ...     _ = (d / "q.rsm").write_text("x")
+    ...     _ = (d / "results.mtx").write_text("x")
+    ...     [(f.form, f.variant) for f in representation_files(d, "cfpq")]
+    [('cnf', None), ('rsm', None), ('cnf', 'muravev2024')]
+    """
+    exts = QUERY_CLASSES[cls]
+    found: list[RepresentationFile] = []
+    for path in sorted(query_dir.iterdir(), key=lambda p: p.name):
+        if not path.is_file() or path.suffix not in exts:
+            continue
+        classified = classify_representation(path, query_dir.name)
+        if classified is not None:
+            form, variant = classified
+            found.append(RepresentationFile(path, form, variant))
+    return found
 
 
 def _query_terminals(path: pathlib.Path) -> set[str]:
@@ -231,8 +323,7 @@ def _query_dir_problems(
     """
     problems = []
     rel = f"queries/{cls}/{query_dir.name}"
-    canonical: set[str] = set()
-    forms_present: set[str] = set()
+    valid = representation_files(query_dir, cls)
     for path in sorted(query_dir.iterdir()):
         if not path.is_file():
             problems.append(f"{rel}/{path.name}: only files are allowed")
@@ -244,27 +335,21 @@ def _query_dir_problems(
                 f"{rel}/{path.name}: only {' '.join(exts)} representation files "
                 "and results.mtx are allowed"
             )
-            continue
-        if path.stem == query_dir.name:
-            canonical.add(path.suffix)
-            forms_present.add(path.suffix)
-        elif path.stem.startswith(query_dir.name + "_") and _VARIANT.fullmatch(
-            path.stem[len(query_dir.name) + 1 :]
-        ):
-            forms_present.add(path.suffix)
-        else:
+        elif classify_representation(path, query_dir.name) is None:
             problems.append(
                 f"{rel}/{path.name}: representation files must be named "
                 f"{query_dir.name}{path.suffix} (canonical) or "
                 f"{query_dir.name}_<variant>{path.suffix} (variant)"
             )
+    forms_present = {f.form for f in valid}
     if not forms_present:
         problems.append(f"{rel}/: no {cls} representation file ({' or '.join(exts)})")
-    for suffix in sorted(forms_present - canonical):
-        problems.append(
-            f"{rel}/: missing canonical file {query_dir.name}{suffix} "
-            "(variants require a canonical file of the same form)"
-        )
+    for form in sorted(forms_present):
+        if not any(f.form == form and f.canonical for f in valid):
+            problems.append(
+                f"{rel}/: missing canonical file {query_dir.name}.{form} "
+                "(variants require a canonical file of the same form)"
+            )
     if not (query_dir / "results.mtx").is_file():
         problems.append(f"{rel}/: missing results.mtx")
     return problems
