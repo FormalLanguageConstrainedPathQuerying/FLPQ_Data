@@ -87,7 +87,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     parser.add_argument(
         "--dir",
         nargs="+",
-        default=["docs/cfpq/data", "docs/rpq/data"],
+        default=["docs/cfpq/data", "docs/rpq/data", "docs/mcfpq/data"],
         help="directories of per-graph .rst pages",
     )
     args = parser.parse_args(argv)

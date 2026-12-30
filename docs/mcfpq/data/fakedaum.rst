@@ -1791,13 +1791,13 @@ Queries
    * - g1_plus
      - mcfpq
      - Language: interleaved-Dyck reachability underapproximation ``L(G_1^+)`` (dimension 1, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).
-     - mcfg
+     - g1_plus.mcfg
      - :ref:`graphs_taint_analysis_interleaved_dyck`
      - 1132
    * - g2_plus
      - mcfpq
      - Language: interleaved-Dyck reachability underapproximation ``L(G_2^+)`` (dimension 2, rank 2), per Conrado et al. (POPL 2025, arXiv:2411.06383). Purpose: taint-analysis reachability (Table 4 reference).
-     - mcfg
+     - g2_plus.mcfg
      - :ref:`graphs_taint_analysis_interleaved_dyck`
      - 2276
 

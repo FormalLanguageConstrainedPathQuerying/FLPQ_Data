@@ -240,11 +240,18 @@ def _grammar_has_column(
 ) -> bool:
     """Returns whether a (column header, grammar file) pair covers grammar.
 
-    A None grammar file means the per-graph ``<graph>.cnf``.
+    A None grammar file means the per-graph ``<graph>.cnf``. A variant
+    file (``<query>_<variant>.<ext>``) is covered by the column of its
+    canonical file.
     """
-    return any(
-        (g is None and grammar == f"{graph}.cnf") or g == grammar for _, g in columns
-    )
+    stem = pathlib.PurePosixPath(grammar).stem
+    for _, g in columns:
+        if g is None:
+            if grammar == f"{graph}.cnf" or stem.startswith(f"{graph}_"):
+                return True
+        elif grammar == g or stem.startswith(pathlib.PurePosixPath(g).stem + "_"):
+            return True
+    return False
 
 
 def _grammar_column_problems(rows: list[dict]) -> list[str]:

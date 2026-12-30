@@ -70,6 +70,33 @@ def test_representation_file_prefers_cnf_over_rsm(tmp_path):
     assert rep.name == "q.cnf"
 
 
+def test_representation_file_prefers_canonical_over_variant(tmp_path):
+    d = tmp_path / "q"
+    d.mkdir()
+    (d / "q_muravev2024.cnf").write_text("x")
+    (d / "q.cnf").write_text("x")
+    rep = representation_file(d)
+    assert rep is not None
+    assert rep.name == "q.cnf"
+
+
+def test_representation_file_falls_back_to_variant(tmp_path):
+    d = tmp_path / "q"
+    d.mkdir()
+    (d / "q_muravev2024.cnf").write_text("x")
+    rep = representation_file(d)
+    assert rep is not None
+    assert rep.name == "q_muravev2024.cnf"
+
+
+def test_derive_rows_accepts_variant(tmp_path):
+    tree = _valid_tree(tmp_path)
+    query = tree / "queries" / "cfpq" / "s"
+    (query / "s_muravev2024.cnf").write_text((query / "s.cnf").read_text())
+    rows = derive_rows(tree, "g", "cat")
+    assert rows[0]["grammar"] == "s.cnf"
+
+
 def test_representation_file_falls_back_to_rsm(tmp_path):
     d = tmp_path / "q"
     d.mkdir()

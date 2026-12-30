@@ -69,12 +69,12 @@ def test_render_queries_section():
         "     - Reachable pairs",
     ]
     # The cfpq row: the canonical-grammar ref, the comma-joined
-    # representations, and the count.
+    # representation files, and the count.
     i = lines.index("   * - c_alias")
     assert lines[i + 1 : i + 6] == [
         "     - cfpq",
         "     - Alias analysis.",
-        "     - cnf, rsm",
+        "     - c_alias.cnf, c_alias.rsm",
         "     - :ref:`graphs_c_alias_analysis`",
         "     - 42",
     ]
@@ -84,7 +84,7 @@ def test_render_queries_section():
     assert lines[j + 1 : j + 6] == [
         "     - rpq",
         "     - Friend paths.",
-        "     - re",
+        "     - 1.re",
         "     - —",
         "     - not available",
     ]
@@ -101,7 +101,7 @@ def test_render_queries_section_mcfpq_canonical_grammar():
     assert lines[i + 1 : i + 6] == [
         "     - mcfpq",
         "     - Interleaved Dyck.",
-        "     - mcfg",
+        "     - g1_plus.mcfg",
         "     - :ref:`graphs_taint_analysis_interleaved_dyck`",
         "     - 42",
     ]

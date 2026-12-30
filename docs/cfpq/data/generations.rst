@@ -93,19 +93,19 @@ Queries
    * - nested_parentheses_subClassOf
      - cfpq
      - Nested-parentheses paths over the ``subClassOf`` edge.
-     - cnf
+     - nested_parentheses_subClassOf.cnf
      - :ref:`graphs_rdf`
      - 0
    * - nested_parentheses_subClassOf_type
      - cfpq
      - Nested-parentheses paths over the ``subClassOf`` and ``type`` edges.
-     - cnf, rsm
+     - nested_parentheses_subClassOf_type.cnf, nested_parentheses_subClassOf_type.rsm
      - :ref:`graphs_rdf`
      - 12
    * - nested_parentheses_type
      - cfpq
      - Nested-parentheses paths over the ``type`` edge.
-     - cnf
+     - nested_parentheses_type.cnf
      - :ref:`graphs_rdf`
      - 12
 

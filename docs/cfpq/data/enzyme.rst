@@ -87,25 +87,25 @@ Queries
    * - nested_parentheses_broaderTransitive
      - cfpq
      - Nested-parentheses paths over the ``broaderTransitive`` edge.
-     - cnf
+     - nested_parentheses_broaderTransitive.cnf
      - :ref:`graphs_rdf`
      - 14267542
    * - nested_parentheses_subClassOf
      - cfpq
      - Nested-parentheses paths over the ``subClassOf`` edge.
-     - cnf
+     - nested_parentheses_subClassOf.cnf
      - :ref:`graphs_rdf`
      - 394
    * - nested_parentheses_subClassOf_type
      - cfpq
      - Nested-parentheses paths over the ``subClassOf`` and ``type`` edges.
-     - cnf, rsm
+     - nested_parentheses_subClassOf_type.cnf, nested_parentheses_subClassOf_type.rsm
      - :ref:`graphs_rdf`
      - 396
    * - nested_parentheses_type
      - cfpq
      - Nested-parentheses paths over the ``type`` edge.
-     - cnf
+     - nested_parentheses_type.cnf
      - :ref:`graphs_rdf`
      - 3
 

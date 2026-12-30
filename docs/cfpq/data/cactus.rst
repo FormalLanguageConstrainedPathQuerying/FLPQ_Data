@@ -63,7 +63,7 @@ Queries
    * - aa
      - cfpq
      - Context-sensitive data-flow pairs: node pairs connected by a path matching the context-sensitive data-flow grammar (the ``call_i`` / ``ret_i`` families track calling contexts).
-     - cnf, rsm
+     - aa.cnf, aa.rsm
      - :ref:`graphs_context_sensitive_data_flow`
      - 47806209
 

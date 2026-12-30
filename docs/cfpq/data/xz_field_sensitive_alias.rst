@@ -63,7 +63,7 @@ Queries
    * - vf
      - cfpq
      - Field-sensitive alias pairs: node pairs connected by a path matching the field-sensitive alias grammar (the ``f_i`` family distinguishes struct fields).
-     - cnf, rsm
+     - vf.cnf, vf.rsm
      - :ref:`graphs_field_sensitive_alias`
      - 205164
 

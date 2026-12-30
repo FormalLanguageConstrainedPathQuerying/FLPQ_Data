@@ -73,12 +73,32 @@ def test_merge_appends_readme_sections(tmp_path):
 def test_merge_collision(tmp_path):
     existing = _valid_tree(tmp_path)
     partial = _partial_tree(tmp_path / "p")  # adds cfpq/s, which exists
+    (partial / "queries" / "cfpq" / "s" / "s.cnf").write_text(
+        "S\tb\tN1\nN1\tb\n\nCount:\nS"
+    )
     output = tmp_path / "out" / "g.tar.gz"
 
     problems = merge_archives(existing, partial, output)
 
-    assert any("already exists in the existing archive" in p for p in problems)
+    assert any("already exists" in p and "different content" in p for p in problems)
     assert not output.exists()
+
+
+def test_merge_adds_variant_to_existing_query(tmp_path):
+    existing = _valid_tree(tmp_path)
+    partial = _partial_tree(tmp_path / "p")  # cfpq/s, which exists
+    query = partial / "queries" / "cfpq" / "s"
+    (query / "s_muravev2024.cnf").write_text((query / "s.cnf").read_text())
+    output = tmp_path / "out" / "g.tar.gz"
+    output.parent.mkdir()
+
+    problems = merge_archives(existing, partial, output)
+
+    assert problems == []
+    merged = _unpacked(output, tmp_path / "u")
+    assert (merged / "queries" / "cfpq" / "s" / "s_muravev2024.cnf").is_file()
+    assert (merged / "queries" / "cfpq" / "s" / "s.cnf").is_file()
+    assert validate_archive(output) == []
 
 
 def test_merge_unregistered_query_is_reported(tmp_path):
@@ -265,6 +285,9 @@ def test_main_passes(tmp_path, capsys):
 def test_main_reports_problems(tmp_path, capsys):
     existing = _valid_tree(tmp_path)
     partial = _partial_tree(tmp_path / "p")  # collides on cfpq/s
+    (partial / "queries" / "cfpq" / "s" / "s.cnf").write_text(
+        "S\tb\tN1\nN1\tb\n\nCount:\nS"
+    )
     output = tmp_path / "out" / "g.tar.gz"
 
     assert main([str(existing), str(partial), "-o", str(output)]) == 1

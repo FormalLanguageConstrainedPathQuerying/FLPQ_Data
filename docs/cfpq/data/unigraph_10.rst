@@ -71,7 +71,7 @@ Queries
    * - unigraph_10
      - cfpq
      - Query ``unigraph_10`` of the unigraph_10 graph.
-     - cnf
+     - unigraph_10.cnf
      - :ref:`graphs_biological_uniprot`
      - not available
 

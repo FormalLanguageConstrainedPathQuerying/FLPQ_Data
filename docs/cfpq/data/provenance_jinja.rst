@@ -75,7 +75,7 @@ Queries
    * - prov_derivation
      - cfpq
      - Data-derivation chains: node pairs connected by a path matching the PROV derivation grammar (``wasDerivedFrom``, ``specializationOf``, ``wasGeneratedBy``, ``used``).
-     - cnf
+     - prov_derivation.cnf
      - :ref:`graphs_data_provenance`
      - 7436
 

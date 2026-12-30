@@ -69,7 +69,7 @@ Queries
    * - name_resolution
      - cfpq
      - Name-resolution paths in the stack graph: node pairs connected by a path matching the name-resolution grammar (push / pop transitions).
-     - cnf
+     - name_resolution.cnf
      - :ref:`graphs_name_resolution`
      - not available
 

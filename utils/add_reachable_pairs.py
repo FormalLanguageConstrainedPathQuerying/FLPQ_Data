@@ -71,22 +71,31 @@ def representation_file(query_dir: pathlib.Path) -> Optional[pathlib.Path]:
     ...     (d / "q.cnf").write_text("x")
     ...     representation_file(d).name
     'q.cnf'
+    ...     (d / "q_muravev2024.cnf").write_text("x")
+    ...     representation_file(d).name
+    'q.cnf'
 
     Returns
     -------
     file : Path or None
-        The alphabetically first file whose extension is in
-        :data:`REPRESENTATION_PRIORITY` (a query may hold two files of one
-        extension), or None when the directory holds no representation
-        file.
+        The canonical file (named after the query directory) of the
+        highest-priority extension present, falling back to the
+        alphabetically first file of that extension when no canonical
+        file exists (a query may hold several files of one extension,
+        e.g. a canonical grammar and an optimized variant), or None
+        when the directory holds no representation file.
     """
-    by_ext: dict[str, pathlib.Path] = {}
+    by_ext: dict[str, list[pathlib.Path]] = {}
     for path in sorted(query_dir.iterdir(), key=lambda p: p.name):
         if path.is_file():
-            by_ext.setdefault(path.suffix.lstrip("."), path)
+            by_ext.setdefault(path.suffix.lstrip("."), []).append(path)
     for ext in REPRESENTATION_PRIORITY:
-        if ext in by_ext:
-            return by_ext[ext]
+        candidates = by_ext.get(ext, [])
+        for path in candidates:
+            if path.stem == query_dir.name:
+                return path
+        if candidates:
+            return candidates[0]
     return None
 
 
@@ -116,9 +125,10 @@ def derive_rows(root: pathlib.Path, graph: str, category: str) -> list[dict[str,
     ------
     ValueError
         If a query directory lacks a representation file, holds a
-        representation file not named after the query directory, or lacks a
-        parseable ``results.mtx`` (all only possible for an unvalidated
-        tree — the structure checker refuses such trees).
+        representation file not named after the query directory (neither
+        canonical nor ``<query>_<variant>``), or lacks a parseable
+        ``results.mtx`` (all only possible for an unvalidated tree — the
+        structure checker refuses such trees).
     """
     rows: list[dict[str, str]] = []
     queries_dir = root / "queries"
@@ -134,12 +144,14 @@ def derive_rows(root: pathlib.Path, graph: str, category: str) -> list[dict[str,
                 raise ValueError(
                     f"queries/{cls}/{query_dir.name}: no representation file"
                 )
-            expected = f"{query_dir.name}{rep.suffix}"
-            if rep.name != expected:
+            if rep.stem != query_dir.name and not rep.stem.startswith(
+                query_dir.name + "_"
+            ):
                 raise ValueError(
                     f"queries/{cls}/{query_dir.name}/{rep.name}: representation "
                     f"files must be named after the query directory "
-                    f"(expected {expected})"
+                    f"(expected {query_dir.name}{rep.suffix} or "
+                    f"{query_dir.name}_<variant>{rep.suffix})"
                 )
             header = mtx_file_header(query_dir / "results.mtx")
             if header is None:

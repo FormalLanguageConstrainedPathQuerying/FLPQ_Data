@@ -1,11 +1,14 @@
 """Merge a partial archive into an existing graph archive.
 
 A partial archive (validated with ``flpq-check-archive --partial``)
-provides new queries for an existing graph: it contains only ``queries/`` —
-the new query directories plus a ``README.md`` fragment with their sections.
-This tool copies the new query directories into the existing archive,
-appends the README sections, re-validates the merged tree in full mode, and
-writes the result as a new ``.tar.gz``.
+provides new queries for an existing graph, or new representation files
+(a new form or a new variant) for a query the graph already has: it
+contains only ``queries/`` — the new or affected query directories plus
+a ``README.md`` fragment with their sections. This tool copies new
+query directories into the existing archive and merges affected ones
+file-wise (identical files are skipped, conflicting ones are reported),
+appends the README sections, re-validates the merged tree in full mode,
+and writes the result as a new ``.tar.gz``.
 
 The output file must be named after the graph (``<graph>.tar.gz``) — the
 upload tool stores it under that name.
@@ -114,17 +117,22 @@ def _append_sections(
     name already exists in the existing README).
     """
     existing_sections = parse_readme_sections(existing_text)
-    problems = [
-        f"queries/README.md: section {name!r} is already described in the "
-        "existing archive"
-        for name in fragment
-        if name in existing_sections
-    ]
+    problems = []
+    for name, body in fragment.items():
+        if name in existing_sections:
+            if [line.strip() for line in body if line.strip()] != [
+                line.strip() for line in existing_sections[name] if line.strip()
+            ]:
+                problems.append(
+                    f"queries/README.md: section {name!r} is already described "
+                    "in the existing archive with different content"
+                )
     if problems:
         return existing_text, problems
     merged = existing_text.rstrip("\n") + "\n"
     for name, body in fragment.items():
-        merged += f"\n## {name}\n" + "\n".join(body).rstrip("\n") + "\n"
+        if name not in existing_sections:
+            merged += f"\n## {name}\n" + "\n".join(body).rstrip("\n") + "\n"
     return merged, []
 
 
@@ -200,6 +208,7 @@ def merge_archives(
             )
 
         new_queries: list[tuple[str, pathlib.Path]] = []
+        existing_queries: list[tuple[str, pathlib.Path]] = []
         for cls in QUERY_CLASSES:
             cls_dir = partial_root / "queries" / cls
             if not cls_dir.is_dir():
@@ -207,15 +216,25 @@ def merge_archives(
             for query_dir in sorted(cls_dir.iterdir()):
                 if not query_dir.is_dir():
                     continue  # reported by the partial validation
-                new_queries.append((cls, query_dir))
+                target = existing_root / "queries" / cls / query_dir.name
+                if target.exists():
+                    existing_queries.append((cls, query_dir))
+                else:
+                    new_queries.append((cls, query_dir))
 
-        for cls, query_dir in new_queries:
+        for cls, query_dir in existing_queries:
             target = existing_root / "queries" / cls / query_dir.name
-            if target.exists():
-                problems.append(
-                    f"queries/{cls}/{query_dir.name}: already exists in the "
-                    "existing archive"
-                )
+            for path in sorted(query_dir.iterdir()):
+                if not path.is_file():
+                    continue
+                counterpart = target / path.name
+                if counterpart.is_file() and counterpart.read_bytes() != (
+                    path.read_bytes()
+                ):
+                    problems.append(
+                        f"queries/{cls}/{query_dir.name}/{path.name}: already "
+                        "exists in the existing archive with different content"
+                    )
 
         if not problems:
             problems.extend(_registry_problems(existing_root.name, new_queries))
@@ -228,6 +247,11 @@ def merge_archives(
                 shutil.copytree(
                     query_dir, existing_root / "queries" / cls / query_dir.name
                 )
+            for cls, query_dir in existing_queries:
+                target = existing_root / "queries" / cls / query_dir.name
+                for path in sorted(query_dir.iterdir()):
+                    if path.is_file() and not (target / path.name).exists():
+                        shutil.copyfile(path, target / path.name)
             readme = existing_root / "queries" / "README.md"
             merged_text, readme_problems = _append_sections(
                 readme.read_text(encoding="utf-8"), fragment

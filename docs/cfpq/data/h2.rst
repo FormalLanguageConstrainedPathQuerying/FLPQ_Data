@@ -71,7 +71,7 @@ Queries
    * - java_points_to
      - cfpq
      - Points-to pairs of a Java program: node pairs connected by a path matching the exhaustive points-to grammar (canonical grammar on the category page).
-     - cnf, rsm
+     - java_points_to.cnf, java_points_to.rsm, java_points_to_muravev2024.cnf
      - :ref:`graphs_java_points_to`
      - 92038
 

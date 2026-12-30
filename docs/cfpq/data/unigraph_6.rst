@@ -71,7 +71,7 @@ Queries
    * - unigraph_6
      - cfpq
      - Query ``unigraph_6`` of the unigraph_6 graph.
-     - cnf
+     - unigraph_6.cnf
      - :ref:`graphs_biological_uniprot`
      - 1722963921
 

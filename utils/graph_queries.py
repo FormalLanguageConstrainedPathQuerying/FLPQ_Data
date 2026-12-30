@@ -166,7 +166,7 @@ def render_queries_section(info: GraphInfo, by_query: dict) -> str:
         lines.append(f"   * - {query.name}")
         lines.append(f"     - {query.query_class}")
         lines.append(f"     - {_rest_description(query.description)}")
-        lines.append(f"     - {', '.join(query.representations)}")
+        lines.append(f"     - {', '.join(query.files)}")
         lines.append(f"     - {canonical}")
         lines.append(f"     - {count}")
     return "\n".join(lines)
@@ -228,8 +228,9 @@ def _validation_problems(rows: list[dict], page_graph: dict[str, str]) -> list[s
 
     Every graph page must have a registry record; every CSV row must
     match a registry query of its graph (the ``grammar`` stem is the
-    query name). A registry query without a CSV row is not a problem: it
-    renders ``—`` (a new query without a computed count yet).
+    query name, or a ``<query>_<variant>`` variant of it). A registry
+    query without a CSV row is not a problem: it renders ``—`` (a new
+    query without a computed count yet).
     """
     problems: list[str] = []
     for page, graph in page_graph.items():
@@ -243,7 +244,9 @@ def _validation_problems(rows: list[dict], page_graph: dict[str, str]) -> list[s
             if row["graph"] != graph:
                 continue
             stem = pathlib.PurePosixPath(row["grammar"]).stem
-            if stem not in known:
+            if stem not in known and not any(
+                stem.startswith(name + "_") for name in known
+            ):
                 problems.append(
                     f"CSV row {graph}/{row['grammar']} does not match any "
                     f"registry query of {graph}"
@@ -279,12 +282,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = parser.parse_args(argv)
 
     rows = load_rows(REACHABLE_PAIRS_CSV)
-    by_query = {
-        (row["graph"], pathlib.PurePosixPath(row["grammar"]).stem): row[
-            "num_reachable_pairs"
-        ]
-        for row in rows
-    }
 
     try:
         cat_pages = category_pages(DOCS_DIR)
@@ -292,6 +289,26 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     except ValueError as error:
         print(f"error: {error}")
         return 1
+
+    # Keyed by (graph, query name): a variant row (``<query>_<variant>``)
+    # resolves to its query, and the first row for a query wins (the CSV
+    # is sorted, so the canonical file precedes its variants).
+    known_names: dict[str, set[str]] = {}
+    for graph in set(page_graph.values()):
+        try:
+            known_names[graph] = {q.name for q in graph_info(graph).queries}
+        except FileNotFoundError:
+            continue
+    by_query: dict[tuple[str, str], str] = {}
+    for row in rows:
+        stem = pathlib.PurePosixPath(row["grammar"]).stem
+        names = known_names.get(row["graph"], set())
+        query_name = stem
+        for name in sorted(names, key=len, reverse=True):
+            if stem == name or stem.startswith(name + "_"):
+                query_name = name
+                break
+        by_query.setdefault((row["graph"], query_name), row["num_reachable_pairs"])
 
     # Validation problems block any update (all-or-nothing, like the other
     # renderers): a record the other sources cannot account for must be

@@ -63,7 +63,7 @@ Queries
    * - c_alias
      - cfpq
      - Alias pairs of a C program: node pairs connected by a path matching the demand-driven alias-analysis grammar (canonical grammar on the category page).
-     - cnf, rsm
+     - c_alias.cnf, c_alias.rsm, c_alias_muravev2024.cnf
      - :ref:`graphs_c_alias_analysis`
      - 854
 
